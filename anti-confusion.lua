@@ -1,4 +1,4 @@
--- Usage: lua comp.lua inputFile [outputFile]
+-- Usage: lua anti-confusion.lua inputFile [outputFile]
 
 local f1, f2 = assert(arg[1], "require input file"), arg[2] or "f" .. arg[1]
 
@@ -22,3 +22,4 @@ while true do
 end
 
 f:close()
+o:close()
