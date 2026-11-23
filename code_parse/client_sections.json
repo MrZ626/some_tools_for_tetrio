@@ -1,0 +1,287 @@
+{
+  "schema": 2,
+  "sections": [
+    {
+      "id": "libraries",
+      "label": "Bundled core and third-party libraries, including rendering infrastructure; individual libraries have not been mapped.",
+      "anchor": "\"_owner\"",
+      "note": ""
+    },
+    {
+      "id": "library-adapters",
+      "label": "Easing, drawing adapters, QR code libraries, and supporting wrappers.",
+      "anchor": "\"bezier x values must be in [0, 1] range\"",
+      "note": ""
+    },
+    {
+      "id": "config",
+      "label": "Build information, global switches, environment configuration, and copyright notice strings.",
+      "anchor": "supporter_specialthanks_goal:",
+      "note": ""
+    },
+    {
+      "id": "particles",
+      "label": "Particles, beams, rendering helpers, base objects, and random number utilities.",
+      "anchor": ".ParticleManager = class",
+      "note": ""
+    },
+    {
+      "id": "game-shell",
+      "label": "Game instance assembly, subsystem wiring, and shared base classes.",
+      "anchor": "createGameHolder:",
+      "note": ""
+    },
+    {
+      "id": "constants",
+      "label": "Game constant tables: pieces, rotation, attacks, Zenith tasks and fatigue, modes, and display text; not merely UI data.",
+      "anchor": "minocolors:",
+      "note": ""
+    },
+    {
+      "id": "replay-actors",
+      "label": "Replay and event-stream infrastructure, board actors, and timers.",
+      "anchor": "static SLOWEST_PROVISION_SPEED =",
+      "note": ""
+    },
+    {
+      "id": "garbage",
+      "label": "Attack and garbage management: sending, receiving, cancellation, hole selection, Windup, and garbage entry.",
+      "anchor": "AddPendingGarbage: function",
+      "note": ""
+    },
+    {
+      "id": "bags",
+      "label": "Random bags and piece sequence generation, including Zenith cancellation-penalty bags.",
+      "anchor": "static BagList =",
+      "note": ""
+    },
+    {
+      "id": "board",
+      "label": "Board operations, cell and garbage counting, spawning, and legality checks.",
+      "anchor": "CountGarbageLinesNoPerma: function",
+      "note": ""
+    },
+    {
+      "id": "game-helpers",
+      "label": "Mixed helpers for game constants, counters, falling pieces, input, effects, and interaction events.",
+      "anchor": "UpdateCounter:",
+      "note": ""
+    },
+    {
+      "id": "game-state",
+      "label": "Game state initialization, start/end handling, and drawing-related management.",
+      "anchor": "lastpiece:",
+      "note": ""
+    },
+    {
+      "id": "input",
+      "label": "Input, controls, and synchronization modules.",
+      "anchor": "_KeyDown(",
+      "note": ""
+    },
+    {
+      "id": "clears",
+      "label": "Line clears, Spin/B2B/combo attack calculation, frame updates, danger warnings, and evaluation helpers.",
+      "anchor": "ClearLines: function()",
+      "note": ""
+    },
+    {
+      "id": "engine-helpers",
+      "label": "Audio, statistics, scheduled tasks, single-player/survival helpers, and related managers; locate specific methods as needed.",
+      "anchor": "static tetrominoes =",
+      "note": ""
+    },
+    {
+      "id": "targeting",
+      "label": "Target selection management.",
+      "anchor": "static ELIMINATION =",
+      "note": ""
+    },
+    {
+      "id": "tutorial",
+      "label": "Tutorial state updates.",
+      "anchor": "TutorialMoveLeft() {",
+      "note": ""
+    },
+    {
+      "id": "undo",
+      "label": "Undo helpers and board effect code; not an exhaustive gameplay classification.",
+      "anchor": "Enable:",
+      "note": ""
+    },
+    {
+      "id": "zenith",
+      "label": "Core Zenith rules: rank, XP, altitude, protection, fatigue, revivals, r2P, and related mechanics.",
+      "anchor": "static FloorDistance =",
+      "note": ""
+    },
+    {
+      "id": "options",
+      "label": "Option definitions, game initialization, and mode-specific behavior, including starting garbage for reversed mods.",
+      "anchor": "static OptionsList =",
+      "note": ""
+    },
+    {
+      "id": "obfuscated",
+      "label": "Heavily obfuscated logic, string decoders, and classes; purpose not fully established, so do not assume it is unrelated to gameplay.",
+      "anchor": "SpectateGame() {",
+      "note": "Anchor in an adjacent method preceding the obfuscated block, not in the block itself; inspect context to determine boundaries."
+    },
+    {
+      "id": "ribbon",
+      "label": "Network connections, message batching, and Ribbon close codes.",
+      "anchor": "static _CACHE_MAXSIZE =",
+      "note": ""
+    },
+    {
+      "id": "settings",
+      "label": "User setting defaults, key bindings, and settings helpers.",
+      "anchor": "controls:",
+      "note": ""
+    },
+    {
+      "id": "dom",
+      "label": "General UI utilities for DOM access, time/text formatting, notifications, and dialogs.",
+      "anchor": "\"&apos;\"",
+      "note": ""
+    },
+    {
+      "id": "identity",
+      "label": "Device identity handling, heavily obfuscated modules, and account/XP helpers; internal boundaries require further investigation.",
+      "anchor": "\"NumpadEnter\" ===",
+      "note": "Anchor in an internal event handler, not at the start of the device module or decoder."
+    },
+    {
+      "id": "loading",
+      "label": "Resource loading state, startup preparation, and UI helpers.",
+      "anchor": "\"chargingchange\"",
+      "note": ""
+    },
+    {
+      "id": "room-options",
+      "label": "Rank/country data, statistic slots, room presets, and settings form generation.",
+      "anchor": "\"Andorra\"",
+      "note": ""
+    },
+    {
+      "id": "boot",
+      "label": "Page sizing/scaling, startup and login, account data loading, desktop integration, and error reporting.",
+      "anchor": "\"contain\"",
+      "note": ""
+    },
+    {
+      "id": "controls",
+      "label": "Volume/settings interactions, input devices, and menu navigation.",
+      "anchor": "keybind_request\").classList.remove(\"hidden\")",
+      "note": ""
+    },
+    {
+      "id": "menus",
+      "label": "Main menu routing, supporter/store UI, settings and ranked entry points, and matchmaking restriction notices.",
+      "anchor": "\"zen_count\"",
+      "note": ""
+    },
+    {
+      "id": "achievements",
+      "label": "Achievement/leaderboard page helpers, notifications, and other menu interactions; a rough grouping requiring specific DOM IDs for navigation.",
+      "anchor": "\"Supporter Gift\"",
+      "note": ""
+    },
+    {
+      "id": "audio",
+      "label": "Music metadata, WebAudio playback, sound effects, BGM, and playlist logic.",
+      "anchor": "\"INTERFACE\"",
+      "note": ""
+    },
+    {
+      "id": "profile",
+      "label": "Player profile panels and related UI utilities.",
+      "anchor": "\"tetra_modal\"",
+      "note": ""
+    },
+    {
+      "id": "network",
+      "label": "Network services and data handling for room/player lists.",
+      "anchor": "\"/ribbon\"",
+      "note": ""
+    },
+    {
+      "id": "background",
+      "label": "Zenith background tiles, image paths/layouts, floor backgrounds, and extensive presentation configuration data.",
+      "anchor": "[\"Arena_A1-A2\", 0, 4096]",
+      "note": ""
+    },
+    {
+      "id": "presentation",
+      "label": "Game presentation and spectator layouts, Zenith altitude display prediction, and Hyperspeed animations.",
+      "anchor": "inactiveGames =",
+      "note": ""
+    },
+    {
+      "id": "multiplex",
+      "label": "Multiple game instance coordination, KO/elimination events, Duo presentation, and ready states.",
+      "anchor": "static HOLDERWIDTH =",
+      "note": ""
+    },
+    {
+      "id": "rooms",
+      "label": "Online rooms, matchmaking/league, game sessions, room configuration, and chat.",
+      "anchor": "MMONLY:",
+      "note": ""
+    },
+    {
+      "id": "scoreboard",
+      "label": "Zenith scoreboard layout/rendering, including disputed-player handling.",
+      "anchor": "focused:",
+      "note": ""
+    },
+    {
+      "id": "notifications",
+      "label": "Social notification templates and presentation, including forfeit penalties and nullified matches.",
+      "anchor": "test: e => ({",
+      "note": ""
+    },
+    {
+      "id": "social",
+      "label": "Social presence, friends, direct messages, online lists, and related interactions.",
+      "anchor": "social_tray\").addEventListener(\"click\"",
+      "note": ""
+    },
+    {
+      "id": "mounts",
+      "label": "Page mounting, ad placements, and related helpers.",
+      "anchor": "\"zen-try-sidebar\"",
+      "note": ""
+    },
+    {
+      "id": "effects",
+      "label": "Effect registration and implementation, color utilities, and particle/animation effects.",
+      "anchor": "utils:",
+      "note": ""
+    },
+    {
+      "id": "render-utils",
+      "label": "Beams, animation, fonts, coordinate conversion, textures, and resource loading helpers.",
+      "anchor": "directionspeed:",
+      "note": ""
+    },
+    {
+      "id": "minoskins",
+      "label": "Piece skin assets, connected-edge textures, and skin/actor base classes.",
+      "anchor": "CN_TLF:",
+      "note": ""
+    },
+    {
+      "id": "boardskin",
+      "label": "Generic board skins, garbage queues, text, actors, tutorials, and related display components.",
+      "anchor": "\"generic testing boardskin\"",
+      "note": ""
+    },
+    {
+      "id": "zenithskin",
+      "label": "Zenith-specific board skins, rank bars, mods, revival displays, and related components.",
+      "anchor": ".zenith.ns.Board = class extends",
+      "note": ""
+    }
+  ]
+}
