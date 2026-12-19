@@ -1,0 +1,1378 @@
+<!doctype html>
+<!--
+  Rank Studio · 段位图标生成器
+  MrZ设计，GPT-6.3-Astra制作
+
+  使用：用现代浏览器直接打开本文件，无需安装、联网或启动服务器。
+  选择预设会覆盖当前字符与图标参数。等大布局最多 3 字，角标最多 2 字。
+  导出与复制共用透明 PNG 输出；若浏览器禁止写入剪贴板，可在弹窗中手动复制。
+
+  维护：样式、界面、字形和脚本都在本文件中。搜索 [01] 至 [10] 可定位各节。
+  修改字形看 [01]、[07]，调整配色看 [02]、[03]，修改布局看 [06]。
+  预设缩略图在启动时生成，不需要另附原图。导入的字体仅在当前页面中使用。
+-->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Rank Studio</title>
+    <style>
+      /* 页面与控件 */
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #101115;
+        color: #f3f3fa;
+        font:
+          14px/1.5 system-ui,
+          'Microsoft YaHei',
+          sans-serif;
+        color-scheme: dark;
+        --muted: #a1a2b1;
+        --line: #32333e;
+        --accent: #b9a3ff;
+      }
+      main {
+        max-width: 1090px;
+        margin: auto;
+        padding: 28px 26px 40px;
+      }
+      header,
+      .row,
+      .bar,
+      .title,
+      button {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .bar {
+        justify-content: space-between;
+      }
+      header {
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+      header small {
+        white-space: nowrap;
+      }
+      @media (max-width: 400px) {
+        header { gap: 10px; }
+        header .title { gap: 5px; }
+        header .logo { width: 24px; height: 24px; }
+        header h1 { font-size: 16px; }
+        header small { font-size: 10px; }
+      }
+      h1 {
+        font-size: 20px;
+        margin: 0;
+        letter-spacing: -0.6px;
+      }
+      h2 {
+        font-size: 15px;
+        margin: 0;
+      }
+      small,
+      .muted {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      button,
+      select,
+      input,
+      .upload {
+        font: inherit;
+        color: inherit;
+        border: 1px solid #3b3c48;
+        border-radius: 8px;
+        background: #262730;
+        min-width: 0;
+        padding: 8px 11px;
+      }
+      button,
+      .upload,
+      select,
+      input[type='color'],
+      input[type='checkbox'] {
+        cursor: pointer;
+      }
+      button {
+        justify-content: center;
+      }
+      button:hover,
+      .upload:hover,
+      select:hover {
+        border-color: var(--accent);
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: auto;
+      }
+      .logo {
+        width: 35px;
+        height: 35px;
+      }
+      .plain {
+        background: none;
+        border: none;
+        color: #c9c8d6;
+        font-size: 13px;
+      }
+      .plain:hover {
+        color: white;
+        background: #272733;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 1.22fr 1fr;
+        gap: 18px;
+      }
+      section {
+        background: #1a1b22;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        overflow: hidden;
+      }
+      .preview {
+        display: flex;
+        flex-direction: column;
+      }
+      .preview > .bar,
+      .presets > .bar {
+        padding: 18px 21px;
+      }
+      .bg {
+        border-radius: 50%;
+        width: 21px;
+        height: 21px;
+        padding: 0;
+        background: #14151b;
+      }
+      .bg.active {
+        outline: 1px solid var(--accent);
+        outline-offset: 3px;
+      }
+      .light {
+        background: #ebebf0;
+      }
+      .grid {
+        background: repeating-conic-gradient(#41434b 0 25%, #292b33 0 50%) 0 0/18px 18px;
+      } /* 预览画布与导出区 */
+      .stage {
+        display: grid;
+        place-items: center;
+        flex: 1;
+        min-height: 335px;
+        border-block: 1px solid var(--line);
+        position: relative;
+      }
+      .dark {
+        background:
+          radial-gradient(#ffffff12 0.8px, transparent 1px) 0 0/16px 16px,
+          #111218;
+      }
+      .frame {
+        width: min(70%, 332px);
+        aspect-ratio: 1;
+        position: relative;
+        margin: 35px auto;
+        outline: 1px solid #9095b32e;
+      }
+      .frame i {
+        position: absolute;
+        width: 11px;
+        height: 11px;
+        border: solid #85869c;
+        border-width: 2px 0 0 2px;
+      }
+      .frame i:nth-child(2) {
+        right: 0;
+        transform: rotate(90deg);
+      }
+      .frame i:nth-child(3) {
+        bottom: 0;
+        transform: rotate(-90deg);
+      }
+      .frame i:nth-child(4) {
+        bottom: 0;
+        right: 0;
+        transform: rotate(180deg);
+      }
+      canvas {
+        display: block;
+        width: 100%;
+      }
+      .primary {
+        background: var(--accent);
+        font-weight: 700;
+        color: #1c1434;
+        border: 0;
+        flex: 1;
+        padding: 12px;
+      }
+      .primary:hover {
+        background: #c7b7ff;
+      }
+      .export select {
+        padding: 11px;
+      }
+      .controls {
+        padding: 20px 22px;
+      }
+      .controls > .row,
+      .controls > .bar {
+        margin-top: 13px;
+      }
+      .chars {
+        width: 90px;
+        font: bold 20px monospace;
+        text-align: center;
+        letter-spacing: 3px;
+        padding: 7px;
+      }
+      .grow {
+        flex: 1;
+        width: 0;
+      }
+      .upload {
+        font-size: 12px;
+        padding: 10px;
+      }
+      .rule {
+        border-top: 1px solid var(--line);
+        padding-top: 17px;
+        margin-top: 19px !important;
+      } /* 渐变编辑器 */
+      .colors {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+      .endpoint {
+        min-width: 0;
+      }
+      .endpoint > div {
+        margin: 9px 0;
+      }
+      .well {
+        position: relative;
+        width: 34px;
+        height: 32px;
+        border-radius: 7px;
+        overflow: hidden;
+        border: 1px solid #ffffff35;
+      }
+      .well input {
+        opacity: 0;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+      }
+      .well:focus-within {
+        outline: 2px solid white;
+      }
+      .hex {
+        width: 0;
+        flex: 1;
+        font: 14px monospace;
+        text-transform: uppercase;
+        padding: 7px;
+      }
+      .channel {
+        display: grid;
+        grid-template-columns: 13px 1fr 40px;
+        align-items: center;
+        gap: 6px;
+        margin: 6px 0;
+        font: 12px monospace;
+        color: #b4b5c2;
+      }
+      input[type='range'] {
+        appearance: none;
+        width: 100%;
+        height: 6px;
+        border: 0;
+        padding: 0;
+        margin: 0;
+        cursor: pointer;
+      }
+      input[type='range']::-webkit-slider-thumb {
+        appearance: none;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #fdfdfd;
+        box-shadow: 0 0 0 1px #1116;
+      }
+      input[type='number'] {
+        appearance: textfield;
+        text-align: right;
+        padding: 4px 5px;
+        font: 12px monospace;
+        color: white;
+        border-radius: 5px;
+      }
+      input::-webkit-inner-spin-button {
+        appearance: none;
+      }
+      #ramp {
+        height: 9px;
+        border-radius: 5px;
+        margin: 13px 0 0;
+      }
+      .effects {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        font-size: 13px;
+      }
+      .effects label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      input[type='checkbox'] {
+        accent-color: var(--accent);
+        margin: 0;
+        width: 16px;
+        height: 16px;
+      }
+      .compact {
+        font-size: 13px;
+        padding: 6px 9px;
+      }
+      #samples {
+        display: grid;
+        grid-template-columns: repeat(18, 1fr);
+        gap: 6px;
+        padding: 0 19px 19px;
+      }
+      #samples button {
+        padding: 5px;
+        display: block;
+        background: #121319;
+        aspect-ratio: 1;
+        border-radius: 7px;
+        border-color: transparent;
+      }
+      #samples button:hover,
+      #samples button.active {
+        background: #302b42;
+        border-color: var(--accent);
+      }
+      #samples canvas {
+        display: block;
+        width: 100%;
+      }
+      #msg {
+        color: #ffc895;
+        font-size: 12px;
+      }
+      svg {
+        flex-shrink: 0;
+      } /* 响应式布局 */
+      @media (max-width: 940px) {
+        .layout {
+          grid-template-columns: 1fr 1fr;
+        }
+        #samples {
+          grid-template-columns: repeat(9, 1fr);
+        }
+        .controls {
+          padding: 16px;
+        }
+        .colors {
+          gap: 12px;
+        }
+        .export {
+          flex-wrap: wrap;
+        }
+        .export .primary {
+          min-width: 130px;
+        }
+      }
+      @media (max-width: 760px) {
+        main {
+          padding: 16px 12px;
+        }
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        header {
+          margin-bottom: 14px;
+        }
+        .frame {
+          width: min(55%, 255px);
+          margin: 24px auto;
+        }
+        .stage {
+          min-height: 0;
+        }
+        .preview > .bar,
+        .presets > .bar {
+          padding: 13px;
+        }
+        .controls {
+          padding: 16px;
+        }
+        #samples {
+          grid-template-columns: repeat(6, 1fr);
+          padding: 0 12px 14px;
+        }
+        .row {
+          gap: 7px;
+        }
+        .chars {
+          width: 73px;
+        }
+        .hex {
+          font-size: 13px;
+          padding: 7px 4px;
+        }
+        .well {
+          width: 26px;
+        }
+        .compact {
+          max-width: 48%;
+        }
+      }
+      .export #copy {
+        padding: 11px 13px;
+        white-space: nowrap;
+      }
+      #manual {
+        background: #20212a;
+        color: white;
+        border: 1px solid #555666;
+        border-radius: 14px;
+      }
+      #manual::backdrop {
+        background: #0009;
+      }
+      #manual img {
+        display: block;
+        width: min(65vw, 300px);
+        margin: 14px auto;
+      }
+      #manual button {
+        margin: auto;
+      }
+      @media (max-width: 940px) {
+        .export select {
+          width: 100%;
+        }
+      }
+      .effects.rule {
+        display: grid;
+        gap: 11px;
+      }
+      .effectLine {
+        display: grid;
+        grid-template-columns: 86px minmax(0, 1fr) 44px;
+        align-items: center;
+        gap: 10px;
+      }
+      .effectLine output {
+        text-align: right;
+        font: 13px monospace;
+      }
+      .effectLine:has(input:disabled) {
+        color: var(--muted);
+      }
+      .effectLine input:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+      }
+      .presets {
+        margin: 0 0 18px;
+      }
+      .characterRow > * {
+        height: 40px;
+      }
+      .characterRow #layout {
+        flex: none;
+      }
+      .characterRow #upload {
+        white-space: nowrap;
+      }
+      @media (max-width: 435px), (min-width: 761px) and (max-width: 920px) {
+        .controls > .characterRow {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 8px;
+        }
+        .characterRow #layout,
+        .characterRow #chars,
+        .characterRow #font {
+          width: 100%;
+          max-width: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="title">
+          <canvas class="logo" id="logo" width="128" height="128" aria-hidden="true"></canvas>
+          <h1>Rank Studio</h1>
+        </div>
+        <small>MrZ设计，GPT-6.3-Astra制作</small>
+      </header>
+      <section class="presets">
+        <div class="bar"><h2>预设</h2></div>
+        <div id="samples"></div>
+      </section>
+      <div class="layout">
+        <section class="preview">
+          <div class="bar">
+            <h2>预览</h2>
+            <div class="row">
+              <small>预览背景　</small>
+              <button class="bg grid active" data-bg="grid"></button>
+              <button class="bg" data-bg="dark"></button>
+              <button class="bg light" data-bg="light"></button>
+            </div>
+          </div>
+          <div class="stage grid" id="stage">
+            <div class="frame">
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <canvas id="preview" width="768" height="768"></canvas>
+            </div>
+          </div>
+          <div class="bar export">
+            <select id="size">
+              <option value="64">64 px</option>
+              <option value="128">128 px</option>
+              <option value="256" selected>256 px</option>
+              <option value="512">512 px</option>
+              <option value="1024">1024 px</option>
+              <option value="2048">2048 px</option>
+            </select>
+            <button id="copy" aria-live="polite">复制</button>
+            <button class="primary" id="save">
+              <svg
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                viewBox="0 0 20 20"
+              >
+                <path d="M10 2V13M5 8L10 13L15 8M3 13V17H17V13" />
+              </svg>
+              导出
+            </button>
+          </div>
+          <dialog id="manual">
+            浏览器不允许复制，请导出或右键图片选择“复制”
+            <img id="copyImage" alt="待复制的段位图标" />
+            <form method="dialog"><button>关闭</button></form>
+          </dialog>
+        </section>
+        <section class="controls">
+          <div class="bar" style="margin: 0"><h2>字符</h2></div>
+          <div class="row characterRow">
+            <select class="compact" id="layout" aria-label="布局">
+              <option value="stack">等大</option>
+              <option value="sub">角标</option>
+            </select>
+            <input
+              class="chars"
+              id="chars"
+              aria-label="字符"
+              value="SS"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <select class="grow" id="font" aria-label="字体">
+              <option value="cut">切角体</option>
+              <option value="sans-serif">系统黑体</option>
+              <option value="serif">系统衬线</option>
+            </select>
+            <button id="upload" class="upload">导入字体</button>
+            <input type="file" id="file" accept=".ttf,.otf,.woff,.woff2" hidden />
+          </div>
+          <div id="msg" role="status"></div>
+
+          <div id="horizontalRow" class="row" style="margin-top: 14px; display: none">
+            <label for="horizontal" class="muted">水平错位</label>
+            <input id="horizontal" class="grow" type="range" min="0" max="100" value="50" step="10" />
+            <output
+              for="horizontal"
+              id="horizontalValue"
+              style="width: 44px; text-align: right; font: 13px monospace"
+            >
+              50%
+            </output>
+          </div>
+          <div id="markRow" class="row" style="margin-top: 14px; display: none">
+            <label for="mark" class="muted">角标高度</label>
+            <input id="mark" class="grow" type="range" min="0" max="100" value="50" step="10" />
+            <output for="mark" id="markValue" style="width: 44px; text-align: right; font: 13px monospace">
+              50%
+            </output>
+          </div>
+          <div id="offsetRow" class="row" style="margin-top: 14px; display: none">
+            <label for="offset" class="muted">垂直错位</label>
+            <input id="offset" class="grow" type="range" min="-200" max="200" value="100" step="10" />
+            <output
+              for="offset"
+              id="offsetValue"
+              style="width: 44px; text-align: right; font: 13px monospace"
+            >
+              100%
+            </output>
+          </div>
+          <div class="bar rule">
+            <h2>颜色</h2>
+            <button class="plain" id="swap">⇆　交换颜色</button>
+          </div>
+
+          <div class="colors" id="colors"></div>
+          <div id="ramp"></div>
+          <div class="bar">
+            <small>色相路径</small>
+            <select class="compact" id="route">
+              <option value="short">最短</option>
+              <option value="up">递增</option>
+              <option value="down">递减</option>
+            </select>
+          </div>
+          <div class="effects rule" id="effectPanel">
+            <div class="bar"><h2>特效</h2></div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script>
+      'use strict';
+      const $ = (id) => document.getElementById(id);
+      // [01] 内置切角体 · 160 × 200 设计坐标，使用奇偶填充保留镂空区域。
+      const C = 'M48 0H160V48H48V152H160V200H48L0 152V48Z',
+        O = 'M40 0H120L160 40V160L120 200H40L0 160V40Z M46 46H114V154H46Z';
+      const glyph = {
+        A: 'M0 200V0H112L160 48V200H112V142L48 159V200Z M48 48V110L112 93V48Z',
+        B: 'M0 0H112L160 48V72L132 100L160 128V152L112 200H0Z M46 46V76H112V46Z M46 124V154H112V124Z',
+        C,
+        D: 'M0 0H112L160 48V152L112 200H0Z M48 48V152H112V48Z',
+        E: 'M0 0H160V46H48V77H136V123H48V154H160V200H0Z',
+        F: 'M0 0H160V48H48V80H138V128H48V200H0Z',
+        G: 'M48 0H160V48H48V152H112V126H80V82H160V200H48L0 152V48Z',
+        H: 'M0 0H48V76H112V0H160V200H112V124H48V200H0Z',
+        I: 'M0 0H160V46H106V154H160V200H0V154H54V46H0Z',
+        J: 'M40 0H160V152L112 200H48L0 152V108H48V152H112V46H40Z',
+        K: 'M0 0H48V78L111 0H160V22L96 100L160 178V200H110L48 121V200H0Z',
+        L: 'M0 0H48V152H160V200H0Z',
+        M: 'M0 0H43L80 74L117 0H160V200H118V95L91 151H69L42 95V200H0Z',
+        N: 'M0 0H43L115 113V0H160V200H117L45 87V200H0Z',
+        O,
+        P: 'M0 0H118L160 42V100L118 142H48V200H0Z M48 46V96H112V46Z',
+        Q: O,
+        R: 'M0 0H118L160 42V96L126 130L160 180V200H115L76 138H48V200H0Z M48 46V92H112V46Z',
+        S: 'M48 0H160V49H49V74H111L160 123V151L111 200H0V151H111V123H49L0 74V48Z',
+        T: 'M0 0H160V48H105V200H55V48H0Z',
+        U: 'M0 0H44V152H116V0H160V152L112 200H48L0 152Z',
+        V: 'M0 0H48L80 131L112 0H160L109 200H51Z',
+        W: 'M0 0H42V112L68 52H92L118 112V0H160V200H116L80 125L44 200H0Z',
+        X: 'M0 0H48L80 59L112 0H160L107 98L160 200H108L80 143L51 200H0L53 98Z',
+        Y: 'M0 0H49L80 70L111 0H160L105 121V200H55V121Z',
+        Z: 'M0 0H160V47L62 154H160V200H0V153L98 46H0Z',
+        0: O,
+        1: 'M0 48L55 0H110V154H160V200H0V154H60V57L0 95Z',
+        2: 'M0 0H115L160 45V84L115 126H48V154H160V200H0V120L44 80H112V46H0Z',
+        3: 'M0 0H119L160 41V74L134 100L160 126V159L119 200H0V154H111V123H37V77H111V46H0Z',
+        4: 'M0 0H46V94H105V0H151V94H160V140H151V200H105V140H0Z',
+        5: 'M0 0H160V46H48V75H117L160 118V157L117 200H0V154H112V121H0Z',
+        6: 'M44 0H160V46H47V76H119L160 117V160L120 200H40L0 160V44Z M47 120V155H113V120Z',
+        7: 'M0 0H160V46L80 200H25L105 46H0Z',
+        8: 'M40 0H120L160 40V75L135 100L160 125V160L120 200H40L0 160V125L25 100L0 75V40Z M46 44V78H114V44Z M46 122V156H114V122Z',
+        9: 'M0 40L40 0H120L160 40V156L116 200H0V154H113V124H41L0 83Z M47 45V80H113V45Z',
+        '+': 'M46 0H114V57H160V143H114V200H46V143H0V57H46Z',
+        '-': 'M0 0H160V200H0Z',
+      };
+      // 小写与标点保留各自的字面高度和上下留白。
+      const extraGlyphs = {
+        a: 'M20 40H115L148 73V175H43L12 144V119L42 89H108V76H20Z M52 120V141H108V120Z',
+        b: 'M12 0H53V40H115L148 73V142L115 175H12Z M53 79V136H107V79Z',
+        c: 'M46 40H146V79H55V136H146V175H46L14 143V72Z',
+        d: 'M107 0H148V175H45L12 142V73L45 40H107Z M53 79V136H107V79Z',
+        e: 'M45 40H115L148 73V122H53V140H141V175H45L12 142V73Z M53 74V92H107V74Z',
+        f: 'M43 175V82H13V46H43V30L73 0H147V36H85V46H134V82H85V175Z',
+        g: 'M44 36H148V169L117 200H21V166H106V150H44L12 118V68Z M54 73V113H106V73Z',
+        h: 'M12 0H54V40H115L148 73V175H106V79H54V175H12Z',
+        i: 'M57 0H101V34H57Z M28 49H101V140H132V175H28V140H59V85H28Z',
+        j: 'M83 0H126V34H83Z M49 49H126V167L93 200H19V161H83V85H49Z',
+        k: 'M12 0H54V88L102 40H151V53L99 105L153 162V175H104L54 122V175H12Z',
+        l: 'M38 0H80V137H127V175H69L38 144Z',
+        m: 'M3 40H128L157 69V175H120V77H98V175H62V77H40V175H3Z',
+        n: 'M12 40H115L148 73V175H106V79H54V175H12Z',
+        o: 'M44 40H116L148 72V143L116 175H44L12 143V72Z M54 79V136H106V79Z',
+        p: 'M12 40H116L148 72V124L116 156H54V200H12Z M54 78V118H106V78Z',
+        q: 'M44 40H148V200H106V156H44L12 124V72Z M54 78V118H106V78Z',
+        r: 'M23 40H137V97H99V79H65V175H23Z',
+        s: 'M44 40H145V75H53V90H117L148 121V144L117 175H12V140H107V125H43L12 94V72Z',
+        t: 'M36 6H78V40H137V78H78V137H137V175H68L36 143V78H9V40H36Z',
+        u: 'M12 40H54V136H106V40H148V175H45L12 142Z',
+        v: 'M4 40H49L80 125L111 40H156L104 175H56Z',
+        w: 'M3 40H40V124L68 70H92L120 124V40H157V175H112L80 123L48 175H3Z',
+        x: 'M6 40H55L80 76L105 40H154L106 107L155 175H106L80 138L54 175H5L54 107Z',
+        y: 'M12 40H54V111H106V40H148V168L116 200H24V164H106V148H44L12 116Z',
+        z: 'M12 40H148V75L75 139H148V175H12V140L85 76H12Z',
+        '?': 'M0 0H110L160 50V78L110 128H46V78H110V50H0Z M46 149H96V200H46Z',
+        '!': 'M53 0H107V81L99 135H61L53 81Z M55 150H105V200H55Z',
+        '"': 'M18 12H68V65L42 91H18Z M92 12H142V65L116 91H92Z',
+        "'": 'M55 12H105V65L79 91H55Z',
+        '#': 'M40 13H75L69 51H100L106 13H141L135 51H159V86H130L125 115H154V150H119L113 187H78L84 150H53L47 187H12L18 150H1V115H24L29 86H6V51H34Z M64 86L59 115H90L95 86Z',
+        $: 'M62 0H98V20H147V57H53V81H116L148 113V147L115 180H98V200H62V180H13V143H107V119H44L12 87V53L45 20H62Z',
+        '%': 'M14 6H54L68 20V67L54 81H14L0 67V20Z M24 29V58H44V29Z M120 6H158L40 194H2Z M106 119H146L160 133V180L146 194H106L92 180V133Z M116 142V171H136V142Z',
+        '&': 'M40 0H103L131 28V65L87 101L108 124L128 101H160V117L133 150L160 180V200H121L106 183L85 200H33L0 167V123L31 96L12 74V28Z M51 34V59L62 72L93 48V34Z M40 136V164H70L81 154L56 125Z',
+        '(': 'M78 0H132V40H91V160H132V200H78L31 153V47Z',
+        ')': 'M28 0H82L129 47V153L82 200H28V160H69V40H28Z',
+        '*': 'M61 18H99V68L141 44L160 78L118 102L160 126L141 160L99 136V186H61V136L19 160L0 126L42 102L0 78L19 44L61 68Z',
+        ',': 'M52 114H108V165L73 200H45L63 166H52Z',
+        '.': 'M52 135H108V191H52Z',
+        '/': 'M113 0H160L47 200H0Z',
+        ':': 'M54 34H106V86H54Z M54 115H106V167H54Z',
+        ';': 'M54 26H106V78H54Z M52 111H108V162L73 197H45L63 163H52Z',
+        '<': 'M145 9V65L76 100L145 135V191L14 118V82Z',
+        '=': 'M3 39H157V83H3Z M3 117H157V161H3Z',
+        '>': 'M15 9L146 82V118L15 191V135L84 100L15 65Z',
+        '@': 'M35 9H125L160 44V150H62L47 135V76L64 59H111V119H127V43H33V157H144V191H35L0 156V44Z M73 87V119H86V87Z',
+        '[': 'M30 0H130V37H74V163H130V200H30Z',
+        '\\': 'M0 0H47L160 200H113Z',
+        ']': 'M30 0H130V200H30V163H86V37H30Z',
+        '^': 'M58 23H102L160 125H111L80 68L49 125H0Z',
+        _: 'M0 157H160V200H0Z',
+        '`': 'M32 12H88L122 79H80Z',
+        '{': 'M76 0H137V37H91V78L69 100L91 122V163H137V200H76L49 173V132L17 112V88L49 68V27Z',
+        '|': 'M57 0H103V200H57Z',
+        '}': 'M23 0H84L111 27V68L143 88V112L111 132V173L84 200H23V163H69V122L91 100L69 78V37H23Z',
+        '~': 'M1 82L32 51H66L106 92H119V64H159V119L128 150H94L54 109H41V137H1Z',
+      };
+      Object.assign(glyph, extraGlyphs);
+      // 单字问号使用 200 × 197 的独立宽版轮廓。
+      const questionWide = 'M0 0H150L200 50V77L150 127H69V77H150V50H0Z M69 147H119V197H69Z';
+
+      // [02] 预设数据 · [字符, 顶色, 底色, 特效位掩码, [25%、50%、75% 处的颜色]]
+      // 位掩码与 effects 顺序对应：立体 1、反光 2、辉光 4、星芒 8。
+      const presets = [
+        ['?', '9e9e9e', '5d5d5d', 1, ['8e8e8e', '7e7e7e', '6e6e6e']],
+        ['D', '80687f', 'a586a8', 1, ['8a708a', '927794', '9b7f9e']],
+        ['D+', '7e567d', '9e6ba6', 1, ['865b87', '8e6091', '96659c']],
+        ['C-', '683b77', '886c9e', 1, ['704781', '78538b', '806095']],
+        ['C', '66277a', '7f52a1', 1, ['6c3284', '723d8e', '794798']],
+        ['C+', '502075', '5c369c', 1, ['54267f', '562b89', '593093']],
+        ['B-', '5e3cad', '4e67e4', 1, ['5a47ba', '5651c8', '515cd6']],
+        ['B', '4053af', '5f78e6', 1, ['485cbd', '4f65cb', '576fd8']],
+        ['B+', '4474aa', '5ed2e1', 3, ['4b8bb8', '51a3c6', '57bad3']],
+        ['A-', '30a18f', '50e178', 3, ['36ad8b', '40c184', '4ad57c']],
+        ['A', '39a34f', '89e459', 3, ['48af51', '61c354', '7ad857']],
+        ['A+', '109e3d', '6bde08', 3, ['21aa33', '3dbe23', '5ad212']],
+        ['S-', 'b1952a', 'e7e532', 7, ['bba42b', 'ccbd2e', 'dcd631']],
+        ['S', 'd9a01f', 'fdcb0b', 7, ['e0a81b', 'ebb515', 'f6c30e']],
+        ['S+', 'ffc90c', 'fffa16', 15, ['ffd60c', 'ffe810', 'fff314']],
+        ['SS', 'ffa630', 'fff64d', 15, ['ffb534', 'ffd23d', 'ffed46']],
+        ['U', 'ff161c', 'ff870a', 15, ['ff2814', 'ff5211', 'ff730d']],
+        ['X', 'ff36ff', 'ffd4f5', 15, ['ff56ff', 'ff93fd', 'ffc0f9']],
+      ];
+      const effects = ['bevel', 'shine', 'glow', 'star'];
+      let endpoints = [],
+        pending = false;
+
+      // [03] 颜色计算 · 最短色相路径且端点匹配预设时使用五点采样，否则只插值两个端点。
+      function hsv(hex) {
+        const [r, g, b] = hex.match(/[a-f0-9]{2}/gi).map((c) => parseInt(c, 16) / 255),
+          v = Math.max(r, g, b),
+          d = v - Math.min(r, g, b);
+        return [
+          d ? ((v === r ? (g - b) / d : v === g ? 2 + (b - r) / d : 4 + (r - g) / d) * 60 + 360) % 360 : 0,
+          v ? (100 * d) / v : 0,
+          v * 100,
+        ];
+      }
+      function rgb([h, s, v]) {
+        return [5, 3, 1].map((n) => {
+          const k = (n + (h + 720) / 60) % 6;
+          return Math.round(255 * (v / 100) * (1 - (s / 100) * Math.max(0, Math.min(k, 4 - k, 1))));
+        });
+      }
+      const hex = (c) =>
+        '#' +
+        rgb(c)
+          .map((v) => v.toString(16).padStart(2, '0'))
+          .join('');
+      function interpolate(t, [h, s, v], [j, q, w]) {
+        if (!s) h = j;
+        if (!q) j = h;
+        let d = (j - h + 360) % 360;
+        if (d && ($('route').value === 'down' || ($('route').value === 'short' && d > 180))) d -= 360;
+        return [h + d * t, s + (q - s) * t, v + (w - v) * t];
+      }
+      const curves = new Map();
+      for (const [, a, b, , middle] of presets) {
+        const stops = [a, ...middle, b].map(hsv);
+        curves.set('#' + a + '#' + b, stops);
+        curves.set('#' + b + '#' + a, stops.slice().reverse());
+      }
+      let curve = null;
+      function syncCurve() {
+        curve = $('route').value === 'short' ? curves.get(endpoints.map(hex).join('')) : null;
+      }
+      function mix(t) {
+        const stops = curve;
+        if (!stops) return interpolate(t, ...endpoints);
+        const u = Math.max(0, Math.min(1, t)) * (stops.length - 1),
+          i = Math.min(stops.length - 2, Math.floor(u));
+        return interpolate(u - i, stops[i], stops[i + 1]);
+      }
+      function ramp() {
+        syncCurve();
+        return (
+          'linear-gradient(to right,' + Array.from({ length: 61 }, (_, i) => hex(mix(i / 60))).join(',') + ')'
+        );
+      }
+
+      // [04] 颜色控件 · 端点 0 为顶部，1 为底部。
+      function update(i, source) {
+        const c = endpoints[i],
+          code = hex(c);
+        $('well' + i).style.background = $('pick' + i).value = code;
+        if (source !== $('hex' + i)) $('hex' + i).value = code;
+        for (let k = 0; k < 3; k++) {
+          const a = $('slider' + i + k),
+            b = $('num' + i + k);
+          a.value = Math.round(c[k]);
+          if (source !== b) b.value = a.value;
+          const color = (x) => hex(c.map((v, j) => (j === k ? x : v)));
+          a.style.background = k
+            ? `linear-gradient(to right,${color(0)},${color(100)})`
+            : 'linear-gradient(to right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)';
+        }
+        $('ramp').style.background = ramp();
+        schedule();
+      }
+      for (let i = 0; i < 2; i++) {
+        let box = document.createElement('div');
+        box.className = 'endpoint';
+        const label = i ? '渐变结束色' : '渐变起始色';
+        box.innerHTML =
+          `<div class="row"><div class="well" id="well${i}"><input type="color" aria-label="${label}" id="pick${i}"></div><input class="hex" aria-label="${label} HEX" maxlength="7" id="hex${i}"></div>` +
+          ['H', 'S', 'V']
+            .map(
+              (l, k) =>
+                `<label class="channel">${l}<input type="range" min="0" max="${k ? 100 : 360}" id="slider${i}${k}"><input aria-label="${label} ${l}" type="number" min="0" max="${k ? 100 : 360}" id="num${i}${k}"></label>`,
+            )
+            .join('');
+        $('colors').append(box);
+        for (const id of ['hex', 'pick']) {
+          let el = $(id + i);
+          el.oninput = () => {
+            if (/^#?[\da-f]{6}$/i.test(el.value)) {
+              endpoints[i] = hsv(el.value);
+              custom();
+              update(i, el);
+            }
+          };
+          if (id === 'pick') el.onchange = el.oninput;
+          el.onblur = () => update(i);
+        }
+
+        for (let k = 0; k < 3; k++)
+          for (const id of ['slider', 'num']) {
+            const el = $(id + i + k);
+            el.oninput = () => {
+              if (el.value === '') return;
+              endpoints[i][k] = Math.min(+el.max, Math.max(0, +el.value));
+              custom();
+              update(i, el);
+            };
+            el.onblur = () => update(i);
+          }
+      }
+      // [05] 应用预设与生成缩略图 · 缩略图复用正式渲染器，不单独保存图像资源。
+      function custom() {
+        document.querySelector('#samples .active')?.classList.remove('active');
+      }
+      function loadPreset(p) {
+        const [name, a, b, bits] = p;
+        endpoints = [hsv(a), hsv(b)];
+        $('route').value = 'short';
+        effects.forEach((id, k) => ($(id).checked = !!(bits & (1 << k))));
+        for (const slider of allSliders) slider.value = slider.defaultValue;
+        const reflection = { 'A-': 24, A: 38, 'A+': 38, 'S-': 60, S: 60 };
+        if (name in reflection) $('shineStrength').value = reflection[name];
+        $('chars').value = name;
+        $('font').value = 'cut';
+        $('size').value = '256';
+        $('msg').textContent = '';
+        $('layout').value = /[+-]$/.test(name) ? 'sub' : 'stack';
+        syncCurve();
+      }
+      function apply(p) {
+        loadPreset(p);
+        custom();
+        $('preset' + p[0]).classList.add('active');
+        update(0);
+        update(1);
+      }
+      function buildPreviews() {
+        const list = document.createDocumentFragment();
+        for (const p of presets) {
+          const button = document.createElement('button'),
+            thumb = document.createElement('canvas');
+          button.id = 'preset' + p[0];
+          button.title = p[0];
+          button.setAttribute('aria-label', p[0]);
+          thumb.width = thumb.height = 128;
+          loadPreset(p);
+          render(thumb);
+          button.append(thumb);
+          button.onclick = () => apply(p);
+          list.append(button);
+        }
+        $('samples').append(list);
+      }
+
+      // [06] 字符与布局 · 位置数组格式为 [字符, 左, 上, 宽, 高]，以 256 × 256 为基准。
+      const segmenter =
+        typeof Intl.Segmenter === 'function'
+          ? new Intl.Segmenter(undefined, { granularity: 'grapheme' })
+          : null;
+      const limits = { stack: 3, sub: 2 };
+      function letters() {
+        const s = $('chars').value.replace(/\s/gu, '');
+        return (segmenter ? Array.from(segmenter.segment(s), (v) => v.segment) : Array.from(s)).slice(
+          0,
+          limits[$('layout').value],
+        );
+      }
+      function positions(chars) {
+        const [a, b] = chars;
+        const mode = $('layout').value;
+        if (!b && a === 'X' && $('font').value === 'cut') return [[a, 28, 18, 208, 220]];
+        if (!b) return [[a, 28, 29, 200, 197]];
+        // 等大布局从后往前绘制，首字位于最上层。
+        if (mode === 'stack') {
+          const triple = chars.length === 3,
+            mid = (chars.length - 1) / 2;
+          const x = Number($('horizontal').value) / 100,
+            y = Number($('offset').value) / 100;
+          // 水平 50% 对应默认错位，100% 时各字分开并排。
+          const spread = Math.max(0, 2 * x - 1),
+            baseW = triple ? 110 : 155,
+            baseH = triple ? 139 : 196;
+          const width = baseW + spread * ((triple ? 74 : 114) - baseW);
+          const height = baseH + spread * ((triple ? 122 : 188) - baseH);
+          const requested = (triple ? 97 : 39) * y;
+          const scale = Math.min(1, 236 / (height + Math.abs(requested)));
+          const w = width * scale,
+            h = height * scale,
+            span = requested * scale;
+          const step = (triple ? 64 : 82) * Math.min(1, 2 * x) + spread * (triple ? 18 : 42);
+          const cx = triple ? 128 : 127.5 + 0.5 * spread;
+          return chars
+            .map((ch, i) => [
+              ch,
+              cx + (i - mid) * step - w / 2,
+              cx + ((i - mid) * span) / (chars.length - 1) - h / 2,
+              w,
+              h,
+            ])
+            .reverse();
+        }
+        if (mode === 'sub') {
+          const markHeight = ['-', '−', '－'].includes(b) ? 32 : ['+', '＋'].includes(b) ? 76 : 96;
+          const markY = 29 + (197 - markHeight) * (1 - Number($('mark').value) / 100);
+          return [
+            [a, 9, 29, 150, 197],
+            [b, 171, markY, 76, markHeight],
+          ];
+        }
+      }
+      // [07] 字形蒙版 · 单字横向扩展时，竖笔和切角保持主字的原有尺寸。
+      // 将同一笔画的顶点一起平移，延长连接两侧的横笔。
+      function widePath(key, path, extra) {
+        const shift = (x) => {
+          if ('KMNVWXYZ'.includes(key)) return 0.5;
+          if ('IT+'.includes(key)) return x === 0 ? 0 : x === 160 ? 1 : 0.5;
+          if (key === '1') return 0.5;
+          if (key === '7') return x === 0 ? 0 : 1;
+          if (key === 'G' && x === 80) return 0.5;
+          return x > 64 ? 1 : 0;
+        };
+        if (key === '1')
+          return `M${extra / 2} 48L${55 + extra / 2} 0H${110 + extra / 2}V154H${160 + extra}V200H0V154H${60 + extra / 2}V57L${extra / 2} 95Z`;
+        if (key === 'A') {
+          // 延长 A 的斜横笔时保持厚度和斜率。
+          const r = 112 + extra,
+            dy = (17 * extra) / 128;
+          return `M0 200V0H${r}L${160 + extra} 48V200H${r}V${142 - dy}L48 ${159 + dy}V200Z M48 48V${110 + dy}L${r} ${93 - dy}V48Z`;
+        }
+        return path.replace(/([MLH])(\d+)/g, (_, cmd, n) => cmd + (+n + extra * shift(+n)));
+      }
+      // 宽版 X 的主笔贯通，另一笔分成两段。
+      const wideX =
+        'M7 0H68L191 220H130Z M161 0H208L138 96L161 137L156 141L113 64Z M0 220L67 129L36 74L41 70L90 160L46 220Z';
+      function drawMask(ctx, c, x, y, w, h, single) {
+        ctx.save();
+        ctx.translate(x, y);
+        const key = { '−': '-', '－': '-', '＋': '+', '？': '?' }[c] || c;
+        const path = $('font').value === 'cut' && glyph[key];
+        ctx.fillStyle = '#fff';
+        if (path) {
+          if (single && key === 'X') {
+            ctx.scale(w / 208, h / 220);
+            ctx.fill(new Path2D(wideX));
+            ctx.restore();
+            return;
+          }
+          if (single && key === '?') {
+            ctx.scale(w / 200, h / 197);
+            ctx.fill(new Path2D(questionWide));
+            ctx.restore();
+            return;
+          }
+          // 避免将普通加减号的横笔拉伸到整个字框高度。
+          if (h > 100 && key === '-') {
+            ctx.fillRect(0, (h - 48) / 2, w, 48);
+            ctx.restore();
+            return;
+          }
+          if (h > 100 && key === '+') {
+            const thickness = Math.min(w, h) * 0.32;
+            ctx.fillRect(0, (h - thickness) / 2, w, thickness);
+            ctx.fillRect((w - thickness) / 2, 0, thickness, h);
+            ctx.restore();
+            return;
+          }
+          if (single && Object.hasOwn(extraGlyphs, key)) {
+            const width = '=_'.includes(key) ? w : 156;
+            ctx.translate((w - width) / 2, 0);
+            ctx.scale(width / 160, h / 200);
+            ctx.fill(new Path2D(path), 'evenodd');
+            ctx.restore();
+            return;
+          }
+          const sx = single ? 156 / 160 : w / 160,
+            extra = single ? w / sx - 160 : 0;
+          ctx.scale(sx, h / 200);
+          const outline = (d) => new Path2D(single ? widePath(key, d, extra) : d);
+          ctx.fill(outline(path), 'evenodd');
+          if (key === 'Q') ctx.fill(outline('M88 138H126L160 183V200H120Z'));
+        } else {
+          const font = $('font').value;
+          ctx.font = `${font.startsWith('Local') ? 400 : 900} 240px ${font === 'cut' ? 'sans-serif' : font}, sans-serif`;
+          ctx.textBaseline = 'alphabetic';
+          ctx.textAlign = 'left';
+          const m = ctx.measureText(c);
+          let thick = font === 'cut' ? 7 : 0;
+          const W = m.actualBoundingBoxLeft + m.actualBoundingBoxRight,
+            H = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
+          if (W && H) {
+            ctx.scale(w / (W + thick), h / (H + thick));
+            ctx.lineJoin = 'round';
+            ctx.lineWidth = thick;
+            ctx.strokeStyle = 'white';
+            const args = [c, m.actualBoundingBoxLeft + thick / 2, m.actualBoundingBoxAscent + thick / 2];
+            if (thick) ctx.strokeText(...args);
+            ctx.fillText(...args);
+          }
+        }
+        ctx.restore();
+      }
+
+      // [08] 特效与合成 · 先生成单字蒙版，再逐行着色，最后叠加星芒。
+      const effectNames = { bevel: '立体', shine: '反光', glow: '辉光' };
+      for (const id of Object.keys(effectNames)) {
+        const row = document.createElement('div'),
+          name = effectNames[id];
+        row.className = 'effectLine';
+        row.innerHTML = `<label><input type="checkbox" id="${id}">${name}</label><input type="range" id="${id}Strength" min="0" max="100" value="100"><output for="${id}Strength">100%</output>`;
+        $('effectPanel').append(row);
+      }
+      $('effectPanel').insertAdjacentHTML(
+        'beforeend',
+        '<div class="effectLine"><label><input type="checkbox" id="star">星芒</label><input id="starPower" type="range" min="0" max="100" value="40"><output for="starPower">40%</output></div>',
+      );
+      const sliders = [...document.querySelectorAll('#effectPanel input[type=range]')];
+      function sparkle(ctx, x, y, r) {
+        ctx.save();
+        ctx.translate(x, y);
+        const g = ctx.createRadialGradient(0, 0, 0, 0, 0, r);
+        g.addColorStop(0, 'white');
+        g.addColorStop(0.18, '#fff9');
+        g.addColorStop(1, '#fff0');
+        ctx.fillStyle = g;
+        for (const [w, h] of [
+          [0.23, 1],
+          [1.38, 0.29],
+        ]) {
+          ctx.save();
+          ctx.scale(w, h);
+          ctx.fillRect(-r, -r, 2 * r, 2 * r);
+          ctx.restore();
+        }
+        ctx.scale(r, r * 0.46);
+        ctx.fillStyle = '#fffe';
+        ctx.fill(new Path2D('M-1 0Q0 -.02 0 -1Q0 -.02 1 0Q0 .02 0 1Q0 .02 -1 0'));
+        ctx.restore();
+      }
+      function render(canvas) {
+        const ctx = canvas.getContext('2d'),
+          N = canvas.width,
+          f = N / 256;
+        ctx.setTransform(f, 0, 0, f, 0, 0);
+        ctx.clearRect(0, 0, 256, 256);
+        const chars = letters();
+        if (!chars.length) return;
+        const blocks = positions(chars);
+        const [bevel, shine, glow] = Object.keys(effectNames).map((id) =>
+          $(id).checked ? Number($(id + 'Strength').value) / 100 : 0,
+        );
+        const layer = document.createElement('canvas');
+        layer.width = layer.height = N;
+        const l = layer.getContext('2d', { willReadFrequently: true });
+        const power = $('star').checked ? Number($('starPower').value) / 100 : 0,
+          stars = [];
+        for (const [ch, x, y, w, h] of blocks) {
+          l.setTransform(f, 0, 0, f, 0, 0);
+          l.clearRect(0, 0, 256, 256);
+          drawMask(l, ch, x, y, w, h, chars.length === 1);
+          const image = l.getImageData(0, 0, N, N),
+            pixels = image.data;
+          // 跳过透明行，让每个字符都从自己的顶端到底端使用完整渐变。
+          const left = Math.floor(x * f),
+            right = Math.ceil((x + w) * f);
+          function hasInk(row) {
+            for (let i = left; i < right; i++) if (pixels[4 * (row * N + i) + 3]) return true;
+            return false;
+          }
+          let first = Math.floor(y * f),
+            last = Math.ceil((y + h) * f) - 1;
+          while (first <= last && !hasInk(first)) first++;
+          while (last > first && !hasInk(last)) last--;
+          // 根据原始透明度差计算切边，外轮廓和内部镂空均参与。
+          const delta = Math.round(f * 3),
+            shift = 4 * (N + 1);
+          let starX,
+            starY,
+            best = Infinity;
+          for (let j = first; j <= last; j++) {
+            const yy = (j + 0.5) / f;
+            const color = rgb(mix(first === last ? 0.5 : (j - first) / (last - first)));
+            for (let i = Math.floor(x * f); i < Math.ceil((x + w) * f); i++) {
+              let p = 4 * (j * N + i);
+              if (!pixels[p + 3]) continue;
+              let white = 0,
+                dark = 0;
+              if (bevel) {
+                for (let k = 1; k <= delta; k++) {
+                  const d = ((pixels[p + 3 + k * shift] - pixels[p + 3 - k * shift]) / 255) * bevel;
+                  if (d > 0) white += (d * 0.32) / delta;
+                  else dark -= (d * 0.27) / delta;
+                }
+              }
+              if (shine) {
+                const b = (i / f - x + 0.38 * (yy - y)) / w;
+                const stripe = (v, width) => Math.min(1, Math.max(0, (width - Math.abs(b - v)) * w + 0.5));
+                white += shine * (0.32 * stripe(0.62, 0.12) + 0.23 * stripe(1.06, 0.072));
+              }
+              if (power && pixels[p + 3] > 160) {
+                const score = Math.abs(i / f - (x + w * 0.57)) + 2 * (yy - y);
+                if (score < best) {
+                  best = score;
+                  starX = i / f;
+                  starY = yy;
+                }
+              }
+              for (let k = 0; k < 3; k++) pixels[p + k] = (color[k] * (1 - white) + 255 * white) * (1 - dark);
+            }
+          }
+          l.putImageData(image, 0, 0);
+          ctx.save();
+          if (glow) {
+            ctx.shadowBlur = 9 * f;
+            ctx.shadowColor = hex(mix(0.4)) + 'aa';
+            ctx.globalAlpha = glow;
+            ctx.drawImage(layer, 0, 0, 256, 256);
+            ctx.globalAlpha = 1;
+          }
+          if (bevel) {
+            ctx.shadowBlur = 4 * f;
+            ctx.shadowOffsetX = 2 * f;
+            ctx.shadowOffsetY = 3 * f;
+            ctx.shadowColor = `rgba(9,2,17,${0.4 * bevel})`;
+          } else if (glow) {
+            ctx.shadowColor = 'transparent';
+          }
+          ctx.drawImage(layer, 0, 0, 256, 256);
+          ctx.restore();
+          if (best < Infinity) stars.push([starX, starY, Math.min(26, w * 0.21) * power]);
+        }
+        if (stars.length) {
+          l.clearRect(0, 0, 256, 256);
+          for (const args of stars) sparkle(l, ...args);
+          ctx.save();
+          ctx.globalAlpha = 0.85 + 0.15 * power;
+          ctx.drawImage(layer, 0, 0, 256, 256);
+          ctx.restore();
+        }
+      }
+
+      // [09] 控件联动 · 将连续输入合并到下一帧，避免重复刷新预览。
+      function schedule() {
+        if (pending) return;
+        pending = true;
+        requestAnimationFrame(() => {
+          pending = false;
+          const n = letters().length;
+          for (const slider of sliders) {
+            slider.disabled = !$(slider.id.replace(/Strength|Power/, '')).checked;
+            slider.nextElementSibling.value = slider.value + '%';
+            slider.style.background = `linear-gradient(to right,var(--accent) ${slider.value}%,#414250 ${slider.value}%)`;
+          }
+          const mode = $('layout').value;
+          $('offsetRow').style.display = n >= 2 && mode === 'stack' ? 'flex' : 'none';
+          $('markRow').style.display = n >= 2 && mode === 'sub' ? 'flex' : 'none';
+          $('horizontalRow').style.display = n >= 2 && mode === 'stack' ? 'flex' : 'none';
+          for (const id of ['offset', 'mark', 'horizontal']) {
+            const slider = $(id),
+              pct = (100 * (slider.value - slider.min)) / (slider.max - slider.min);
+            $(id + 'Value').value = slider.value + '%';
+            slider.style.background = `linear-gradient(to right,var(--accent) ${pct}%,#414250 ${pct}%)`;
+          }
+          $('save').disabled = !n;
+          $('copy').disabled = !n || copying;
+          render($('preview'));
+        });
+      }
+
+      const allSliders = [...sliders, $('offset'), $('mark'), $('horizontal')];
+      for (const slider of allSliders) {
+        slider.oninput = schedule;
+        slider.ondblclick = () => {
+          slider.value = slider.defaultValue;
+          schedule();
+        };
+      }
+
+      function normalize() {
+        const el = $('chars'),
+          s = letters().join('');
+        if (el.value !== s) el.value = s;
+        schedule();
+      }
+      $('chars').oninput = (e) => {
+        if (!e.isComposing) normalize();
+      };
+      $('chars').oncompositionend = normalize;
+      $('layout').onchange = normalize;
+      for (const id of ['font', ...effects, 'route'])
+        $(id).onchange = () => {
+          if (effects.includes(id) || id === 'route') custom();
+          $('ramp').style.background = ramp();
+          schedule();
+        };
+      $('swap').onclick = () => {
+        custom();
+        endpoints.reverse();
+        update(0);
+        update(1);
+      };
+      for (const b of document.querySelectorAll('.bg'))
+        b.onclick = () => {
+          document.querySelector('.bg.active').classList.remove('active');
+          b.classList.add('active');
+          $('stage').className = 'stage ' + b.dataset.bg;
+        };
+      $('upload').onclick = () => $('file').click();
+      let fontId = 0;
+      $('file').onchange = async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        e.target.value = '';
+        $('msg').textContent = '';
+        try {
+          const name = 'Local' + ++fontId,
+            face = new FontFace(name, await file.arrayBuffer());
+          await face.load();
+          document.fonts.add(face);
+          $('font').add(new Option(file.name, name));
+          $('font').value = name;
+          schedule();
+        } catch {
+          $('msg').textContent = '字体读取失败，请尝试 TTF、OTF 或 WOFF 文件。';
+        }
+      };
+
+      // [10] 复制、导出与启动 · 小尺寸先高分辨率绘制再缩小，预览背景不参与合成。
+      function outputCanvas() {
+        const size = +$('size').value,
+          c = document.createElement('canvas');
+        c.width = c.height = Math.max(768, size);
+        render(c);
+        const out = document.createElement('canvas');
+        out.width = out.height = size;
+        let ctx = out.getContext('2d');
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(c, 0, 0, size, size);
+        return out;
+      }
+      $('save').onclick = () => {
+        const out = outputCanvas(),
+          size = out.width,
+          chars = letters();
+        const a = document.createElement('a');
+        a.download = 'rank-' + chars.join('').replace(/[\\/:*?"<>|]/g, '_') + '-' + size + '.png';
+        a.href = out.toDataURL('image/png');
+        a.click();
+      };
+      let copying = false,
+        copyTimer;
+      $('copy').onclick = async () => {
+        const btn = $('copy'),
+          out = outputCanvas();
+        clearTimeout(copyTimer);
+        copying = btn.disabled = true;
+        btn.textContent = '复制中…';
+        try {
+          await navigator.clipboard.write([
+            new ClipboardItem({
+              'image/png': new Promise((resolve, reject) =>
+                out.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('PNG 编码失败'))), 'image/png'),
+              ),
+            }),
+          ]);
+          btn.textContent = '已复制 ✓';
+          copyTimer = setTimeout(() => (btn.textContent = '复制'), 1600);
+        } catch {
+          btn.textContent = '复制';
+          $('copyImage').src = out.toDataURL('image/png');
+          $('manual').showModal();
+        } finally {
+          copying = false;
+          btn.disabled = !letters().length;
+        }
+      };
+
+      // 生成缩略图会依次写入预设参数，因此最后再应用默认的 SS。
+      buildPreviews();
+      // 标题图标复用 U 的渐变和等大布局，只在启动时绘制一次。
+      loadPreset(presets.find((p) => p[0] === 'U'));
+      $('chars').value = 'RS';
+      $('star').checked = false;
+      render($('logo'));
+      apply(presets.find((p) => p[0] === 'SS'));
+    </script>
+  </body>
+</html>
