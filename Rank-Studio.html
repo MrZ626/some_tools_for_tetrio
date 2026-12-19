@@ -208,19 +208,54 @@
         display: block;
         width: 100%;
       }
-      .primary {
-        background: var(--accent);
-        font-weight: 700;
-        color: #1c1434;
-        border: 0;
-        flex: 1;
-        padding: 12px;
+      .preview > .export {
+        flex-wrap: wrap;
+        padding: 13px 16px;
       }
-      .primary:hover {
-        background: #c7b7ff;
+      .sizes {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 4px;
+        flex: 1 1 294px;
+        min-width: 0;
       }
-      .export select {
-        padding: 11px;
+      .sizes label {
+        position: relative;
+        cursor: pointer;
+      }
+      .sizes input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        opacity: 0;
+        cursor: pointer;
+      }
+      .sizes span {
+        display: block;
+        text-align: center;
+        font: 12px/30px system-ui, sans-serif;
+        font-variant-numeric: tabular-nums;
+        background: #121319;
+        border: 1px solid transparent;
+        border-radius: 7px;
+      }
+      .sizes input:focus-visible + span {
+        outline: 2px solid var(--accent);
+        outline-offset: 1px;
+      }
+      .exportActions {
+        display: flex;
+        margin-left: auto;
+        gap: 6px;
+      }
+      .exportActions button {
+        width: 68px;
+        height: 32px;
+        padding: 0 4px;
+        font-size: 12px;
+        white-space: nowrap;
       }
       .controls {
         padding: 20px 22px;
@@ -361,6 +396,8 @@
         border-radius: 7px;
         border-color: transparent;
       }
+      .sizes label:hover span,
+      .sizes input:checked + span,
       #samples button:hover,
       #samples button.active {
         background: #302b42;
@@ -389,12 +426,6 @@
         }
         .colors {
           gap: 12px;
-        }
-        .export {
-          flex-wrap: wrap;
-        }
-        .export .primary {
-          min-width: 130px;
         }
       }
       @media (max-width: 760px) {
@@ -442,10 +473,6 @@
           max-width: 48%;
         }
       }
-      .export #copy {
-        padding: 11px 13px;
-        white-space: nowrap;
-      }
       #manual {
         background: #20212a;
         color: white;
@@ -462,11 +489,6 @@
       }
       #manual button {
         margin: auto;
-      }
-      @media (max-width: 940px) {
-        .export select {
-          width: 100%;
-        }
       }
       .effects.rule {
         display: grid;
@@ -550,28 +572,18 @@
             </div>
           </div>
           <div class="bar export">
-            <select id="size">
-              <option value="64">64 px</option>
-              <option value="128">128 px</option>
-              <option value="256" selected>256 px</option>
-              <option value="512">512 px</option>
-              <option value="1024">1024 px</option>
-              <option value="2048">2048 px</option>
-            </select>
-            <button id="copy" aria-live="polite">复制</button>
-            <button class="primary" id="save">
-              <svg
-                width="18"
-                height="18"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                viewBox="0 0 20 20"
-              >
-                <path d="M10 2V13M5 8L10 13L15 8M3 13V17H17V13" />
-              </svg>
-              导出
-            </button>
+            <form class="sizes" id="sizes" aria-label="导出尺寸（像素）">
+              <label><input type="radio" name="pixels" value="64" aria-label="64 px" /><span>64</span></label>
+              <label><input type="radio" name="pixels" value="128" aria-label="128 px" /><span>128</span></label>
+              <label><input type="radio" name="pixels" value="256" aria-label="256 px" checked /><span>256</span></label>
+              <label><input type="radio" name="pixels" value="512" aria-label="512 px" /><span>512</span></label>
+              <label><input type="radio" name="pixels" value="1024" aria-label="1024 px" /><span>1024</span></label>
+              <label><input type="radio" name="pixels" value="2048" aria-label="2048 px" /><span>2048</span></label>
+            </form>
+            <div class="exportActions">
+              <button id="copy" aria-live="polite">复制</button>
+              <button id="save">导出</button>
+            </div>
           </div>
           <dialog id="manual">
             浏览器不允许复制，请导出或右键图片选择“复制”
@@ -913,7 +925,7 @@
         if (name in reflection) $('shineStrength').value = reflection[name];
         $('chars').value = name;
         $('font').value = 'cut';
-        $('size').value = '256';
+        $('sizes').elements.namedItem('pixels').value = '256';
         $('msg').textContent = '';
         $('layout').value = /[+-]$/.test(name) ? 'sub' : 'stack';
         syncCurve();
@@ -1317,7 +1329,7 @@
 
       // [10] 复制、导出与启动 · 小尺寸先高分辨率绘制再缩小，预览背景不参与合成。
       function outputCanvas() {
-        const size = +$('size').value,
+        const size = +$('sizes').elements.namedItem('pixels').value,
           c = document.createElement('canvas');
         c.width = c.height = Math.max(768, size);
         render(c);
