@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A collection of unofficial, browser-based tools for the TETR.IO community by MrZ.">
+  <title>Random TETR.IO Tools</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%232e2845'/%3E%3Cpath d='M8 8h6v6H8z M15 8h6v6h-6z M22 8h6v6h-6z M15 15h6v6h-6z M15 22h6v6h-6z' fill='%23b9a3ff'/%3E%3C/svg%3E">
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      color-scheme: dark;
+      --bg: #101115;
+      --panel: #1a1b22;
+      --line: #32333e;
+      --muted: #adaebe;
+      --accent: #b9a3ff;
+      --inset: #121319;
+    }
+    body { margin: 0; background: var(--bg); color: #f3f3fa; font: 14px/1.5 system-ui, sans-serif; }
+    main { max-width: 1110px; padding: 28px 26px 36px; margin: auto; }
+    h1, h2, h3, p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .row { display: flex; align-items: center; gap: 10px; }
+    .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .muted { color: var(--muted); }
+    .icon { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    header { margin-bottom: 24px; }
+    header .brand { gap: 12px; }
+    .logo { width: 35px; height: 35px; flex: none; }
+    h1 { font-size: 20px; letter-spacing: -.6px; }
+    .button { padding: 8px 11px; background: #262730; border: 1px solid #3b3c48; border-radius: 8px; font-size: 13px; white-space: nowrap; }
+    .button:hover { border-color: var(--accent); }
+    .intro {
+      position: relative; overflow: hidden; isolation: isolate;
+      display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 22px;
+      padding: 32px; border: 1px solid var(--line); border-radius: 16px;
+      background: radial-gradient(ellipse at 90% 20%, #302743, transparent 65%), var(--panel);
+    }
+    .intro::before {
+      content: ''; position: absolute; inset: 0; z-index: -1;
+      background: radial-gradient(#ffffff12 .8px, transparent 1px) center/16px 16px;
+      mask-image: linear-gradient(to right, transparent 25%, #000);
+    }
+    .eyebrow { color: var(--accent); font-size: 11px; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; }
+    .intro h2 { font-size: clamp(26px, 4vw, 38px); letter-spacing: -.045em; line-height: 1.15; margin: 9px 0 12px; }
+    .intro p:not(.eyebrow) { max-width: 510px; color: var(--muted); }
+    .local-note { color: #d7caff; border: 1px solid #514568; background: #262237; border-radius: 8px; padding: 8px 11px; font-size: 12px; }
+    .local-note .icon { width: 15px; height: 15px; }
+    .catalog-section { margin-top: 30px; }
+    .section-heading { margin-bottom: 13px; align-items: baseline; }
+    .section-heading h2 { font-size: 16px; }
+    .section-heading h2 small { margin-left: 8px; font-size: 12px; font-weight: 400; }
+    .section-heading p { font-size: 12px; text-align: right; }
+    .catalog { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+    .card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; transition: border-color .15s, background .15s; }
+    .card:hover, .card:focus-visible { border-color: var(--accent); background: #20212a; }
+    .stage {
+      position: relative; display: grid; place-items: center; min-height: 178px; overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background: radial-gradient(#ffffff12 .8px, transparent 1px) center/16px 16px,
+        radial-gradient(ellipse, var(--glow, #292637), #111218 76%);
+    }
+    .stage > svg { display: block; width: 100%; max-width: 290px; height: 178px; transition: transform .2s ease; }
+    .card:hover .stage > svg { transform: translateY(-3px); }
+    .card-body { flex: 1; padding: 18px 20px 16px; display: flex; flex-direction: column; }
+    .card h3 { font-size: 17px; letter-spacing: -.3px; }
+    .description { color: var(--muted); margin: 9px 0 18px; }
+    .card-action { display: flex; align-items: center; justify-content: flex-end; gap: 5px; margin-top: auto; border-top: 1px solid var(--line); padding-top: 12px; color: var(--accent); font-size: 13px; font-weight: 550; }
+    .card-action .icon { transition: transform .15s; }
+    .card:hover .card-action .icon { transform: translateX(3px); }
+    footer { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 18px; color: var(--muted); font-size: 12px; flex-wrap: wrap; }
+    footer a { text-decoration: underline; text-underline-offset: 2px; }
+    footer a:hover { color: var(--accent); }
+    @media (max-width: 760px) {
+      main { padding: 20px 16px 28px; }
+      .intro { padding: 24px; }
+    }
+    @media (max-width: 440px) {
+      h1 { font-size: 16px; }
+      header .brand { gap: 8px; }
+      .logo { width: 30px; height: 30px; }
+      header .button { padding: 7px 9px; }
+      .intro { padding: 20px; }
+      .section-heading { align-items: start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="bar">
+      <div class="row brand">
+        <svg class="logo" viewBox="0 0 36 36" aria-hidden="true">
+          <rect x=".5" y=".5" width="35" height="35" rx="9" fill="#2e2845" stroke="#514568"/>
+          <path d="M8 8h6v6H8z M15 8h6v6h-6z M22 8h6v6h-6z M15 15h6v6h-6z M15 22h6v6h-6z" fill="#b9a3ff"/>
+        </svg>
+        <h1>Random TETR.IO Tools</h1>
+      </div>
+      <a class="button row" href="https://github.com/MrZ626/some_tools_for_tetrio">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.1-1.5 6.1-6.7a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6s-1.1-.4-3.7 1.4a12.9 12.9 0 0 0-6.7 0C5.7.9 4.6 1.3 4.6 1.3a4.8 4.8 0 0 0-.1 3.6A5.2 5.2 0 0 0 3.1 8.5c0 5.2 3.1 6.4 6.1 6.7a3.4 3.4 0 0 0-.9 2.6V22"/></svg>
+        GitHub
+      </a>
+    </header>
+
+    <section class="intro" aria-labelledby="intro-title">
+      <div>
+        <p class="eyebrow">Community toolbox</p>
+        <h2 id="intro-title">Let's make something funny!</h2>
+        <p>A collection of creative tools about TETR.IO.</p>
+      </div>
+    </section>
+
+    <!-- Directory: add another .card inside the catalog for a new tool.
+         For articles or other resources, repeat .catalog-section with its own heading.
+         Keep hrefs relative so this page works from GitHub Pages and from disk. -->
+    <section class="catalog-section" aria-labelledby="studios-title">
+      <div class="bar section-heading">
+        <h2 id="studios-title">Studios<small class="muted">all offline tools</small></h2>
+      </div>
+      <div class="catalog">
+        <a class="card" href="./Rank-Studio.html" aria-labelledby="rank-title" aria-describedby="rank-description">
+          <div class="stage" style="--glow: #302343">
+            <svg viewBox="0 0 290 178" aria-hidden="true">
+              <defs>
+                <linearGradient id="rank-fill" x2=".3" y2="1"><stop stop-color="#eed6ff"/><stop offset=".45" stop-color="#c69aff"/><stop offset="1" stop-color="#7956da"/></linearGradient>
+                <linearGradient id="rank-edge" x2="0" y2="1"><stop stop-color="#f3dbff"/><stop offset="1" stop-color="#6941be"/></linearGradient>
+              </defs>
+              <path d="M98 35h-12v12m106-12h12v12M86 131v12h12m106-12v12h-12" fill="none" stroke="#76758a" stroke-width="1.3"/>
+              <g transform="translate(145 89)">
+                <path d="M-50-39 0-57 50-39 50 22 0 57-50 22z" fill="#1d152d" stroke="#41345a" stroke-width="2"/>
+                <path d="M-42-33 0-49 42-33 42 18 0 48-42 18z" fill="#33204d" stroke="url(#rank-edge)" stroke-width="2.4"/>
+                <path d="M-29-28h19L0-10 10-28h19L10 0l19 29H10L0 11l-10 18h-19L-10 0z" fill="url(#rank-fill)" stroke="#f7e3ff" stroke-width="1.1" stroke-linejoin="round"/>
+                <path d="M-18 34 0 41 18 34" fill="none" stroke="#b9a3ff" stroke-width="1.2"/>
+              </g>
+              <g fill="#dbbaff"><path d="m70 62 3 6 6 3-6 3-3 6-3-6-6-3 6-3z"/><path d="m222 99 2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="bar"><h3 id="rank-title">Rank Studio</h3></div>
+            <p class="description" id="rank-description">Create your own Tetra League rank icons with custom lettering, colors and effects!</p>
+            <div class="card-action">Open <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></div>
+          </div>
+        </a>
+
+        <a class="card" href="./Tarot-Studio.html" aria-labelledby="tarot-title" aria-describedby="tarot-description">
+          <div class="stage" style="--glow: #3a292f">
+            <svg viewBox="0 0 290 178" aria-hidden="true">
+              <g transform="rotate(12 170 91)">
+                <rect x="133" y="32" width="79" height="111" rx="5" fill="#382840" stroke="#bb9dc7" stroke-width="1.4"/>
+                <rect x="138" y="37" width="69" height="101" rx="3" fill="none" stroke="#9b7fa8"/>
+                <path d="M172.5 44 199 88 172.5 132 146 88z" fill="none" stroke="#b29cbd"/>
+                <circle cx="172.5" cy="88" r="18" fill="none" stroke="#d3b5dc"/>
+                <path d="m172.5 64 5 17 17 7-17 6-5 18-6-18-16-6 16-7z" fill="#bda3cd"/>
+              </g>
+              <g transform="rotate(-9 120 90)">
+                <rect x="82" y="20" width="85" height="119" rx="5" fill="#221924" opacity=".5" transform="translate(3 5)"/>
+                <rect x="82" y="20" width="85" height="119" rx="5" fill="#dfcaa5" stroke="#f0d9b4"/>
+                <rect x="88" y="26" width="73" height="107" rx="3" fill="none" stroke="#76564f"/>
+                <text x="124.5" y="37" font-size="8" text-anchor="middle" fill="#76564f" font-family="Georgia, serif">XVII</text>
+                <rect x="93" y="42" width="63" height="71" rx="2" fill="#524052"/>
+                <circle cx="124.5" cy="72" r="20" fill="none" stroke="#dbbd91" stroke-opacity=".65"/>
+                <path d="m124.5 49 4.5 16.5 16.5 6.5-16.5 5.5-4.5 17-5-17-16-5.5 16-6.5z" fill="#f4d5a2"/>
+                <path d="m93 108 19-22 14 13 12-17 18 26v5H93z" fill="#a08389"/>
+                <path d="m100 56 3 3-3 3-3-3zm46-3 2 2-2 2-2-2z" fill="#eed2a5"/>
+                <text x="124.5" y="126" text-anchor="middle" font-family="Georgia, serif" font-size="8" font-weight="bold" letter-spacing="1" fill="#76564f">THE STAR</text>
+              </g>
+              <g stroke="#d9b394" fill="none" stroke-opacity=".7"><path d="M64 64v12m-6-6h12m154 11v12m-6-6h12"/><circle cx="69" cy="112" r="2"/></g>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="bar"><h3 id="tarot-title">Tarot Studio</h3></div>
+            <p class="description" id="tarot-description">Design two-sided QP2 tarot cards with your own artwork and palettes!</p>
+            <div class="card-action">Open <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></div>
+          </div>
+        </a>
+
+        <a class="card" href="./Toy-Studio.html" aria-labelledby="toy-title" aria-describedby="toy-description">
+          <div class="stage" style="--glow: #213b3b">
+            <svg viewBox="0 0 290 178" aria-hidden="true">
+              <defs>
+                <linearGradient id="toy-panel" x2="0" y2="1"><stop stop-color="#295652"/><stop offset="1" stop-color="#183533"/></linearGradient>
+                <g id="toy-tile"><rect width="19" height="19" rx="2" fill="currentColor"/><path d="M2 17V2h15M3 16h13V3" fill="none" stroke="#fff" stroke-opacity=".25"/><path d="M2 17h15V2" fill="none" stroke="#000" stroke-opacity=".3"/></g>
+                <path id="toy-star" d="m0-6 1.8 3.8 4.2.6-3 3 .7 4.2L0 3.6l-3.7 2 .7-4.2-3-3 4.2-.6z"/>
+              </defs>
+              <g transform="rotate(-7 145 89)">
+                <rect x="91" y="22" width="108" height="134" rx="9" fill="#0e181c" stroke="#476961" transform="translate(4 5)"/>
+                <rect x="91" y="22" width="108" height="134" rx="9" fill="url(#toy-panel)" stroke="#78afa0" stroke-width="1.5"/>
+                <rect x="102" y="35" width="86" height="86" rx="4" fill="#0e2323" stroke="#547b72"/>
+                <g color="#d8a2ef"><use href="#toy-tile" x="116" y="60"/><use href="#toy-tile" x="135" y="60"/><use href="#toy-tile" x="154" y="60"/><use href="#toy-tile" x="135" y="41"/></g>
+                <g color="#63cfb3"><use href="#toy-tile" x="116" y="98"/><use href="#toy-tile" x="116" y="79"/><use href="#toy-tile" x="135" y="79"/><use href="#toy-tile" x="154" y="79"/></g>
+                <g color="#f6ca77"><use href="#toy-tile" x="135" y="98"/><use href="#toy-tile" x="154" y="98"/></g>
+                <g fill="#f4d48d"><use href="#toy-star" x="124" y="136"/><use href="#toy-star" x="138" y="136"/><use href="#toy-star" x="152" y="136"/><use href="#toy-star" x="166" y="136"/></g>
+              </g>
+              <g fill="none" stroke="#7eb9aa" stroke-opacity=".65"><path d="M66 54v14m-7-7h14m153 45v14m-7-7h14"/><circle cx="218" cy="48" r="2"/><circle cx="72" cy="121" r="2"/></g>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="bar"><h3 id="toy-title">Toy Studio</h3></div>
+            <p class="description" id="toy-description">Make custom toy request cards from 2026 Christmas event!</p>
+            <div class="card-action">Open <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <p>Made by <a href="https://ch.tetr.io/u/mrz">MrZ</a> · Unofficial fan-made project. Not affiliated with TETR.IO.</p>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,11 +1,14 @@
 # Some Tools for TETR.IO
 
-## Rank Studio & Toy Studio
+## Online Toolbox
 
-> offline html tool, no installation required
+[Open the toolbox on GitHub Pages](https://mrz626.github.io/some_tools_for_tetrio/)
 
-- [Rank Studio](./Rank-Studio.html) — Making your own tetra league rank icon
-- [Toy Studio](./Toy-Studio.html) — Making your own 2026 Christmas event toy
+> Offline HTML tools, no installation required. Each Studio can also be opened directly in a browser.
+
+- [Rank Studio](./Rank-Studio.html) — Make your own Tetra League rank icon
+- [Tarot Studio](./Tarot-Studio.html) — Make your own tarot card
+- [Toy Studio](./Toy-Studio.html) — Make your own 2026 Christmas event toy
 
 ## Game Resources
 
