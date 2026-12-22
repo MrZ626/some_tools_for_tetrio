@@ -1,8 +1,8 @@
-# Some Tools for TETR.IO
+# Random TETR.IO Tools
 
 ## Online Toolbox
 
-[Open the toolbox on GitHub Pages](https://mrz626.github.io/some_tools_for_tetrio/)
+[Open the toolbox on GitHub Pages](https://mrz626.github.io/random_tio_tools/)
 
 > Offline HTML tools, no installation required. Each Studio can also be opened directly in a browser.
 
