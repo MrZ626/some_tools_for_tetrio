@@ -112,11 +112,15 @@
       .tools button.plain { padding-inline: 4px; }
       .tools .divider { margin: 0 1px; }
     }
-    #palette { display: grid; grid-template-columns: repeat(9, 1fr); gap: 7px; margin: 13px 0 16px; }
-    #palette button { background: var(--inset); padding: 5px; border-radius: 7px; aspect-ratio: 1; }
+    #palette { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 5px; margin: 13px 0 16px; }
+    #palette button { background: var(--inset); padding: 3px; border-radius: 6px; aspect-ratio: 1; }
     #palette button[aria-pressed=true] { border-color: var(--accent); box-shadow: 0 0 0 1.5px var(--accent); }
     #palette canvas { width: 100%; }
     #palette svg { width: 75%; height: 75%; }
+    @container (max-width: 360px) {
+      #palette { gap: 3px; }
+      #palette button { padding: 1px; border-radius: 4px; }
+    }
     #board { width: min(100%, 312px); margin: auto; touch-action: none; cursor: crosshair; border-radius: 4px; box-shadow: 0 0 0 1px #494b5c; }
     .checks { gap: 18px; margin-bottom: 18px; }
     .check { display: flex; gap: 5px; align-items: center; font-size: 12px; color: var(--muted); cursor: pointer; }
@@ -151,8 +155,6 @@
       .layout { grid-template-columns: 1fr; }
       .stage { min-height: 0; height: min(46dvh, 420px); flex: auto; }
       header small { display: none; }
-      #palette { gap: 5px; }
-      #palette button { padding: 3px; }
     }
     @media (max-width: 760px) {
       main { padding-top: 16px; }
@@ -416,7 +418,23 @@
     ];
     const colors = ['#ff0066', '#00d142', '#596aff', '#ff5500', '#8f0048'];
     const starColors = ['#bdeaff', '#b6ff73', '#ff7aaf', '#ffca53', '#efa1ff'];
-    const N = 12, brushes = 'ZLOSIJTX.', tiles = {}, stars = [];
+    // Palette order determines number keys (1–9, then 0). Atlas slots are zero-based.
+    // Frosty stores dark gray before light gray, unlike the palette.
+    const brushes = [
+      { ch: 'Z', label: 'Red',        slot: 0, rgb: [-16, -19, 3] },
+      { ch: 'L', label: 'Orange',     slot: 1, rgb: [-12, -9, 5] },
+      { ch: 'O', label: 'Yellow',     slot: 2, rgb: [3, 6, 0] },
+      { ch: 'S', label: 'Green',      slot: 3, rgb: [7, 17, 7] },
+      { ch: 'I', label: 'Cyan',       slot: 4, rgb: [16, 21, 2] },
+      { ch: 'J', label: 'Blue',       slot: 5, rgb: [0, -11, -6] },
+      { ch: 'T', label: 'Purple',     slot: 6, rgb: [-12, -23, -4] },
+      { ch: 'Q', label: 'Light gray', slot: 8, lightText: true },
+      { ch: 'W', label: 'Dark gray',  slot: 7, lightText: true },
+      { ch: 'X', label: 'Keep empty' },
+      { ch: '.', label: 'Eraser', key: 'E' },
+    ];
+    const brushKeys = new Map();
+    const N = 12, tiles = {}, stars = [];
     const emptyBoard = () => Array.from({length: N}, () => Array(N).fill('.'));
     let cells = emptyBoard(), rating = 1, chosen = 4, brush = 'I';
     const previewSize = 1024;
@@ -546,17 +564,18 @@
 
     // [3] Crop 96px tiles from the Frosty atlas and adjust their colors to match the game.
     function makeTiles(skin) {
-      const offsets = [[-16,-19,3], [-12,-9,5], [3,6,0], [7,17,7], [16,21,2], [0,-11,-6], [-12,-23,-4]];
-      offsets.forEach((rgb, i) => {
+      for (const {ch, slot, rgb} of brushes) {
+        if (slot === undefined) continue;
         const tile = surface(96), ctx = tile.getContext('2d');
-        ctx.drawImage(skin, i % 5 * 96, Math.floor(i / 5) * 96, 96, 96, 0, 0, 96, 96);
+        ctx.drawImage(skin, slot % 5 * 96, Math.floor(slot / 5) * 96, 96, 96, 0, 0, 96, 96);
+        tiles[ch] = tile;
+        if (!rgb) continue;
         const pixels = ctx.getImageData(0, 0, 96, 96);
         for (let j = 0; j < pixels.data.length; j += 4) {
           for (let c = 0; c < 3; c++) pixels.data[j + c] += rgb[c];
         }
         ctx.putImageData(pixels, 0, 0);
-        tiles[brushes[i]] = tile;
-      });
+      }
     }
     function pattern(rows) {
       const blocks = [], marks = [];
@@ -682,7 +701,7 @@
       cells = emptyBoard();
       const x = Math.floor((N - rows[0].length) / 2), y = Math.floor((N - rows.length) / 2);
       rows.forEach((row, j) => cells[y + j].splice(x, row.length, ...row));
-      selectBrush(data.match(/[ZLOSIJT]/)[0]);
+      selectBrush(Array.from(data).find(ch => tiles[ch]));
       $('card').checked = true;
       updateCardMode();
     }
@@ -718,13 +737,14 @@
       for (const btn of $('palette').children) pressed(btn, btn.dataset.brush === ch);
     }
     function palette() {
-      const labels = ['Red', 'Orange', 'Yellow', 'Green', 'Cyan', 'Blue', 'Purple', 'Keep empty', 'Eraser'];
-      Array.from(brushes).forEach((ch, i) => {
+      brushes.forEach(({ch, label, key = ch, lightText}, i) => {
         const btn = document.createElement('button');
-        const shortcut = ch === '.' ? 'E' : ch;
-        btn.title = `${labels[i]} (${i + 1} / ${shortcut})`;
+        const shortcuts = ['1234567890'[i], key].filter(Boolean);
+        for (const shortcut of shortcuts) brushKeys.set(shortcut, ch);
+        if (key !== ch) brushKeys.set(ch, ch);
+        btn.title = `${label} (${shortcuts.join(' / ')})`;
         if (ch === '.') btn.title += ' · Right-drag to erase';
-        btn.setAttribute('aria-keyshortcuts', `${i + 1} ${shortcut}`);
+        btn.setAttribute('aria-keyshortcuts', shortcuts.join(' '));
         btn.setAttribute('aria-label', btn.title); btn.dataset.brush = ch;
         if (ch === '.') {
           btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M9 20 3 14a2 2 0 0 1 0-3l8-8a2 2 0 0 1 3 0l7 7a2 2 0 0 1 0 3l-7 7H9ZM6 8l11 9M13 20h9"/></svg>';
@@ -733,7 +753,8 @@
           if (ch === 'X') cross(ctx, 48, 48, 110);
           else {
             ctx.drawImage(tiles[ch], 0, 0);
-            ctx.fillStyle = '#10091d99'; ctx.textAlign = 'center'; ctx.font = 'bold 46px monospace';
+            ctx.fillStyle = lightText ? '#ffffffcf' : '#10091d99';
+            ctx.textAlign = 'center'; ctx.font = 'bold 46px monospace';
             ctx.fillText(ch, 48, 64);
           }
           btn.append(icon);
@@ -835,9 +856,7 @@
           if (key !== 'Z' && key !== 'Y') return;
           e.preventDefault();
           $(key === 'Y' || e.shiftKey ? 'redo' : 'undo').click();
-        } else if (/^[1-9]$/.test(key)) {
-          selectBrush(brushes[Number(key) - 1]);
-        } else if (brushes.includes(key) || key === 'E') selectBrush(key === 'E' ? '.' : key);
+        } else if (brushKeys.has(key)) selectBrush(brushKeys.get(key));
       });
     }
 
