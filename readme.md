@@ -6,9 +6,9 @@
 
 > Offline HTML tools, no installation required. Each Studio can also be opened directly in a browser.
 
-- [Rank Studio](./Rank-Studio.html) — Make your own Tetra League rank icon
-- [Tarot Studio](./Tarot-Studio.html) — Make your own tarot card
-- [Toy Studio](./Toy-Studio.html) — Make your own 2026 Christmas event toy
+- [Rank Studio](./docs/Rank-Studio.html) — Make your own Tetra League rank icon
+- [Tarot Studio](./docs/Tarot-Studio.html) — Make your own tarot card
+- [Toy Studio](./docs/Toy-Studio.html) — Make your own 2026 Christmas event toy
 
 ## Game Resources
 
