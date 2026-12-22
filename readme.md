@@ -2,12 +2,10 @@
 
 ## Rank Studio & Toy Studio
 
-Download either HTML file and open it in a browser. Both tools work offline without installation.
+> offline html tool, no installation required
 
-- [Rank Studio](./Rank-Studio.html) — Create rank icons from presets or custom text. Adjust the font, layout, colors, and effects.
-- [Toy Studio](./Toy-Studio.html) — Choose a toy preset or draw your own. Press `1`–`9` to select a tool and right-drag to erase. Uncheck **Card** to export just the toy.
-
-Choose a size (64–2048 px), then click **Copy** or **Export** for a transparent PNG.
+- [Rank Studio](./Rank-Studio.html) — Making your own tetra league rank icon
+- [Toy Studio](./Toy-Studio.html) — Making your own 2026 Christmas event toy
 
 ## Game Resources
 
