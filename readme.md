@@ -1,5 +1,14 @@
 # Some Tools for TETR.IO
 
+## Rank Studio & Toy Studio
+
+Download either HTML file and open it in a browser. Both tools work offline without installation.
+
+- [Rank Studio](./Rank-Studio.html) — Create rank icons from presets or custom text. Adjust the font, layout, colors, and effects.
+- [Toy Studio](./Toy-Studio.html) — Choose a toy preset or draw your own. Press `1`–`9` to select a tool and right-drag to erase. Uncheck **Card** to export just the toy.
+
+Choose a size (64–2048 px), then click **Copy** or **Export** for a transparent PNG.
+
 ## Game Resources
 
 Game itself loads resources from these links:
