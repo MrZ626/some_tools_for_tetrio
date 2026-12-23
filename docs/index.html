@@ -70,6 +70,10 @@
     .card-action { display: flex; align-items: center; justify-content: flex-end; gap: 5px; margin-top: auto; border-top: 1px solid var(--line); padding-top: 12px; color: var(--accent); font-size: 13px; font-weight: 550; }
     .card-action .icon { transition: transform .15s; }
     .card:hover .card-action .icon { transform: translateX(3px); }
+    @media (min-width: 640px) {
+      .doc-card { flex-direction: row; }
+      .doc-card .stage { width: calc((100% - 32px) / 3); border-bottom: 0; border-right: 1px solid var(--line); }
+    }
     footer { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 18px; color: var(--muted); font-size: 12px; flex-wrap: wrap; }
     footer a { text-decoration: underline; text-underline-offset: 2px; }
     footer a:hover { color: var(--accent); }
@@ -114,12 +118,41 @@
       </div>
     </section>
 
+    <section class="catalog-section" aria-labelledby="docs-title">
+      <div class="bar section-heading">
+        <h2 id="docs-title">Docs</h2>
+      </div>
+      <a class="card doc-card" href="./QP2-Doc.html" aria-labelledby="qp2-title" aria-describedby="qp2-description">
+        <div class="stage" style="--glow: #30294b">
+          <svg viewBox="0 0 290 178" aria-hidden="true">
+            <g stroke-linejoin="round">
+              <path d="M68 50Q112 42 145 62Q178 42 222 50V134Q180 125 145 145Q110 125 68 134Z" fill="#493875" stroke="#af93f8" stroke-width="2"/>
+              <path d="M74 44Q113 36 145 56Q177 36 216 44V127Q177 120 145 139Q113 120 74 127Z" fill="#9881ce" stroke="#cebaff"/>
+              <path d="M79 36Q115 30 145 50V135Q115 114 79 120Z" fill="#e2d8ff"/>
+              <path d="M211 36Q175 30 145 50V135Q175 114 211 120Z" fill="#bba5ff"/>
+              <g stroke="#735aaf" stroke-width="3" stroke-linecap="round" fill="none">
+                <path d="M91 84q21-1 41 9m-41 1q21-1 41 9m-41 1q14-1 25 4M158 88q17-9 40-9m-40 19q17-9 40-9m-40 19q9-5 19-7"/>
+              </g>
+              <path fill="#735aaf" transform="translate(97 49) skewY(10)" d="M0 0h10v10H0zM12 0h10v10H12zM24 0h10v10H24zM12 12h10v10H12z"/>
+              <path d="M179 36q8-2 16-2v36l-8-6-8 9Z" fill="#ffda91" stroke="#b68352"/>
+              <path d="m58 80 2 6 6 2-6 2-2 6-2-6-6-2 6-2zm173-46 2 7 7 2-7 2-2 7-2-7-7-2 7-2z" fill="#d6c5ff"/>
+            </g>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3 id="qp2-title">QP2 Doc</h3>
+          <p class="description" id="qp2-description">A guide to Quick Play 2 mechanics, from the altitude multiplier to incoming attacks and Mods.</p>
+          <div class="card-action">Open <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></div>
+        </div>
+      </a>
+    </section>
+
     <!-- Directory: add another .card inside the catalog for a new tool.
          For articles or other resources, repeat .catalog-section with its own heading.
          Keep hrefs relative so this page works from GitHub Pages and from disk. -->
     <section class="catalog-section" aria-labelledby="studios-title">
       <div class="bar section-heading">
-        <h2 id="studios-title">Studios<small class="muted">all offline tools</small></h2>
+        <h2 id="studios-title">Studios<small class="muted">(offline tools)</small></h2>
       </div>
       <div class="catalog">
         <a class="card" href="./Rank-Studio.html" aria-labelledby="rank-title" aria-describedby="rank-description">

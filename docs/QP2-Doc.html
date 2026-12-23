@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QP2 Doc</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath fill='%23b9a3ff' d='M1 6Q10 4 17 9V32Q10 27 1 29ZM35 6Q26 4 19 9V32Q26 27 35 29Z'/%3E%3Cpath fill='%23ffda91' d='M25 5h6v15l-3-3-3 3Z'/%3E%3C/svg%3E">
+  <style>
+    * { box-sizing: border-box; }
+    :root { color-scheme: dark; --bg: #101115; --line: #32333e; --muted: #adaebe; --accent: #b9a3ff; }
+    body { max-width: 1110px; margin: auto; padding: 28px 26px 36px; background: var(--bg); color: #f3f3fa; font: 14px/1.5 system-ui, sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    svg { flex: none; width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    header, .languages, [role="tab"] { display: flex; align-items: center; gap: 10px; }
+    header { margin-bottom: 18px; }
+    .logo { width: 35px; height: 35px; stroke: none; }
+    h1 { margin: 0; font-size: 20px; letter-spacing: -.6px; white-space: nowrap; }
+    small { margin-left: 4px; border-left: 1px solid #40414e; padding-left: 14px; color: var(--muted); font-size: 12px; }
+    .languages {
+      margin-left: auto; padding: 3px; gap: 2px; height: 36px; cursor: pointer;
+      border: 1px solid #3b3c48; border-radius: 8px; background: #1a1b22;
+      font: inherit; font-size: 13px; font-weight: 550; color: var(--muted);
+    }
+    .languages:hover { border-color: var(--accent); }
+    .languages span { padding: 0 9px; line-height: 28px; border-radius: 5px; }
+    :root:lang(en) .languages span:lang(en),
+    :root:lang(zh) .languages span:lang(zh) { color: #decfff; background: #39304f; }
+    [role="tablist"] {
+      position: sticky; top: 0; z-index: 1; display: flex; overflow-x: auto;
+      background: var(--bg); box-shadow: inset 0 -1px var(--line); scrollbar-width: thin;
+    }
+    [role="tab"] {
+      flex: 1 0 auto; justify-content: center; gap: 8px; padding: 14px 16px 12px;
+      color: var(--muted); font-weight: 550; white-space: nowrap; border-bottom: 2px solid transparent;
+    }
+    [role="tab"]:focus-visible { outline-offset: -3px; }
+    [role="tab"]:hover { color: white; background: #ffffff06; }
+    [role="tab"][aria-selected="true"] { color: var(--accent); border-color: currentColor; background: linear-gradient(transparent, #b9a3ff12); }
+    @media (max-width: 760px) {
+      body { padding: 20px 16px 28px; }
+      header { margin-bottom: 12px; }
+      small { display: none; }
+      [role="tab"] { padding-inline: 13px; }
+    }
+    @media (max-width: 440px) {
+      header { gap: 7px; }
+      .logo { width: 30px; height: 30px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <svg class="logo" viewBox="0 0 36 36" aria-hidden="true">
+      <path fill="#7056b4" stroke="#bb9ffe" stroke-width="1.3" d="M1 8Q10 6 18 11Q26 6 35 8V30Q26 28 18 33Q10 28 1 30Z"/>
+      <path fill="#e2d8ff" d="M3 4Q11 3 17.3 8V30Q11 25 3 26Z"/>
+      <path fill="#bba5ff" d="M33 4Q25 3 18.7 8V30Q25 25 33 26Z"/>
+      <path stroke="#8268ba" stroke-width="1.4" d="M6 10q4 0 8 2m-8 3q4 0 8 2m-8 3q3 0 5 1"/>
+      <path fill="#ffda91" stroke="#735137" stroke-width=".7" d="M24 5q3-1.4 6-1.4V19l-3-2.6-3 2.6Z"/>
+    </svg>
+    <h1>QP2 Doc</h1><small lang="en">Design &amp; Write By MrZ, Built By GPT-6.3-Astra</small>
+    <button class="languages" type="button">
+      <span lang="en">EN</span>
+      <span lang="zh-CN">中文</span>
+    </button>
+  </header>
+
+  <div role="tablist" aria-label="Chapters">
+    <a role="tab" href="#multiplier" data-zh="推进器">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 9-6 9 6m-18-6 9-6 9 6m-13 9 4-3 4 3"/></svg>
+      <span>Multiplier</span>
+    </a>
+    <a role="tab" href="#attack" data-zh="攻击">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2 4 14h7l-1 8 10-13h-7Z"/></svg>
+      <span>Attack</span>
+    </a>
+    <a role="tab" href="#damage" data-zh="受击">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 3v5q0 7-8 11-8-4-8-11V6Z"/><path d="m13 7-3 5h4l-3 5"/></svg>
+      <span>Damage</span>
+    </a>
+    <a role="tab" href="#garbage" data-zh="垃圾行">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v16h18V4M3 15h7m5 0h6M3 10h3m5 0h10"/></svg>
+      <span>Garbage</span>
+    </a>
+    <a role="tab" href="#cancellation" data-zh="连续抵消">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h17l-5-5m8 13H5l5 5"/></svg>
+      <span>Cancellation</span>
+    </a>
+    <a role="tab" href="#tower" data-zh="时间与楼层">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M6 21V10L4 8V3h4v3h2V3h4v3h2V3h4v5l-2 2v11M6 10h12m-8 11v-5a2 2 0 0 1 4 0v5"/></svg>
+      <span>Tower</span>
+    </a>
+    <a role="tab" href="#mods" data-zh="Mod">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="13" height="18" rx="2"/><path d="M5 6 2 7l3 13m9.5-13 3 5-3 5-3-5Z"/></svg>
+      <span>Mods</span>
+    </a>
+  </div>
+  <main></main>
+
+  <script>
+    const tablist = document.querySelector('[role="tablist"]');
+    const tabs = [...tablist.querySelectorAll('a')];
+    const languages = document.querySelector('.languages');
+    const panels = tabs.map(tab => {
+      const chapter = tab.hash.slice(1);
+      tab.id = 'tab-' + chapter;
+      tab.dataset.en = tab.querySelector('span').textContent;
+      const panel = document.createElement('section');
+      panel.id = 'panel-' + chapter;
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tab.id);
+      tab.setAttribute('aria-controls', panel.id);
+      document.querySelector('main').append(panel);
+      return panel;
+    });
+
+    function showChapter() {
+      const selected = tabs.find(tab => tab.hash === location.hash) || tabs[0];
+      tabs.forEach((tab, i) => {
+        const active = tab === selected;
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+        panels[i].hidden = !active;
+      });
+      selected.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+
+    tablist.addEventListener('keydown', event => {
+      const index = tabs.indexOf(event.target);
+      if (index < 0 || event.altKey || event.ctrlKey || event.metaKey) return;
+      const next = {
+        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length,
+        Home: 0, End: tabs.length - 1, ' ': index
+      }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      tabs[next].focus();
+      tabs[next].click();
+    });
+    window.addEventListener('hashchange', showChapter);
+
+    function setLanguage(lang) {
+      const zh = lang === 'zh-CN';
+      document.documentElement.lang = lang;
+      languages.setAttribute('aria-label', zh ? '切换到英文' : 'Switch to Chinese');
+      tablist.setAttribute('aria-label', zh ? '章节' : 'Chapters');
+      for (const tab of tabs) tab.querySelector('span').textContent = zh ? tab.dataset.zh : tab.dataset.en;
+      showChapter();
+    }
+
+    const languageKey = 'qp2-doc-language';
+    let lang = navigator.language.startsWith('zh') ? 'zh-CN' : 'en';
+    try { lang = localStorage.getItem(languageKey) || lang; } catch {}
+    setLanguage(lang);
+    languages.addEventListener('click', () => {
+      const next = document.documentElement.lang === 'en' ? 'zh-CN' : 'en';
+      setLanguage(next);
+      try { localStorage.setItem(languageKey, next); } catch {}
+    });
+  </script>
+</body>
+</html>
