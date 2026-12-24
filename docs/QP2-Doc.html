@@ -78,6 +78,109 @@
     .garbage-steps li > ol > li + li { margin-top: 4px; }
     .hyperspeed-tips { margin: 8px 0 0; padding-left: 22px; }
     .hyperspeed-tips li + li { margin-top: 6px; }
+    .about-credits { display: grid; grid-template-columns: 1fr; gap: 1px; margin: 0; padding: 0; list-style: none; }
+    .about-credits li { position: relative; padding-left: 9px; color: #b4afcb; font-size: 10.5px; line-height: 1.5; }
+    .about-credits li::before { content: ""; position: absolute; left: 0; top: .62em; width: 3px; height: 3px; border-radius: 50%; background: #ffda9199; }
+    .about-source { margin-top: 6px; color: #a8a2c2; font-size: 11px; line-height: 1.55; }
+    main .book-notes a { color: #ffda91; text-decoration-color: #ffda9170; }
+    main .book-notes a:hover { color: #fff4d8; }
+    .nowrap { white-space: nowrap; }
+    .book-cover {
+      position: relative; isolation: isolate; overflow: hidden;
+      display: flex; min-height: 540px; padding: 24px 30px 24px 56px;
+      border: 1px solid #3d4264; border-radius: 9px 16px 16px 9px;
+      background:
+        radial-gradient(50% 46% at 79% 24%, #3f4d9340 0%, transparent 72%),
+        radial-gradient(44% 40% at 83% 64%, #ffce761c 0%, transparent 74%),
+        radial-gradient(70% 80% at 8% 100%, #34246266 0%, transparent 62%),
+        linear-gradient(150deg, #050711 0%, #0a0f25 49%, #110a20 100%);
+      box-shadow: 0 26px 60px #00000066, inset 0 0 0 1px #ffffff0a;
+    }
+    .book-stars {
+      position: absolute; inset: 0; z-index: 0; pointer-events: none;
+      background: url("tower/stars.png") center / 300px auto repeat;
+      mix-blend-mode: screen; opacity: .6;
+      -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 78%, #0008 100%);
+      mask-image: linear-gradient(180deg, #000 0%, #000 78%, #0008 100%);
+    }
+    .book-cover::before {
+      content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: linear-gradient(115deg, transparent 38%, #ffffff08 50%, transparent 62%);
+    }
+    .book-spine {
+      position: absolute; inset: 0 auto 0 0; width: 24px; z-index: 1;
+      background: linear-gradient(90deg, #080612, #2d2455 42%, #171131 78%, #080612);
+      box-shadow: inset -1px 0 #ffffff14, 3px 0 14px #00000080;
+    }
+    .book-spine::after {
+      content: ""; position: absolute; top: 24px; bottom: 24px; left: 9px; width: 3px;
+      border-radius: 2px;
+      background: repeating-linear-gradient(#cbb7ff70 0 9px, transparent 9px 18px);
+      box-shadow: 0 0 12px #b9a3ff40;
+    }
+    .book-in { display: flex; flex-direction: column; width: 37%; min-width: 0; }
+    .book-top { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; color: #cfc4ea; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; }
+    .book-kicker { padding: 5px 11px; border: 1px solid #ffffff2b; border-radius: 999px; background: #ffffff08; }
+    .book-hero { position: relative; z-index: 2; margin: 6px 0 14px; }
+    .book-main { min-width: 0; padding: 12px 0 0; }
+    .book-lore {
+      display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 9px; margin: 0 0 8px;
+      color: #b0b9e5; font-family: Georgia, "Times New Roman", "Songti SC", "Noto Serif CJK SC", serif;
+      font-size: 15px; line-height: 1.4; letter-spacing: .05em;
+    }
+    .book-lore::before { content: ""; align-self: center; width: 26px; height: 1px; margin-right: 4px; background: linear-gradient(90deg, #ffda91, transparent); }
+    .book-lore span { font-style: italic; opacity: .82; }
+    :root:lang(zh) .book-lore span { font-style: normal; letter-spacing: .16em; }
+    .book-lore strong { color: #ffda91; font-size: 17px; font-weight: 500; letter-spacing: .12em; text-shadow: 0 0 18px #ffda9140; }
+    .book-title {
+      display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 0;
+      font-family: Georgia, "Times New Roman", "Songti SC", "Noto Serif CJK SC", serif;
+      line-height: 1; letter-spacing: -.02em;
+    }
+    .book-qp2 {
+      font-size: clamp(54px, 7.2vw, 90px); font-weight: 700; letter-spacing: -.05em;
+      background: linear-gradient(180deg, #fff8e6 8%, #ffda91 52%, #c79b4d);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 4px 18px #ffda9126);
+    }
+    .book-name { font-size: clamp(19px, 2.3vw, 27px); font-weight: 600; letter-spacing: .16em; color: #f1ecff; white-space: nowrap; }
+    .book-sub { display: flex; align-items: center; gap: 12px; margin: 10px 0 0; color: #b9a3ff; font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase; }
+    .book-sub::before { content: ""; width: 34px; height: 1px; background: linear-gradient(90deg, #ffda91, transparent); }
+    .book-tagline { max-width: 34em; margin: 9px 0 0; color: #b8bad6; font-size: 12.5px; line-height: 1.6; text-wrap: balance; }
+    .book-people { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; margin-top: 16px; font-size: 12px; }
+    .book-people div { display: flex; align-items: baseline; gap: 7px; }
+    .book-people span { color: #9488b3; font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+    .book-people strong { color: #f6f2ff; font-size: 12.5px; font-weight: 600; letter-spacing: .02em; }
+    .book-tower {
+      position: absolute; top: 0; right: 0; bottom: 0; z-index: 1; width: 63%;
+      margin: 0; padding: 0; overflow: hidden; pointer-events: none;
+    }
+    .book-tower img {
+      position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-height: none;
+      object-fit: cover; object-position: 50% 0%;
+      filter: drop-shadow(0 0 36px #ffce7638) drop-shadow(0 18px 30px #00000080);
+    }
+    .book-notes {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: 1fr; gap: 9px;
+      margin-top: auto; padding: 12px 14px 11px;
+      border: 1px solid #ffffff17; border-radius: 8px;
+      background: linear-gradient(180deg, #090817cf, #0908179c);
+      box-shadow: inset 0 1px #ffffff0c;
+      backdrop-filter: blur(3px);
+    }
+    .book-note { min-width: 0; }
+    .book-note h3 { margin: 0 0 4px; color: #ffda91; font-size: 9.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+    .book-note p { color: #b6b3ca; font-size: 11px; line-height: 1.55; text-wrap: balance; }
+    .book-note .about-source { margin-top: 5px; color: #a8a2c2; font-size: 10.5px; line-height: 1.55; }
+    @media (max-width: 760px) {
+      .book-cover { min-height: 0; padding: 22px 20px 20px 44px; }
+      .book-in { width: 100%; }
+      .book-hero { margin-bottom: 8px; }
+      .book-main { padding: 20px 0 0; }
+      .book-tower { position: relative; inset: auto; width: 100%; height: auto; aspect-ratio: 1 / 1; margin: 10px 0 18px; border-radius: 8px; }
+      .book-notes { gap: 9px; padding: 12px 14px 11px; }
+    }
     .windup-timeline { margin-top: 12px; }
     .windup-bar { display: flex; height: 34px; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; }
     .windup-bar span { display: grid; place-items: center; font-size: 13px; font-weight: 600; }
@@ -550,6 +653,10 @@
   </header>
 
   <div id="chapters" role="tablist" aria-label="Chapters">
+    <a role="tab" href="#about" data-zh="关于">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.2"/></svg>
+      <span>About</span>
+    </a>
     <a role="tab" href="#tower" data-zh="楼层">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M6 21V10L4 8V3h4v3h2V3h4v3h2V3h4v5l-2 2v11M6 10h12m-8 11v-5a2 2 0 0 1 4 0v5"/></svg>
       <span>Floors</span>
@@ -1810,7 +1917,58 @@
       setPlaying(b.playing);
     }
 
+    function showAbout(panel) {
+      const href = 'https://github.com/MrZ626/modern_tetris_cn_community/blob/main/io_qp2_rule/full.md';
+      const original = `<a href="${href}">${t('Full original document', '完整原版文档')}</a>`;
+      panel.innerHTML = `
+        <div class="book-cover">
+          <div class="book-stars" aria-hidden="true"></div>
+          <div class="book-spine" aria-hidden="true"></div>
+          <div class="book-in">
+            <div class="book-top">
+              <span class="book-kicker">${t('Unofficial', '非官方')}</span>
+            </div>
+            <div class="book-hero">
+              <div class="book-main">
+                <p class="book-lore"><span>${t('Climbing the', '攀登')}</span><strong>${t('Zenith Tower', '天穹之塔')}</strong></p>
+                <h2 class="book-title">
+                  <span class="book-qp2">QP2</span>
+                  <span class="book-name">${t('Rulebook', '规则文档')}</span>
+                </h2>
+                <p class="book-sub">${t('Interactive', '可交互')}</p>
+                <p class="book-tagline">${t('From the Hall of Beginnings to the Platform of The Gods.', '从初始大厅一路攀登至神之境。')}</p>
+                <div class="book-people">
+                  <div><span>${t('Editor', '编者')}</span><strong>MrZ</strong></div>
+                  <div><span>${t('Build Tool', '构建工具')}</span><strong>GPT-6.3-Astra</strong></div>
+                </div>
+              </div>
+            </div>
+            <figure class="book-tower">
+              <img src="tower/f10.webp" width="640" height="640" alt="${t('Illustration of the tenth floor: the Platform of The Gods', '第十层“神之境”的插画')}">
+            </figure>
+            <div class="book-notes">
+              <div class="book-note">
+                <h3>${t('About this document', '关于本文档')}</h3>
+                <p>${t('This document was written by players on their own initiative. It is not affiliated with or endorsed by the game’s developers, and no absolute guarantee can be made about the accuracy of its contents.', '本文档由玩家自发编写，没有官方参与，无法对内容准确性作出绝对保证。')}</p>
+                <p class="about-source">${t('Adapted from: ', '改编自：')}${original}</p>
+              </div>
+              <div class="book-note">
+                <h3>${t('Credits', '鸣谢')}</h3>
+                <ul class="about-credits">
+                  <li>Card Art by Ricman</li>
+                  <li>Floor Art by Largeonions, S. Zhang, Lauren Sheng</li>
+                  <li>World Design by Garbo</li>
+                  <li>Tower BG reconstructed by DJ Asriel</li>
+                  <li>Mod Icon from TETR.IO</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }
+
     const pages = {
+      about: showAbout,
       tower: showFloors,
       multiplier: showMultiplier,
       attack(panel) {
