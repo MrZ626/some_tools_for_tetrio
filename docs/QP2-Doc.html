@@ -53,6 +53,9 @@
     .box > :first-child, .columns > div > h3:first-child { margin-top: 0; }
     .note, summary { font-size: 13px; color: var(--muted); }
     .note, details { margin-top: 16px; }
+    .booster-rules ol { margin: 8px 0 0; padding-left: 22px; }
+    .booster-rules li + li { margin-top: 5px; }
+    .booster-rules li p { margin-top: 8px; }
     summary { color: var(--accent); }
     table { width: 100%; margin: 14px 0 0; border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums; }
     th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); }
@@ -61,8 +64,7 @@
     td:first-child { color: #eeeafa; }
     code, .number { font: 500 13px/1.6 ui-monospace, Consolas, monospace; color: #d2c1ff; }
     code { background: #282436; padding: 2px 5px; border-radius: 4px; }
-    .control, .metrics div, .mod-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .control { font-weight: 600; color: #f3f3fa; }
+    .metrics div, .mod-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     input[type="range"] { width: 100%; margin: 15px 0 10px; accent-color: var(--accent); }
     .metrics div { padding: 7px 0; border-bottom: 1px solid var(--line); }
     .metrics div:last-child { border: 0; padding-bottom: 0; }
@@ -150,8 +152,10 @@
       align-self: end; padding: 16px; background: #090a17d9; border: 1px solid #ffffff30;
       border-radius: 12px; font-size: 13px; color: #dedde9; line-height: 1.6;
     }
-    .tower-expert { display: flex; align-items: center; gap: 7px; width: fit-content; margin-bottom: 12px; cursor: pointer; }
-    .tower-expert input { width: 15px; height: 15px; margin: 0; accent-color: var(--accent); cursor: inherit; }
+    .tower-expert, .boost-expert { display: flex; align-items: center; gap: 7px; width: fit-content; cursor: pointer; }
+    .tower-expert { margin-bottom: 12px; }
+    .boost-expert { margin-top: 10px; font-size: 13px; }
+    .tower-expert input, .boost-expert input { width: 15px; height: 15px; margin: 0; accent-color: var(--accent); cursor: inherit; }
     .tower-data { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0 -8px 14px; }
     .tower-data div { display: grid; grid-template-rows: 1fr auto; align-items: center; text-align: center; padding: 0 5px; }
     .tower-data div + div { border-left: 1px solid #ffffff30; }
@@ -207,6 +211,99 @@
     @media (max-width: 510px) {
       .tower { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; }
       .floors { width: 148px; }
+    }
+    /* Multiplier demo */
+    .booster {
+      display: grid; grid-template-columns: minmax(0, 1fr);
+      border: 1px solid #3b3c49; border-radius: 16px; overflow: hidden;
+      background: #1a1b22; margin-bottom: 0; font-variant-numeric: tabular-nums;
+    }
+    .booster-stage {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px; min-width: 0;
+      container-type: inline-size;
+      padding: 20px 22px; background: radial-gradient(#ffffff0b 1px, transparent 1px) 50% 50% / 18px 18px, #0e0f17;
+    }
+    #boost-level, #boost-factor, .boost-denominator { color: var(--level-color); }
+    .boost-denominator { white-space: nowrap; }
+    #boost-xp { color: var(--xp-color); }
+    .booster-art { display: block; width: 100%; height: auto; stroke: none; color: var(--level-color); }
+    .booster-art text { font: 700 98px system-ui, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -.045em; fill: var(--altitude-color); }
+    .booster-art [data-tier] { fill: currentColor; }
+    .booster-art [data-tier]:not(.lit) { display: none; }
+    .booster-art .track { fill: var(--track-color); }
+    .booster-art .charge { fill: var(--xp-color); }
+    .boost-threshold { stroke: #fff; stroke-width: 5; stroke-linecap: round; animation: fatigue-mark .8s ease-in-out infinite; }
+    .boost-threshold[hidden] { display: none; }
+    @keyframes fatigue-mark { 50% { opacity: .25; } }
+    .booster-art.sign-mismatch .charge { display: none; }
+    .booster-art.sign-mismatch .track { fill: #ff5050; }
+    @media (prefers-reduced-motion: no-preference) {
+      .booster-art.sign-mismatch .track { animation: xp-warning .25s ease-in-out infinite; }
+      @keyframes xp-warning { 50% { opacity: .35; } }
+    }
+    .booster-controls, .booster-charge, .booster-time { display: flex; gap: 8px; }
+    .booster-time button { flex: 1 0 auto; gap: 4px; padding-inline: 5px; font-size: 13px; white-space: nowrap; }
+    .booster-time svg { width: 14px; height: 14px; }
+    .booster-time .step:disabled { opacity: .45; border-color: var(--line); cursor: default; }
+    .booster-charge .charge-xp {
+      flex: 1; min-width: 0; justify-content: space-between; gap: 4px; padding: 6px 9px; font-size: 13px;
+      touch-action: none; user-select: none; -webkit-touch-callout: none;
+    }
+    .booster-charge .charge-xp:active { background: #39304f; border-color: var(--accent); }
+    .charge-xp b { color: #d9caff; font: 650 13px ui-monospace, Consolas, monospace; white-space: nowrap; }
+    .booster-charge .release-xp { padding-inline: 12px; color: #deceff; border-color: #67588f; background: #302947; }
+    .booster-charge .release-xp:disabled { color: var(--muted); border-color: var(--line); background: transparent; opacity: .65; cursor: default; }
+    .boost-history { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .boost-history b { display: block; font-size: 14px; color: #d9caff; }
+    .boost-history .wow { color: #ff6262; }
+    .booster button { display: flex; align-items: center; justify-content: center; font-weight: 600; line-height: 1.4; min-height: 40px; }
+    .booster button:enabled:active { transform: translateY(1px); }
+    .booster [data-xp] { flex: 1; padding-inline: 3px; font: 650 14px ui-monospace, Consolas, monospace; }
+    .booster [data-xp]:hover { color: var(--xp-color); border-color: currentColor; }
+    .booster .play { background: var(--accent); color: #191428; border-color: transparent; }
+    .booster .play:hover { background: #cebcff; }
+    .booster-side { display: flex; flex-direction: column; gap: 12px; padding: 20px; border-top: 1px solid var(--line); background: #171821; }
+    .booster-side .boost-expert { margin: 0; }
+    .booster-side .xp-caption { font-size: 12px; color: var(--muted); margin: 4px 0 -6px; }
+    .booster-stage { position: relative; }
+    .booster-right { display: flex; flex-direction: column; gap: 26px; min-width: 0; }
+    .booster-overlay { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+    .booster-overlay-left, .booster-overlay-right { display: grid; gap: 3px; color: var(--level-color); font-weight: 650; font-size: clamp(14px, 4.6cqw, 28px); line-height: 1.05; white-space: nowrap; }
+    .booster-overlay-left { position: absolute; top: 50%; left: 7%; justify-items: start; }
+    .booster-overlay-right { position: absolute; top: 52%; right: 7%; justify-items: end; }
+    .booster-overlay-right { font-size: clamp(11px, 3.6cqw, 20px); }
+    .booster-overlay-left #boost-level { display: block; font-size: 1.45em; line-height: .9; }
+    .booster-overlay-left .overlay-factor { font-size: .9em; }
+    .booster-overlay-right .overlay-drain { font-size: .9em; }
+    .booster-overlay-right .overlay-row:last-child { font-size: .9em; }
+    .booster-overlay .overlay-factor { color: #f5f5fa; font-weight: 500; }
+    .booster-overlay .overlay-drain { color: var(--level-color); font-weight: 500; }
+    .booster-overlay .protection-none { color: #999; }
+    .booster-overlay .xp-denom { color: var(--level-color); }
+    .booster-overlay .xp-value { color: var(--xp-color); }
+    .booster-overlay .drain-value { color: #f5f5fa; font-weight: 500; }
+    .booster-overlay .drain-value.negative { color: #ff928f; }
+    .booster-frame-corner { position: absolute; top: 10px; left: 12px; z-index: 2; color: #aaa; font: 500 11px/1 ui-monospace, Consolas, monospace; }
+    #boost-xp.negative { color: #ff928f; }
+    .boost-options { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; }
+    .boost-options .boost-expert { flex: 0 0 auto; }
+    .boost-inspect { display: flex; align-items: center; gap: 5px; flex: 1 1 0; min-width: min-content; font-size: 12px; }
+    .boost-inspect label { white-space: nowrap; }
+    .boost-inspect input { min-width: 48px; width: 48px; flex: 1 1 48px; padding: 5px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
+    .boost-inspect button { min-height: 32px; padding: 5px 7px; font-size: 12px; white-space: nowrap; }
+    @media (max-width: 800px) {
+      .booster { grid-template-columns: minmax(0, 1fr); }
+      .booster-side { border: none; border-top: 1px solid var(--line); }
+      .booster-stage, .booster-side { padding: 14px 16px; }
+    }
+    @media (max-width: 440px) {
+      .booster-stage { padding: 12px 10px; }
+      .booster-controls, .booster-charge, .booster-time { gap: 5px; }
+      .booster-time button { font-size: 12px; padding-inline: 3px; }
+      .booster-charge .charge-xp { padding: 6px; font-size: 12px; }
+      .charge-xp b { font-size: 12px; }
+      .booster [data-xp] { font-size: 13px; }
+      .booster-charge .release-xp { padding: 6px 8px; font-size: 13px; gap: 5px; }
     }
     .mod-nav { margin-top: -6px; }
     .mod-nav [role="tablist"] { flex: 1; gap: 5px; }
@@ -504,7 +601,6 @@
     const moonEntry = 2000;
     let altitude = 0;
     let towerExpert = false;
-    let level = 4;
 
     function showFloors(panel) {
       const rows = floors.map(([base, en, zh, , color], i) => {
@@ -670,38 +766,403 @@
       drawBackground(altitude);
     }
 
+    // Preserve the client's floating-point arithmetic, including the operation order.
+    const drainPerFrame = (level, expert) => (expert ? 5 : 3) * (level ** 2 + level) / 3600;
+    const initialBooster = {
+      rank: 1, points: 0, climbTicks: 0, frame: 0, lockedUntil: -1,
+      fatigue: 0, promoted: false, playing: false, expert: false, charge: 0, lastBurst: null
+    };
+    const booster = { ...initialBooster };
+    const levelColors = ['#c9cddd', '#e43921', '#ffb400', '#82fc40', '#3ca6ff', '#ff46da',
+      '#ffc48e', '#99ffc6', '#00f7ff', '#ffbbea', '#ffffff'];
+    const altitudeColors = ['#ffffff', '#ff6b25', '#ffed22', '#c9fc24', '#47ebff', '#ffccb5',
+      '#ffd778', '#42ff65', '#47ffb7', '#fdf5bc'];
+    const negativeLevelColor = '#999999';
+    const levelColor = level => level < 0 ? negativeLevelColor : levelColors[level - 1] ?? '#ffffff';
+    const protectionSeconds = () => Math.max(1, 5 - booster.fatigue);
+    const fatigueThreshold = level => 2 * (level - 1);
+
+    // All XP gained since the previous frame is settled together, after drain.
+    function settleBooster() {
+      const b = booster;
+      let level = Math.floor(b.rank);
+      b.frame++;
+      if (b.frame >= b.lockedUntil) b.points -= drainPerFrame(level, b.expert);
+      const cost = 4 * level;
+      const refund = 4 * (level - 1);
+      if (level >= 99999) {
+        b.points = Math.min(b.points, cost - .05);
+        level = 99999;
+      }
+      const promoting = b.points >= 0 && b.points >= cost;
+      if (b.points < 0) {
+        if (level <= 1) b.points = 0;
+        else {
+          b.points += refund;
+          b.promoted = false;
+          level--;
+        }
+      } else if (promoting) {
+        b.points -= cost;
+        b.promoted = true;
+        b.lockedUntil = b.frame + protectionSeconds() * 60;
+        b.fatigue++;
+        level++;
+      }
+      if (b.promoted && b.points >= fatigueThreshold(level)) b.fatigue = 0;
+      // The next frame floors this rank. Neither negative nor surplus XP is normalized.
+      b.rank = level + b.points / (4 * level);
+      b.climbTicks += level;
+      const burst = b.lastBurst;
+      if (burst && !burst.ended) {
+        if (promoting) burst.levels.push(Math.floor(b.rank));
+        burst.negativeStreak = promoting && b.rank < 0 ? burst.negativeStreak + 1 : 0;
+        if (burst.negativeStreak >= 4) burst.ended = true;
+      }
+    }
+
+    function advanceBooster(frames) {
+      for (let i = 0; i < frames && Number.isFinite(booster.rank); i++) settleBooster();
+    }
+
+    // The XP ribbon climbs a diagonal on each side. Its leading edge is slanted
+    // between 33.7% and 48.4%, then vertical again on the outer horizontal bars.
+    function boostFillPolygon(progress) {
+      let top, bottom;
+      if (progress < .337) {
+        top = bottom = 830 * .1759 * progress / .337;
+      } else if (progress < .484) {
+        const offset = .1048 * (progress - .337) / .147;
+        top = 830 * (.1157 + offset);
+        bottom = 830 * (.1867 + offset);
+      } else {
+        top = bottom = 830 * (.2301 + .2699 * (progress - .484) / .516);
+      }
+      return `${500 - top},75 ${500 + top},75 ${500 + bottom},135 ${500 - bottom},135`;
+    }
+
+    // The XP ribbon is a band around this centerline. Its ends meet the
+    // slanted end caps halfway between the outer and inner corners.
+    const boostCenterline = [[500, 128], [645.5, 128], [692.5, 81], [893.5, 81]];
+
+    // Find where the fill's leading edge crosses the ribbon centerline: that
+    // is the end of the filled bar at this progress. The threshold mark runs
+    // along the ribbon's normal there, so it is vertical on horizontal runs
+    // and diagonal on the ramps.
+    function boostThresholdMark(progress) {
+      const [, rightTop, rightBottom] = boostFillPolygon(progress)
+        .split(' ').map(point => point.split(',').map(Number));
+      const ex = rightBottom[0] - rightTop[0];
+      const ey = rightBottom[1] - rightTop[1];
+      for (let i = 1; i < boostCenterline.length; i++) {
+        const [ax, ay] = boostCenterline[i - 1];
+        const [bx, by] = boostCenterline[i];
+        const sx = bx - ax, sy = by - ay;
+        const denom = ex * sy - ey * sx;
+        if (Math.abs(denom) < 1e-9) continue;
+        const t = ((ax - rightTop[0]) * sy - (ay - rightTop[1]) * sx) / denom;
+        const u = ((ax - rightTop[0]) * ey - (ay - rightTop[1]) * ex) / denom;
+        if (t < 0 || t > 1 || u < 0 || u > 1) continue;
+        const length = Math.hypot(sx, sy);
+        return {
+          x: rightTop[0] + t * ex,
+          y: rightTop[1] + t * ey,
+          nx: -sy / length,
+          ny: sx / length
+        };
+      }
+      // Progress 1 reaches the outer edge of the right end cap.
+      const [x, y] = boostCenterline[boostCenterline.length - 1];
+      return { x, y, nx: 0, ny: 1 };
+    }
+
     function showMultiplier(panel) {
-      columns(panel, `
-        <h2>${t('Multiplier & XP', '推进器与经验')}</h2>
-        <p>${t('Level L gives a multiplier of L × 0.25. The indicator turns white at Lv.11, but the multiplier keeps increasing.', '推进器等级为 L 时，倍率为 L × 0.25。Lv.11 起推进器变为白色，倍率仍可继续增加。')}</p>
+      const b = booster;
+      // Keep tier visibility on the live groups, outside the SVG <use> shadow tree.
+      const wings = [
+        'M360 142H430L470 183H441L421 163H381Z',
+        'M239 95H300L368 163L317 134H278Z',
+        'M176 95H226L260 129L192 111Z',
+        'M37 95H163L174 106H77Z M328 171H416L476 231L444 212L419 187H356Z',
+        'M138 114H173L276 142H312L348 163H318Z M378 195H393L411 214Z M400 195H414L440 221L409 203Z',
+        'M209 27H262L303 68H250Z',
+        'M143 27H196L237 68H184Z',
+        'M78 27H131L172 68H119Z',
+        'M38 27H65L106 68Z'
+      ].map((path, i) => `<g data-tier="${i + 3}"><path id="wing-${i}" d="${path}"/>
+        <use href="#wing-${i}" transform="translate(1000 0) scale(-1 1)"/></g>`).join('');
+      panel.innerHTML = `<div class="booster">
+        <div class="booster-stage">
+          <span class="booster-frame-corner" aria-label="${t('Frame', '帧数')}"></span>
+          <svg class="booster-art" viewBox="0 0 1000 270" role="img" aria-labelledby="boost-altitude">
+            <defs>
+              <path id="boost-track" d="M85 75H310L357 122H643L690 75H915L872 87H695L648 134H352L305 87H128Z"/>
+              <clipPath id="boost-fill"><polygon/></clipPath>
+            </defs>
+            <path data-tier="2" d="M443 142H557L500 200Z"/>
+            <path data-tier="5" d="M448 190H478L500 213L522 190H552L500 242Z"/>
+            ${wings}
+            <use class="track" href="#boost-track"/>
+             <use class="charge" href="#boost-track" clip-path="url(#boost-fill)"/>
+             <line id="boost-threshold" class="boost-threshold" x1="500" x2="500" y1="68" y2="142"/>
+             <line id="boost-threshold-left" class="boost-threshold" x1="500" x2="500" y1="68" y2="142"/>
+            <text id="boost-altitude" transform="translate(500 101) scale(.84 1)" text-anchor="middle"><tspan></tspan><tspan font-size=".62em"></tspan></text>
+          </svg>
+            <div class="booster-overlay" aria-hidden="true">
+              <div class="booster-overlay-left">
+               <span class="overlay-row overlay-factor" id="boost-factor"></span>
+               <span class="overlay-row" id="boost-level"></span>
+             </div>
+             <div class="booster-overlay-right">
+               <span class="overlay-row overlay-drain" id="boost-drain"></span>
+               <span class="overlay-row"><span class="xp-value" id="boost-xp"></span> / <span class="xp-denom" id="boost-cost"></span></span>
+                <span class="overlay-row" id="boost-protection-note"></span>
+             </div>
+          </div>
+        </div>
+        <div class="booster-side">
+          <div class="booster-time">
+            <button class="play"></button>
+            <button class="step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 4 11 8L5 20ZM19 4v16"/></svg>${t('Next frame', '下一帧')}</button>
+            <button class="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>${t('Reset', '重置')}</button>
+          </div>
+           <div class="booster-controls">
+            ${[1.05, 4.05, 10.05].map(n => `<button data-xp="${n}" aria-label="${t(`Add ${n} XP`, `增加 ${n} 点经验`)}">+${n}</button>`).join('')}
+          </div>
+          <div class="booster-charge">
+            <button class="charge-xp"><span>${t('Hold to charge', '长按蓄力')}</span><b></b></button>
+            <button class="release-xp">${t('Release', '释放')}</button>
+          </div>
+          <div class="boost-options">
+            <label class="boost-expert"><input type="checkbox">${t('Expert Mode', '专家模式')}</label>
+            <form class="boost-inspect">
+              <label for="boost-start">${t('Jump to Lv', '跳级到 Lv')}</label>
+              <input id="boost-start" type="number" min="1" max="99999" value="6500" required>
+              <button type="submit">${t('Confirm', '确定')}</button>
+            </form>
+          </div>
+          <div class="boost-history" hidden aria-live="polite"></div>
+        </div>
+      </div><div class="booster-rules"></div>`;
+
+      const rules = panel.querySelector('.booster-rules');
+      columns(rules, `
+        <h2>${t('Multiplier & Altitude', '推进器与高度')}</h2>
+        <p>${t('Booster level scales all altitude gains by 0.25 per level.', '推进器等级会影响所有“获得高度”的倍率，每级 0.25 倍。')}</p>
         ${table(t(['Action', 'Base altitude', 'XP'], ['动作', '基础高度', '经验']), [
           [t('Passive', '自然增加'), '1m/s', '—'], [t('KO', '击杀'), '15m', '—'],
           [t('Send N', '发送 N 行'), 'N m', 'N + 0.05'], [t('Cancel N', '抵消 N 行'), '—', 'N + 0.05'],
           [t('Clear N', '消 N 行'), '—', 'min(N, 2) + 0.05']
         ])}
-        <p class="note">${t('Clearing, canceling and sending can all grant XP on the same placement. Only triggered actions count.', '一次落块可同时触发消行、抵消、发送。只计算实际触发的项目。')}</p>
-        <h3>${t('Altitude buffer', '高度暂存')}</h3>
-        <p>${t('Multiply the base altitude above before adding it to the buffer. Each frame releases 10% of the remaining buffer, capped at 10 m per frame.', '基础高度乘倍率后先存入暂存量，每帧释放剩余量的 10%，每帧最多释放 10m。')}</p>`, `
-        <label class="control" for="level">${t('Level', '推进器等级')} <output for="level"></output></label>
-        <input type="range" id="level" min="1" max="26" value="${level}">
-        <div class="readout" aria-live="polite"></div>
+        <p class="note">${t('Note: One placement can trigger multiple actions at once, including line clears, cancellation and sends.', '注：一次落块可以同时触发消行、抵消、发送等多个项目。')}</p>
+        <p>${t('When altitude is gained, it is first stored in a temporary buffer. Each frame releases 10% of the remaining buffer into the actual altitude, up to 10 m per frame.', '获得高度时，高度会先被存入一个临时变量，每帧释放剩余量的 10%加到实际高度上，不过每帧至多释放 10m。')}</p>
+        <p>${t('The XP required to promote is <code>4 × level</code>. When XP reaches that amount, the level increases by 1 and the required XP is deducted (if the <code>level cap</code> has already been reached, do not promote and remove the excess XP).', '推进器升级所需经验为<code>4*等级</code>，当经验达到升级所需经验时lv+1并扣除所需经验值（如果已经达到<code>等级上限</code>，不升级并移除溢出的经验）')}</p>
         <h3>${t('XP drain', '经验流失')}</h3>
-        <p>${t('Leveling up consumes 4L XP. Outside the protection period, XP drains by L(L + 1) / 20 per second. Negative XP lowers the level and adds the previous level’s full XP bar.', '升级消耗 4L 经验。保护期外每秒流失 L(L + 1) / 20 经验。经验低于 0 时降级，补回上一级的满条经验。')}</p>
-        <p>${t('Protection starts at 5s. Repeated level-ups shorten it by 1s each, down to 1s. Reaching half a bar after leveling up resets the next protection to 5s.', '升级后首次保护 5 秒，反复升级时每次缩短 1 秒，最短 1 秒。升级后经验达到半条，下次保护恢复为 5 秒。')}</p>`);
-      const slider = panel.querySelector('#level');
-      slider.oninput = () => {
-        level = slider.valueAsNumber;
-        const multiplier = level / 4;
-        panel.querySelector('output').textContent = `Lv.${level} · ×${multiplier.toFixed(2)}`;
-        panel.querySelector('.readout').innerHTML = metrics([
-          [t('Passive climb', '自然爬升'), multiplier + 'm/s'],
-          [t('Send 4 lines', '发送 4 行'), '+' + level + 'm'],
-          [t('KO', '击杀'), '+' + multiplier * 15 + 'm'],
-          [t('XP to level up', '升级所需经验'), level * 4],
-          [t('XP drain', '每秒流失经验'), level * (level + 1) / 20]
-        ]);
+        <p>${t('XP drains naturally over time, losing <code>mul × (level² + level) / 3600</code> points per frame.<br>Here mul is: solo normal = 3; with [(r)EX] or [r2P] enabled = 5; duo = 3 + number of Expert players.', '经验会随时间自然流失，每帧减少 <code>mul*(等级^2+等级)/3600</code> 点<br>其中的mul为：单人正常=3，开【(r)EX】或【r2P】时=5；双人时=3+专家人数')}</p>
+        <p>${t('When XP drops below 0, the level decreases, then the previous level’s full XP requirement is <em>added</em>.', '当经验小于0时候降级，然后<em>增加</em>上一级的满经验数')}</p>
+        <p>${t('A promotion grants a 5-second <code>XP drain protection</code> effect, preventing the tiny amount of XP left after promoting from instantly draining away and causing an immediate demotion.', '推进器升级时会获得一个5秒的<code>经验流失保护</code>效果，防止升级后只剩一点点经验瞬间流失完导致立刻降级')}</p>
+        <p>${t('The <code>promotion fatigue</code> mechanic: after each promotion, the <code>5-second no-drain</code> window in the previous line is reduced by 1 second (down to 1 second), so repeated promotions and demotions make this effect progressively weaker.<br>To restore it, reach 50% of the previous level’s XP requirement after a promotion (not a demotion); at level 3 this is at the bottom of the XP bar’s slope, and around level 8 it converges to just below the top of the slope. Then the next time drain protection triggers, it will last 5 seconds again.', '<code>升级疲劳</code>机制：每次升级后，上一行中的<code>5秒不流失</code>会减少1秒（直至1秒），所以反复升降<code>等级</code>时这个效果就会越来越弱。<br>想恢复的话需要在一次升级动作（而非降级）后达到上一级的50%（3级在经验条斜坡底，8级左右收敛到斜坡顶不到一点），之后再触发经验流失保护时就会有5秒了')}</p>`, `
+        <h3>${t('Level skipping', '跳级')}</h3>
+        <p>${t('Promotion is processed once per frame:', '升级流程每帧进行一次：')}</p>
+        <ol>
+          <li>${t('When XP reaches the amount required to promote, consume that XP and level up.', '经验达到了升级所需的量时，消耗经验并升级')}</li>
+          <li>${t('If surplus XP can fill the new XP bar (this only occurs when a huge B2B chain of dozens produces an enormous amount of attack in one frame), level skipping triggers: immediately gain <code>XP / required XP</code> levels, <strong>without consuming XP</strong>, and <strong>to some extent without being limited by the <code>level cap</code></strong>.', '如果有多余经验能把新的经验条填满（只会发生在爆了大几十B2B，在一帧内产生巨量攻击时），此时触发跳级：立刻升<code>经验/所需经验</code>级，<strong>且不消耗经验</strong>，<strong>且一定程度上不受<code>等级上限</code>限制</strong>')}
+            <p>${t('This can produce the following situation:<br>On one frame, breaking B2B sends an enormous spike and grants a huge amount of XP, causing a promotion + level skip.<br>On the next frame, because the level skip did not consume XP, a large surplus remains, causing another promotion + level skip.<br>On the frame after that, the same thing repeats…', '也就是能出现这种情况：<br>某一帧 断B2B发出超大spike获得巨量经验，升级+跳级<br>下一帧 由于上一帧的跳级过程不消耗经验而有大量多余，再次升级+跳级<br>再下一帧 同理，……')}</p>
+          </li>
+        </ol>`);
+      const rulesColumns = rules.querySelector('.columns');
+      const jumpBox = rulesColumns.querySelector(':scope > .box');
+      const simulatorColumn = document.createElement('div');
+      simulatorColumn.className = 'booster-right';
+      jumpBox.replaceWith(simulatorColumn);
+      simulatorColumn.append(panel.querySelector('.booster'), jumpBox);
+
+      const stage = panel.querySelector('.booster');
+      const art = stage.querySelector('.booster-art');
+      const fill = stage.querySelector('#boost-fill polygon');
+      const thresholds = stage.querySelectorAll('.boost-threshold');
+      const height = stage.querySelector('#boost-altitude');
+      const play = stage.querySelector('.play');
+      const step = stage.querySelector('.step');
+      const xp = stage.querySelector('#boost-xp');
+      const levelDisplay = stage.querySelector('#boost-level');
+      const charge = stage.querySelector('.charge-xp');
+      const release = stage.querySelector('.release-xp');
+      const history = stage.querySelector('.boost-history');
+      const expert = stage.querySelector('.boost-expert input');
+      const load = stage.querySelector('.boost-inspect');
+      function readNumber(node, value, digits) {
+        const rounded = value.toFixed(digits);
+        node.textContent = value && Number(rounded) === 0 ? value.toExponential(2) : rounded;
+        node.title = String(value);
+        node.classList.toggle('negative', value < 0);
+      }
+      let shownLevel = 0;
+      let shownExpert;
+
+      function render() {
+        const { rank, points, fatigue, promoted } = b;
+        const level = Math.floor(rank);
+        const cost = 4 * level;
+        if (level !== shownLevel || shownExpert !== b.expert) {
+          shownExpert = expert.checked = b.expert;
+          const multiplier = level / 4;
+          stage.style.setProperty('--level-color', levelColor(level));
+          stage.style.setProperty('--xp-color', level < 0 ? negativeLevelColor : levelColor(level + 1));
+          stage.style.setProperty('--altitude-color', level < 0 ? negativeLevelColor : altitudeColors[level - 1] ?? '#ffffff');
+          // Keep the XP edge visible when adjacent levels share a color.
+          stage.style.setProperty('--track-color', level <= 1 ? '#464958' : level >= 11 ? '#777b89' : levelColor(level));
+          levelDisplay.textContent = `Lv.${level}`;
+          stage.querySelector('#boost-factor').textContent = `×${multiplier.toFixed(2)}`;
+          stage.querySelector('#boost-cost').textContent = cost;
+          stage.querySelector('#boost-drain').textContent = (drainPerFrame(level, b.expert) * 60).toFixed(2) + ' XP/s';
+          for (const shape of stage.querySelectorAll('[data-tier]')) shape.classList.toggle('lit', level >= Number(shape.dataset.tier));
+          shownLevel = level;
+        }
+        const tenths = Math.floor(b.climbTicks / 24);
+        if (height.dataset.tenths !== String(tenths)) {
+          height.dataset.tenths = tenths;
+          const whole = (tenths < 0 ? '−' : '') + Math.floor(Math.abs(tenths) / 10).toLocaleString('en-US');
+          height.firstElementChild.textContent = whole;
+          height.lastElementChild.textContent = '.' + Math.abs(tenths) % 10;
+          height.style.fontSize = Math.min(98, 550 / (whole.length + 1)) + 'px';
+        }
+        art.classList.toggle('sign-mismatch', level * points < 0);
+        fill.setAttribute('points', boostFillPolygon(Number.isFinite(rank) ? rank - level : 0));
+        const thresholdProgress = level > 0 ? fatigueThreshold(level) / (4 * level) : -1;
+        if (fatigue > 0 && promoted && thresholdProgress >= 0 && thresholdProgress <= 1) {
+          const mark = boostThresholdMark(thresholdProgress);
+          const half = 10;
+          for (const [line, mirror] of [[thresholds[0], 1], [thresholds[1], -1]]) {
+            const x = mirror < 0 ? 1000 - mark.x : mark.x;
+            const nx = mark.nx * mirror;
+            line.setAttribute('x1', x - nx * half);
+            line.setAttribute('y1', mark.y - mark.ny * half);
+            line.setAttribute('x2', x + nx * half);
+            line.setAttribute('y2', mark.y + mark.ny * half);
+            line.toggleAttribute('hidden', false);
+          }
+        } else for (const line of thresholds) line.toggleAttribute('hidden', true);
+        readNumber(xp, points, 2);
+        stage.querySelector('.booster-frame-corner').textContent = `${b.frame} F`;
+        levelDisplay.title = String(rank);
+        const protectionLeft = Math.max(0, b.lockedUntil - b.frame) / 60;
+        stage.querySelector('#boost-drain').textContent = '-' + (drainPerFrame(level, b.expert) * 60).toFixed(2) + ' /s';
+        const protectionNote = stage.querySelector('#boost-protection-note');
+        protectionNote.textContent = `${protectionLeft.toFixed(2)}s (${protectionSeconds()}/5s)`;
+        protectionNote.classList.toggle('protection-none', protectionLeft <= 0);
+        history.hidden = !b.lastBurst;
+        if (b.lastBurst) {
+          const { amount, levels, ended } = b.lastBurst;
+          const ending = ended ? `<span class="wow">${t('…Wow!', '……哇！')}</span>` : '';
+          const trace = `Lv.${levels.join(' → ')}${ending}`;
+          if (history.dataset.trace !== trace || history.dataset.amount !== String(amount)) {
+            history.dataset.trace = trace;
+            history.dataset.amount = amount;
+            history.innerHTML = `${t('Last release', '上次释放')} · +${amount} XP<b>${trace}</b>`;
+          }
+        }
+      }
+
+      let frame = null;
+      let lastTime = performance.now();
+      function advance() {
+        const frames = Math.floor((performance.now() - lastTime) * 60 / 1000);
+        if (frames > 0) {
+          lastTime += frames * 1000 / 60;
+          advanceBooster(frames);
+        }
+      }
+      function refresh() {
+        if (b.playing && !Number.isFinite(b.rank)) return setPlaying(false);
+        render();
+        if (frame === null && b.playing) {
+          frame = requestAnimationFrame(() => {
+            frame = null;
+            if (!stage.isConnected || !b.playing) return;
+            advance();
+            refresh();
+          });
+        }
+      }
+      function setPlaying(playing) {
+        b.playing = playing;
+        step.disabled = playing;
+        lastTime = performance.now();
+        play.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none"><path d="${playing ? 'M5 4h5v16H5zM14 4h5v16h-5z' : 'M6 3v18l15-9Z'}"/></svg>${playing ? t('Pause', '暂停') : t('Play', '播放')}`;
+        refresh();
+      }
+      function gain(amount, burst = false) {
+        if (b.playing) advance();
+        const level = Math.floor(b.rank);
+        b.points += amount;
+        b.lastBurst = burst ? { amount, levels: [level], negativeStreak: 0 } : null;
+        advanceBooster(1);
+        refresh();
+      }
+      for (const button of stage.querySelectorAll('[data-xp]')) button.onclick = () => gain(Number(button.dataset.xp));
+
+      // Charging uses real time even when the simulation is paused. Releasing is a single XP event.
+      let holdTimer;
+      function setCharge(amount) {
+        b.charge = amount;
+        charge.querySelector('b').textContent = `+${amount} XP`;
+        release.disabled = !amount;
+      }
+      function stopCharging() {
+        clearTimeout(holdTimer);
+        holdTimer = null;
+        window.removeEventListener('blur', stopCharging);
+      }
+      charge.onpointerdown = event => {
+        if (!event.isPrimary || event.button !== 0) return;
+        charge.setPointerCapture(event.pointerId);
+        const start = performance.now();
+        function repeat() {
+          if (!charge.isConnected) return stopCharging();
+          setCharge(b.charge + 1);
+          const elapsed = performance.now() - start;
+          holdTimer = setTimeout(repeat, elapsed < 350 ? 350 : elapsed < 1600 ? 60 : elapsed < 3200 ? 25 : 10);
+        }
+        window.addEventListener('blur', stopCharging);
+        repeat();
       };
-      slider.oninput();
+      charge.onpointerup = charge.onpointercancel = charge.onlostpointercapture = stopCharging;
+      charge.oncontextmenu = event => event.preventDefault();
+      charge.onclick = event => { if (event.detail === 0) setCharge(b.charge + 1); };
+      release.onclick = () => {
+        stopCharging();
+        const amount = b.charge;
+        setCharge(0);
+        gain(amount, true);
+      };
+      setCharge(b.charge);
+      expert.onchange = () => {
+        if (b.playing) advance();
+        b.expert = expert.checked;
+        refresh();
+      };
+      play.onclick = () => {
+        if (b.playing) advance();
+        setPlaying(!b.playing);
+      };
+      function resetBooster(rank, expert) {
+        stopCharging();
+        Object.assign(b, initialBooster, { rank, expert });
+        setCharge(0);
+        setPlaying(false);
+      }
+      stage.querySelector('.booster-side .reset').onclick = () => resetBooster(1, false);
+      load.onsubmit = event => {
+        event.preventDefault();
+        resetBooster(load.querySelector('#boost-start').valueAsNumber, b.expert);
+      };
+      step.onclick = () => {
+        if (b.playing) return;
+        advanceBooster(1);
+        render();
+      };
+      setPlaying(b.playing);
     }
 
     const pages = {
