@@ -56,6 +56,43 @@
     .booster-rules ol { margin: 8px 0 0; padding-left: 22px; }
     .booster-rules li + li { margin-top: 5px; }
     .booster-rules li p { margin-top: 8px; }
+    .attack-rules { margin: 8px 0 0; padding-left: 22px; }
+    .attack-rules li + li { margin-top: 6px; }
+    .attack-rules li > p { margin-top: 6px; }
+    .windup-timeline { margin-top: 12px; }
+    .windup-bar { display: flex; height: 34px; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; }
+    .windup-bar span { display: grid; place-items: center; font-size: 13px; font-weight: 600; }
+    .windup-bar span + span { border-left: 1px solid var(--line); }
+    .windup-bar .s { background: #2b2740; color: #d2c1ff; }
+    .windup-bar .a { background: #39304f; color: #fff; }
+    .windup-bar .e { background: #1a1b22; color: var(--muted); }
+    .windup-axis { display: flex; justify-content: space-between; margin-top: 4px; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+    .windup-calc {
+      display: grid; grid-template-columns: clamp(96px, 16vw, 148px) minmax(0, 1fr);
+      gap: 14px 16px; align-items: start;
+      margin-top: 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: #1a1b22;
+    }
+    .windup-stage { display: block; width: 100%; aspect-ratio: 1; background: transparent; }
+    .windup-calc-body { min-width: 0; }
+    .windup-calc-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 16px; }
+    .windup-calc-field { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 12px; }
+    .windup-calc-form input[type="number"] {
+      width: 112px; padding: 6px 8px; border: 1px solid #40414e; border-radius: 6px;
+      background: #101115; color: #f3f3fa; font: inherit;
+    }
+    .windup-calc-form input[type="number"]:focus { border-color: var(--accent); }
+    .windup-calc-modes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding-bottom: 8px; color: #d5d5e2; font-size: 13px; }
+    .windup-calc-modes label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+    .windup-calc-form button { align-self: flex-end; }
+    .windup-calc-height { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+    .windup-calc-height label { color: var(--muted); font-size: 12px; }
+    .windup-calc-height input[type="range"] { width: 170px; max-width: 100%; margin: 0; }
+    .windup-calc-height output { min-width: 6ch; color: var(--accent); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .windup-calc-output { margin-top: 10px; }
+    .windup-calc-result { margin-top: 4px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    .windup-calc-result.error { color: #ff9b9b; }
+    .windup-calc-process { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    .windup-calc-process:empty + .windup-calc-result { margin-top: 0; }
     summary { color: var(--accent); }
     table { width: 100%; margin: 14px 0 0; border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums; }
     th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); }
@@ -1169,22 +1206,271 @@
       tower: showFloors,
       multiplier: showMultiplier,
       attack(panel) {
-        columns(panel, `
-          <h2>${t('Base attack', '基础攻击')}</h2>
-          ${table(t(['Clear', 'Attack', 'Special'], ['消除', '攻击', '特殊消除']), [
-            [t('Single / Double / Triple', '普通消一 / 二 / 三'), '0 / 1 / 2', '—'],
-            [t('Quad', '消四'), 4, '✓'], ['T-Spin', '2 × N', '✓'], ['Mini Spin', 'N − 1', '✓'],
-            [t('Perfect Clear', '全消'), 3, '×2']
-          ])}
-          <p class="note">${t('N is the number of lines cleared. Outside hard mode, a regular Single at 0 Combo gets +1 attack. Expert and all reversed Mods enable hard mode.', 'N 为消行数。非困难模式下，0 Combo 普通消一额外 +1 攻击。【EX】及任意逆位 Mod 启用困难模式。')}</p>
-          <h3>All-Mini+</h3>
-          <p>${t('Only T-Spins passing the three-corner test get full spin attack. Other immobile spins count as Minis and still qualify as special clears.', '只有通过三角判定的 T-Spin 获得完整旋转攻击。其他满足不可移动判定的 Spin 计为 Mini，仍属于特殊消除。')}</p>`, `
-          <h3>${t('B2B & Surge', 'B2B 与蓄力攻击')}</h3>
-          <p>${t('The second consecutive special clear starts the B2B counter at 1 and gets +1 attack. A Perfect Clear counts as two extra special clears, independently of spins.', '从连续第二次特殊消除开始累计 B2B，并 +1 攻击。全消额外计两次特殊消除，与 Spin 独立计算。')}</p>
-          <p>${t('Breaking B2B releases extra attack:', '断 B2B 时释放额外攻击：')} <code>max(0, B2B − 3)</code></p>
-          <h3>${t('Canceling and sending', '抵消与发送')}</h3>
-          <p>${t('Attack cancels pending garbage first. Only the remainder is sent. For a 4-attack Quad:', '攻击先抵消红条，剩余量再发送。以打出 4 攻击的消四为例：')}</p>
-          ${table(t(['Pending', 'Canceled', 'Sent', 'Left'], ['原红条', '抵消', '发送', '剩余红条']), [[0,0,4,0],[2,2,2,0],[6,4,0,2]])}`);
+        panel.innerHTML = `
+          <div class="columns">
+            <div>
+              <h2>${t('Attack, Spins & B2B', '攻击、全旋、B2B')}</h2>
+              <h3>${t('Base attack', '基础攻击')}</h3>
+              ${table(t(['Clear', 'Attack', 'Special'], ['消除', '攻击', '特殊消除']), [
+                [t('Single / Double / Triple', '普通消一 / 二 / 三'), 'N − 1', ''],
+                [t('Quad', '消四'), 4, '✓'],
+                ['T-Spin', '2 × N', '✓'],
+                [t('Mini', 'Mini'), 'N − 1', '✓'],
+                [t('Perfect Clear', '全消'), 3, '×2']
+              ])}
+              <p class="note">${t('N is the number of lines cleared. In non-hard mode, a 0-Combo regular Single gains +1 attack, giving it 1 attack; this can be useful in specific situations. Hard mode disables the bonus. Expert and all reversed Mods enable hard mode.', 'N 为消行数。非困难模式下，0 Combo 普通消一额外 +1 攻击，使它也有 1 点攻击，特定情况可以考虑利用。困难模式下禁用这个加成。【EX】及任意逆位 Mod 启用困难模式。')}</p>
+              <h3>All-Mini+</h3>
+              <p>${t('This mode uses <strong>All-Mini+</strong>, a variant of <strong>All-Spin</strong>. Besides T, Spins of every other piece also count as <strong>special clears</strong>.', '此模式使用 <strong>All-Mini+</strong> 规则，是 <strong>全旋</strong>（All-Spin）的一个亚种。除了 T 外，其他所有块的 Spin 也都计为 <strong>特殊消除</strong>。')}</p>
+              <p>${t('Only T-Spins that pass the three-corner test count as regular Spins, with a base attack of <code>2 × lines</code>. T-Spins that fail the test, or non-T spins that satisfy the immobile test, count as Minis. A Mini has the same base attack as a regular clear: <code>lines − 1</code>.', '只有 T 块通过三角判定才算普通 Spin，拥有 <code>2 × 消行数</code> 的基础伤害；不满足三角判定，或非 T 块满足不可移动判定，都计为 Mini，基础伤害和普通消除一致，为 <code>消行数 − 1</code>。')}</p>
+              <h3>${t('B2B & Surge', 'B2B 与蓄力攻击')}</h3>
+              <p>${t('Consecutive <strong>special clears</strong> accumulate the B2B counter from the second one onward, each adding +1 damage.', '连续 <strong>特殊消除</strong> 从第二个开始累计 B2B 计数，同时 +1 伤害。')}</p>
+              <p>${t('When B2B reaches ×4, <strong>Surge Attack</strong> starts accumulating from 1. Breaking B2B releases an amount of attack equal to the stored charge.', '达到 B2B ×4 时，会从 1 开始积累 <strong>蓄力攻击</strong>（Surge Attack），断 B2B 时会产生对应数量的攻击。')}</p>
+              <p><strong>${t('This is a very important mechanic in QP and is needed in specific situations.', '这是 QP 中一个很重要的机制，特定情况下很需要使用。')}</strong></p>
+            </div>
+            <div class="box">
+              <h3>${t('Rounding', '小数舍入')}</h3>
+              <p>${t('Rounding uses RNG. Calculations keep fractional values, and the fractional part is finally used as the probability of rounding up. For example, 1.2 ends up as 2 with 20% probability and as 1 with 80% probability.', '舍入采用 RNG：计算过程保留小数，最后把小数部分作为概率决定是否向上取整。例如 1.2 最后有 20% 概率变成 2，80% 概率变成 1。')}</p>
+              <h3>${t('Attack Slicing & Hesitated Attack', '攻击切片 & 攻击犹豫（Hesitated Attack）')}</h3>
+              <ul class="attack-rules">
+                <li><strong>${t('Slicing', '切片')}</strong>: ${t('any player’s single attack above 4 is split into units of at most 4 before being sent. For example, 10 is sent as 4 + 4 + 2 at once.', '任何玩家的单次攻击超过 4 时，会被切分成最大 4 的单元再发送。例如 10 会被拆成 4 + 4 + 2 同时发出。')}</li>
+                <li><strong>${t('Hesitation', '犹豫')}</strong>: ${t('because of slicing, a player can receive several attacks from the same person in the same frame. If attacks from the same person arrive in the same frame, they are merged before creating red garbage.', '由于有切片机制，玩家可能在同一个帧内收到来自同一个人的多次攻击。如果同一帧内收到了来自同一个人的攻击，会先合并再生成红条。')}</li>
+              </ul>
+              <p>${t('Both mechanisms are usually transparent (unobservable). For example, if A sends 4 + 3 to B, B merges them into 7 before creating red garbage.', '上述两个机制在通常情况下是透明的（无法被观测到）。例如 A 发出 4 + 3 都打给 B，B 会将其合并成 7 再生成红条。')}</p>
+              <p>${t('It can be inferred that the purpose of these systems is: when the server processes, for example, 25 groups of 4 attack converted from 100 Surge, even if all 25 groups arrive at once, the server can still switch the attack target midway, preventing all 100 attack from hitting the same player.', '可以推测这两个系统的目的是：服务器在处理例如 100 点蓄力攻击转化成的 25 组 4 点攻击时，哪怕这 25 组攻击是一瞬间的，服务器也可以在中途切换攻击对象，从而避免让 100 点攻击全打给同一个人。')}</p>
+              <p>${t('Combined with targeting weight and damage protection, it can further be inferred that when assigning attacks the server has reason to decide or switch targets directly from values such as damage protection and targeting weight.', '同时结合受击权重和受击保护等值可以继续推测：在分配攻击时，服务器有理由直接根据受击保护、受击权重等值来决定或切换攻击对象。')}</p>
+              <h3>${t('Differences in TL', 'TL 不同点')}</h3>
+              <ul class="attack-rules">
+                <li><strong>${t('Perfect Clear', '全消')}</strong>: ${t('deals 5 attack, but neither adds to nor breaks B2B.', '5 点攻击，但不增加也不打断 B2B。')}</li>
+                <li><strong>${t('Surge', '蓄力攻击')}</strong>: ${t('also starts at B2B ×4, but the charge starts directly at 4.', '同样从 B2B ×4 开始，但充能直接从 4 开始。')}</li>
+                <li><strong>${t('Rounding', '舍入')}</strong>: ${t('uses floor instead of random rounding.', '使用向下取整，而非随机舍入。')}</li>
+              </ul>
+            </div>
+          </div>
+          <h3>${t('Windup Attack', '多段攻击（Windup Attack）')}</h3>
+          <p>${t('If a single sent attack of 8 or more is received, it is handled specially: it is split into multiple segments and received with a warning, to prevent dying too easily when the incoming multiplier is increased for various reasons.', '如果收到了单次发送的 8 点及以上的攻击，这个攻击会被特殊处理，拆分成多段接收并带有预警提示，防止由于各种原因导致受击倍率增加后过于容易暴毙。')}</p>
+          <p class="note">${t('The value used is the amount after penalty, protection, incoming multiplier and rounding, not the attacker’s original output.', '注：取的是经过惩罚、保护、受击倍率和取整后的数量，不是攻击者的原始输出。')}</p>
+          <p>${t('Split rules:', '具体拆分规则：')}</p>
+          <ul class="attack-rules">
+            <li>${t('Define <strong>hypothetical attack</strong> = 16.', '定义 <strong>假想攻击</strong> = 16。')}</li>
+            <li>${t('Starting at 4000 m, every 500 m multiple passed adds 1 to the hypothetical attack.', '从 4000m 开始，每过一个 500m 的倍数，<strong>假想攻击</strong> +1。')}</li>
+            <li>${t('If (r)VL is enabled, the hypothetical attack is multiplied by 2.', '如果开了【(r)VL】，<strong>假想攻击</strong> ×2。')}</li>
+            <li>${t('Split the hypothetical attack as evenly as possible into four parts, with larger numbers placed last. For example, 18 becomes [4, 4, 5, 5].', '将 <strong>假想攻击</strong> 尽可能平均拆成四份，大的数字排在后，例如 18 拆成 [4, 4, 5, 5]。')}</li>
+            <li>${t('Fill the <strong>actual attack</strong> into the hypothetical attack parts one by one. Stop when the parts are full or the total is exceeded; the filled result is the final multi-segment attack counts.', '将 <strong>实际攻击</strong> 按照 <strong>假想攻击</strong> 逐个填充，填不满或者超出总数都停止，填充结果就是最终的多段攻击数量。')}
+              <ul class="attack-rules">
+                <li>${t('Example 1: filling 11 into [4, 4, 5, 5] gives [4, 4, 3].', '例 1：把 11 填入 [4, 4, 5, 5] 得到 [4, 4, 3]。')}</li>
+                <li>${t('Example 2: filling 21 into [4, 4, 5, 5] gives [4, 4, 5, 5].', '例 2：把 21 填入 [4, 4, 5, 5] 得到 [4, 4, 5, 5]。')}</li>
+              </ul>
+            </li>
+          </ul>
+          <p>${t('Warning animation: when a multi-segment attack is received, an animation and warning sounds play first; the number of sounds matches the number of segments.', '预警动画：收到多段攻击时先播放动画和提示音，提示音数量对应攻击有几段。')}</p>
+          <p>${t('Timeline for two segments:', '一个两段的情况的时间轴如下：')}</p>
+          <div class="windup-timeline">
+            <div class="windup-bar">
+              <span class="s" style="flex:2">S</span>
+              <span class="a" style="flex:1">A</span>
+              <span class="a" style="flex:1">A</span>
+              <span class="e" style="flex:2">E</span>
+            </div>
+            <div class="windup-axis"><span>0</span><span>0.5</span><span>1</span><span>1.5</span><span>2</span><span>2.5</span><span>3</span></div>
+          </div>
+          <ul class="attack-rules">
+            <li><strong>S</strong>: ${t('start phase, plays the exclamation animation, lasts 1 s.', '开始阶段，播放感叹号动画，占用 1s。')}</li>
+            <li><strong>A</strong>: ${t('attack phase, each segment lasts 0.5 s.', '攻击阶段，每段攻击占用 0.5s。')}</li>
+            <li><strong>E</strong>: ${t('end phase, lasts 1 s. <code>windupwaituntil</code> corresponds to the moment the whole sequence ends; from start to end, the total is <code>2 + 0.5 × segments</code> seconds.', '结束阶段，占用 1s。<code>windupwaituntil</code> 对应整个流程结束的时间点；从流程开始到结束共 <code>2 + 0.5 × 段数</code> 秒。')}</li>
+          </ul>
+          <p>${t('Later Windup attacks queue and start only after <code>windupwaituntil</code>. Within this time window, the cap on the cancel penalty’s incoming attack is first clamped to 6, then adjusted by the VL rules.', '后续 Windup 会排队等到 <code>windupwaituntil</code> 后才开始。在该时间窗口内，抵消惩罚的攻击量上限还会先与 6 取较小值，再按 VL 规则调整。')}</p>
+          <div class="windup-calc">
+            <canvas class="windup-stage" width="256" height="256" aria-hidden="true"></canvas>
+            <div class="windup-calc-body">
+              <div class="windup-calc-form">
+                <label class="windup-calc-field">${t('Input attack', '输入攻击')}
+                  <input id="windup-actual" type="number" min="8" step="1" inputmode="numeric" value="11">
+                </label>
+                <div class="windup-calc-modes" role="group" aria-label="${t('Mode', '模式')}">
+                  <label><input type="checkbox" name="windup-mode" value="normal" checked> ${t('Normal', '普通')}</label>
+                  <label><input type="checkbox" name="windup-mode" value="vl"> VL</label>
+                  <label><input type="checkbox" name="windup-mode" value="rvl"> rVL</label>
+                </div>
+                <button id="windup-calc-btn" type="button">${t('Confirm', '确认')}</button>
+              </div>
+              <div class="windup-calc-height">
+                <label for="windup-height">${t('Height', '高度')}</label>
+                <input id="windup-height" type="range" min="3500" max="10000" step="500" value="4500" aria-valuetext="4500+">
+                <output id="windup-height-label" for="windup-height">4500+</output>
+              </div>
+              <div class="windup-calc-output" role="status" aria-live="polite" hidden>
+                <div class="windup-calc-process" id="windup-calc-process"></div>
+                <div class="windup-calc-result" id="windup-calc-result"></div>
+              </div>
+            </div>
+          </div>
+        `;
+        const windupCalc = panel.querySelector('.windup-calc');
+        if (windupCalc) {
+          const actualInput = windupCalc.querySelector('#windup-actual');
+          const heightInput = windupCalc.querySelector('#windup-height');
+          const heightOutput = windupCalc.querySelector('#windup-height-label');
+          const modeInputs = [...windupCalc.querySelectorAll('input[name="windup-mode"]')];
+          const output = windupCalc.querySelector('.windup-calc-output');
+          const result = windupCalc.querySelector('.windup-calc-result');
+          const process = windupCalc.querySelector('.windup-calc-process');
+          const stage = windupCalc.querySelector('.windup-stage');
+          const ctx = stage.getContext('2d');
+          const windupColors = ['#f5be3f', '#ed7f2e', '#e74322', '#e63676', '#e83ad5', '#9e2df6', '#002ff5', '#4295f8', '#79fa52', '#c6fc4f'];
+          const exclamWidths = [12, 12, 12, 11, 9];
+          const exclamSpacing = [0, 20, 16, 14, 12];
+          const maxRotation = 42 * Math.pow(.5, 4.2);
+          const windupDuration = segments => 1.5 + .5 * segments;
+          let windupFrame = 0;
+          const ringPath = new Path2D();
+          for (let i = 0; i < 16; i++) {
+            const angle = i / 16 * Math.PI * 2;
+            const radius = i % 2 === 0 ? 54.9 : 42;
+            const x = Math.cos(angle) * radius;
+            const y = Math.sin(angle) * radius;
+            if (i === 0) ringPath.moveTo(x, y);
+            else ringPath.lineTo(x, y);
+          }
+          ringPath.closePath();
+          const clampInterpolate = (x1, y1, x2, y2, value) => x1 < x2
+            ? value <= x1 ? y1 : value >= x2 ? y2 : y1 + (value - x1) * (y2 - y1) / (x2 - x1)
+            : value <= x2 ? y2 : value >= x1 ? y1 : y1 + (value - x1) * (y2 - y1) / (x2 - x1);
+          const clearWindup = () => {
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.clearRect(0, 0, stage.width, stage.height);
+          };
+          const stopWindup = () => {
+            if (windupFrame) cancelAnimationFrame(windupFrame);
+            windupFrame = 0;
+            clearWindup();
+          };
+          const drawWindup = (segments, elapsed) => {
+            const duration = windupDuration(segments);
+            const alpha = Math.min(1, Math.max(0, (duration - elapsed) / 0.35));
+            const level = Math.min(segments, 1 + Math.floor(elapsed / 0.25));
+            const bumpTime = Math.max(0, 0.25 - (elapsed - 0.25 * (level - 1)));
+            const bump = clampInterpolate(.25, 1, .15, .8, bumpTime);
+            const rotation = elapsed >= 1 && elapsed < 1 + 0.5 * segments
+              ? 42 * Math.pow(.5 - ((elapsed - 1) % .5), 4.2)
+              : 0;
+            const flash = rotation / maxRotation;
+            clearWindup();
+            const unit = stage.width / 128;
+            ctx.setTransform(unit, 0, 0, unit, 0, 0);
+            ctx.save();
+            ctx.translate(64, 64);
+            ctx.rotate(rotation);
+            ctx.scale(bump, bump);
+            ctx.globalAlpha = alpha;
+            ctx.strokeStyle = windupColors[level - 1];
+            ctx.lineWidth = 10;
+            ctx.lineJoin = 'miter';
+            ctx.stroke(ringPath);
+            if (flash > 0) {
+              ctx.globalAlpha = alpha * flash;
+              ctx.strokeStyle = '#fff';
+              ctx.stroke(ringPath);
+            }
+            ctx.restore();
+            ctx.save();
+            ctx.translate(64, 64);
+            ctx.scale(bump, bump);
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = '#fff';
+            const count = Math.ceil(level / 2);
+            const width = exclamWidths[count - 1];
+            const distance = exclamSpacing[count - 1];
+            for (let i = 0; i < count; i++) {
+              const dx = (i - (count - 1) / 2) * distance;
+              ctx.fillRect(-width / 2 + dx, -30, width, 60 - width * 1.6);
+              ctx.fillRect(-width / 2 + dx, 30, width, -width);
+            }
+            ctx.restore();
+            ctx.globalAlpha = 1;
+          };
+          const playWindup = segments => {
+            stopWindup();
+            const started = performance.now();
+            const duration = windupDuration(segments) * 1000;
+            drawWindup(segments, 0);
+            const animate = now => {
+              if (!stage.isConnected) {
+                windupFrame = 0;
+                return;
+              }
+              const elapsed = (now - started) / 1000;
+              if (elapsed >= duration / 1000) {
+                windupFrame = 0;
+                clearWindup();
+                return;
+              }
+              drawWindup(segments, elapsed);
+              windupFrame = requestAnimationFrame(animate);
+            };
+            windupFrame = requestAnimationFrame(animate);
+          };
+          const heightLabel = value => value === 3500 ? '3999-' : `${value}+`;
+          const updateHeightLabel = () => {
+            const value = heightInput.valueAsNumber;
+            const label = heightLabel(value);
+            heightInput.setAttribute('aria-valuetext', label);
+            heightOutput.textContent = label;
+          };
+          heightInput.addEventListener('input', updateHeightLabel);
+          modeInputs.forEach(input => input.addEventListener('change', () => {
+            if (input.checked) {
+              for (const other of modeInputs) if (other !== input) other.checked = false;
+            } else if (!modeInputs.some(other => other.checked)) {
+              input.checked = true;
+            }
+          }));
+          updateHeightLabel();
+          const calculate = () => {
+            const rawAttack = actualInput.valueAsNumber;
+            if (!Number.isInteger(rawAttack) || rawAttack < 8) {
+              stopWindup();
+              output.hidden = false;
+              result.classList.add('error');
+              result.textContent = t('Attack below 8 won\'t trigger Windup!.', '输入攻击低于 8 不会触发 Windup！');
+              process.textContent = '';
+              return;
+            }
+            const mode = modeInputs.find(input => input.checked)?.value || 'normal';
+            const multiplier = mode === 'vl' ? 2 : mode === 'rvl' ? 3 : 1;
+            const actual = rawAttack * multiplier;
+            const height = heightInput.valueAsNumber;
+            let hypothetical = 16;
+            if (height >= 4000) hypothetical += Math.floor((height - 3500) / 500);
+            if (mode !== 'normal') hypothetical *= 2;
+            const base = Math.floor(hypothetical / 4);
+            const parts = [base, base, base, base];
+            for (let i = 0; i < hypothetical - base * 4; i++) parts[3 - i]++;
+            const segments = [];
+            let remaining = actual;
+            for (const part of parts) {
+              if (!remaining) break;
+              const amount = Math.min(part, remaining);
+              remaining -= amount;
+              segments.push(amount);
+            }
+            const suffix = t(` (${segments.length} segments)`, `（${segments.length} 段）`);
+            result.classList.remove('error');
+            result.innerHTML = `${t('Split result', '拆分结果')} <strong><code>[${segments.join(', ')}]</code>${suffix}</strong>`;
+            const attackText = multiplier === 1
+              ? `${t('input attack', '输入攻击')} ${rawAttack}`
+              : `${t('input attack', '输入攻击')} ${rawAttack} × ${multiplier} = ${actual}`;
+            process.textContent = `${t('Calculation', '计算过程')}: ${attackText} → ${t('hypothetical attack', '假想攻击')} ${hypothetical} → ${t('four parts', '四份')} [${parts.join(', ')}]`;
+            output.hidden = false;
+            playWindup(segments.length);
+          };
+          windupCalc.querySelector('button').onclick = calculate;
+          windupCalc.addEventListener('keydown', event => {
+            if (event.key === 'Enter') {
+              event.preventDefault();
+              calculate();
+            }
+          });
+        }
       },
       damage(panel) {
         columns(panel, `
