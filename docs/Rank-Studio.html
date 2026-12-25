@@ -1124,6 +1124,9 @@
         ctx.fill(new Path2D('M-1 0Q0 -.02 0 -1Q0 -.02 1 0Q0 .02 0 1Q0 .02 -1 0'));
         ctx.restore();
       }
+      function stripe(offset, halfWidth, glyphWidth) {
+        return Math.min(1, Math.max(0, (halfWidth - Math.abs(offset)) * glyphWidth + 0.5));
+      }
       function render(canvas) {
         const ctx = canvas.getContext('2d'),
           N = canvas.width,
@@ -1201,15 +1204,16 @@
                 dark = 0;
               if (bevel) {
                 for (let k = 1; k <= delta; k++) {
-                  const d = ((pixels[p + 3 + k * shift] - pixels[p + 3 - k * shift]) / 255) * bevel;
+                  const diff = pixels[p + 3 + k * shift] - pixels[p + 3 - k * shift];
+                  if (diff === 0) continue;
+                  const d = (diff / 255) * bevel;
                   if (d > 0) white += (d * 0.32) / delta;
                   else dark -= (d * 0.27) / delta;
                 }
               }
               if (shine) {
                 const b = (i / f - x + 0.38 * (yy - y)) / w;
-                const stripe = (v, width) => Math.min(1, Math.max(0, (width - Math.abs(b - v)) * w + 0.5));
-                white += shine * (0.32 * stripe(0.62, 0.12) + 0.23 * stripe(1.06, 0.072));
+                white += shine * (0.32 * stripe(b - 0.62, 0.12, w) + 0.23 * stripe(b - 1.06, 0.072, w));
               }
               if (power && pixels[p + 3] > 160) {
                 const score = Math.abs(i / f - (x + w * 0.57)) + 2 * (yy - y);
