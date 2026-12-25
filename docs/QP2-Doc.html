@@ -44,7 +44,7 @@
     p + p, h2 + p { margin-top: 9px; }
     main a:not([role="tab"]) { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
     main a:hover { color: white; }
-    main button, summary, input[type="range"] { cursor: pointer; }
+    main button, input[type="range"] { cursor: pointer; }
     main button, input { color: inherit; font: inherit; }
     main button { border: 1px solid #40414e; background: #262730; padding: 6px 14px; border-radius: 8px; }
     main button:hover { border-color: var(--accent); }
@@ -52,39 +52,29 @@
     .columns > * { min-width: 0; }
     .box { padding: 20px 22px; border: 1px solid var(--line); background: #1a1b22; border-radius: 14px; }
     .box > :first-child, .columns > div > h3:first-child { margin-top: 0; }
-    .note, summary { font-size: 13px; color: var(--muted); }
-    .note, details { margin-top: 16px; }
-    .booster-rules ol { margin: 8px 0 0; padding-left: 22px; }
+    .note { margin-top: 16px; font-size: 13px; color: var(--muted); }
+    .booster-rules ol, .attack-rules, .garbage-rules, .hyperspeed-tips { margin: 8px 0 0; padding-left: 22px; }
+    .cancel-rules, .garbage-steps, .mod-rules { margin: 10px 0 0; padding-left: 22px; }
+    .attack-rules li + li, .garbage-rules li + li, .hyperspeed-tips li + li, .mod-rules li + li,
+    .attack-rules li > p, .garbage-rules li > p, .cancel-rules li > p, .mod-rules li > p { margin-top: 6px; }
     .booster-rules li + li { margin-top: 5px; }
     .booster-rules li p { margin-top: 8px; }
-    .attack-rules { margin: 8px 0 0; padding-left: 22px; }
-    .attack-rules li + li { margin-top: 6px; }
-    .attack-rules li > p { margin-top: 6px; }
-    .cancel-rules { margin: 10px 0 0; padding-left: 22px; }
     .cancel-rules li + li { margin-top: 7px; }
-    .cancel-rules li > p { margin-top: 6px; }
     .cancel-table { margin-top: 14px; }
     .cancel-table table { margin-top: 0; }
     .cancel-table th:first-child, .cancel-table td:first-child { white-space: nowrap; }
-    .garbage-rules { margin: 8px 0 0; padding-left: 22px; }
-    .garbage-rules li + li { margin-top: 6px; }
-    .garbage-rules li > p { margin-top: 6px; }
     .garbage-layout { margin-top: 14px; }
     .garbage-flow { margin-top: 0; }
     .garbage-layout + .garbage-layout { margin-top: 22px; }
-    .garbage-steps { margin: 10px 0 0; padding-left: 22px; }
     .garbage-steps li + li { margin-top: 8px; }
     .garbage-steps li > ol { margin-top: 6px; padding-left: 20px; }
     .garbage-steps li > ol > li + li { margin-top: 4px; }
-    .hyperspeed-tips { margin: 8px 0 0; padding-left: 22px; }
-    .hyperspeed-tips li + li { margin-top: 6px; }
     .about-credits { display: grid; grid-template-columns: 1fr; gap: 1px; margin: 0; padding: 0; list-style: none; }
     .about-credits li { position: relative; padding-left: 9px; color: #b4afcb; font-size: 10.5px; line-height: 1.5; }
     .about-credits li::before { content: ""; position: absolute; left: 0; top: .62em; width: 3px; height: 3px; border-radius: 50%; background: #ffda9199; }
     .about-source { margin-top: 6px; color: #a8a2c2; font-size: 11px; line-height: 1.55; }
     main .book-notes a { color: #ffda91; text-decoration-color: #ffda9170; }
     main .book-notes a:hover { color: #fff4d8; }
-    .nowrap { white-space: nowrap; }
     .book-cover {
       position: relative; isolation: isolate; overflow: hidden;
       display: flex; min-height: 540px; padding: 24px 30px 24px 56px;
@@ -189,10 +179,12 @@
     .windup-bar .a { background: #39304f; color: #fff; }
     .windup-bar .e { background: #1a1b22; color: var(--muted); }
     .windup-axis { display: flex; justify-content: space-between; margin-top: 4px; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+    .windup-calc, .rex-calc {
+      margin-top: 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: #1a1b22;
+    }
     .windup-calc {
       display: grid; grid-template-columns: clamp(96px, 16vw, 148px) minmax(0, 1fr);
       gap: 14px 16px; align-items: start;
-      margin-top: 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: #1a1b22;
     }
     .windup-stage { display: block; width: 100%; aspect-ratio: 1; background: transparent; }
     .windup-calc-body { min-width: 0; }
@@ -221,17 +213,15 @@
     .damage-formula, .garbage-formula { margin-top: 8px; }
     .damage-formula code, .garbage-formula code { display: block; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: #101115; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.65; }
     .damage-protection { margin-bottom: 26px; }
-    .damage-protection .table-scroll { margin-top: 14px; overflow-x: auto; }
+    .damage-protection .table-scroll, .fatigue-table { margin-top: 14px; overflow-x: auto; }
     .damage-protection .table-scroll table { min-width: 680px; margin-top: 0; }
     .damage-protection .table-scroll th:first-child,
     .damage-protection .table-scroll td:first-child { white-space: nowrap; }
     .damage-weight { margin-top: 26px; }
-    .fatigue-table { margin-top: 14px; overflow-x: auto; }
     .fatigue-table table { min-width: 460px; margin-top: 0; }
-    .fatigue-table td { vertical-align: top; }
+    .fatigue-table td, .mod-table td { vertical-align: top; }
     .fatigue-table td:first-child { white-space: nowrap; }
     .fatigue-table td:last-child { color: var(--muted); font-size: 12px; }
-    summary { color: var(--accent); }
     table { width: 100%; margin: 14px 0 0; border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums; }
     th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); }
     th { font-size: 12px; color: var(--muted); font-weight: 550; background: #1a1b22; }
@@ -329,7 +319,7 @@
     }
     .tower-expert, .boost-expert { display: flex; align-items: center; gap: 7px; width: fit-content; cursor: pointer; }
     .tower-expert { margin-bottom: 12px; }
-    .boost-expert { margin-top: 10px; font-size: 13px; }
+    .boost-expert { flex: 0 0 auto; font-size: 13px; }
     .tower-expert input, .boost-expert input { width: 15px; height: 15px; margin: 0; accent-color: var(--accent); cursor: inherit; }
     .tower-data { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0 -8px 14px; }
     .tower-data div { display: grid; grid-template-rows: 1fr auto; align-items: center; text-align: center; padding: 0 5px; }
@@ -398,7 +388,6 @@
       container-type: inline-size;
       padding: 20px 22px; background: radial-gradient(#ffffff0b 1px, transparent 1px) 50% 50% / 18px 18px, #0e0f17;
     }
-    #boost-level, #boost-factor { color: var(--level-color); }
     #boost-xp { color: var(--xp-color); }
     .booster-art { display: block; width: 100%; height: auto; stroke: none; color: var(--level-color); }
     .booster-art text { font: 700 98px system-ui, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -.045em; fill: var(--altitude-color); }
@@ -437,33 +426,26 @@
     .booster .play { background: var(--accent); color: #191428; border-color: transparent; }
     .booster .play:hover { background: #cebcff; }
     .booster-side { display: flex; flex-direction: column; gap: 12px; padding: 20px; border-top: 1px solid var(--line); background: #171821; }
-    .booster-side .boost-expert { margin: 0; }
     .booster-right { display: flex; flex-direction: column; gap: 26px; min-width: 0; }
     .booster-overlay { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
-    .booster-overlay-left, .booster-overlay-right { display: grid; gap: 3px; color: var(--level-color); font-weight: 650; font-size: clamp(14px, 4.6cqw, 28px); line-height: 1.05; white-space: nowrap; }
-    .booster-overlay-left { position: absolute; top: 50%; left: 7%; justify-items: start; }
-    .booster-overlay-right { position: absolute; top: 52%; right: 7%; justify-items: end; }
-    .booster-overlay-right { font-size: clamp(11px, 3.6cqw, 20px); }
-    .booster-overlay-left #boost-level { display: block; font-size: 1.45em; line-height: .9; }
-    .booster-overlay-left .overlay-factor { font-size: .9em; }
-    .booster-overlay-right .overlay-drain { font-size: .9em; }
-    .booster-overlay-right .overlay-row:last-child { font-size: .9em; }
-    .booster-overlay .overlay-factor { color: #f5f5fa; font-weight: 500; }
-    .booster-overlay .overlay-drain { color: var(--level-color); font-weight: 500; }
+    .booster-overlay-left, .booster-overlay-right {
+      position: absolute; display: grid; gap: 3px; color: var(--level-color);
+      font-weight: 650; line-height: 1.05; white-space: nowrap;
+    }
+    .booster-overlay-left { top: 50%; left: 7%; justify-items: start; font-size: clamp(14px, 4.6cqw, 28px); }
+    .booster-overlay-right { top: 52%; right: 7%; justify-items: end; font-size: clamp(11px, 3.6cqw, 20px); }
+    #boost-level { font-size: 1.45em; line-height: .9; }
+    #boost-factor, #boost-drain { font-size: .9em; font-weight: 500; }
+    #boost-protection-note { font-size: .9em; }
     .booster-overlay .protection-none { color: #999; }
-    .booster-overlay .xp-denom { color: var(--level-color); }
-    .booster-overlay .xp-value { color: var(--xp-color); }
     .booster-frame-corner { position: absolute; top: 10px; left: 12px; z-index: 2; color: #aaa; font: 500 11px/1 ui-monospace, Consolas, monospace; }
     #boost-xp.negative { color: #ff928f; }
     .boost-options { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; }
-    .boost-options .boost-expert { flex: 0 0 auto; }
     .boost-inspect { display: flex; align-items: center; gap: 5px; flex: 1 1 0; min-width: min-content; font-size: 12px; }
     .boost-inspect label { white-space: nowrap; }
     .boost-inspect input { min-width: 48px; width: 48px; flex: 1 1 48px; padding: 5px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
     .boost-inspect button { min-height: 32px; padding: 5px 7px; font-size: 12px; white-space: nowrap; }
     @media (max-width: 800px) {
-      .booster { grid-template-columns: minmax(0, 1fr); }
-      .booster-side { border: none; border-top: 1px solid var(--line); }
       .booster-stage, .booster-side { padding: 14px 16px; }
     }
     @media (max-width: 440px) {
@@ -495,15 +477,11 @@
     .mod-quote { margin: 12px 0 4px; padding-left: 14px; border-left: 2px solid #67588f; color: var(--muted); }
     .mod-quote p { margin: 0; }
     .mod-event { margin: 8px 0 0; }
-    .mod-rules { margin: 10px 0 0; padding-left: 22px; }
-    .mod-rules li + li { margin-top: 6px; }
-    .mod-rules li > p { margin-top: 6px; }
     .mod-table { margin-top: 12px; overflow-x: auto; }
     .mod-table table { min-width: 560px; margin-top: 0; }
     .mod-table.wide table { min-width: 780px; }
     .mod-table.task-table th:nth-child(1), .mod-table.task-table td:nth-child(1),
     .mod-table.task-table th:nth-child(2), .mod-table.task-table td:nth-child(2) { width: 1%; white-space: nowrap; }
-    .mod-table td { vertical-align: top; }
     .plan-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
     .plan-item { display: flex; align-items: baseline; gap: 7px; min-width: 0; padding: 6px 8px; border: 1px solid var(--line); border-radius: 7px; background: #1a1b22; font-size: 12px; line-height: 1.35; }
     .plan-item.wide { grid-column: span 2; }
@@ -517,11 +495,6 @@
       display: block; width: 100%; max-width: 260px; height: auto;
       margin: 12px 0 0; border: 1px solid var(--line); border-radius: 8px;
       background: #101010;
-    }
-    .mod-info details { margin-top: 14px; }
-    .mod-info details[open] > summary { margin-bottom: 6px; }
-    .rex-calc {
-      margin-top: 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: #1a1b22;
     }
     .rex-calc h3 { margin: 0 0 10px; font-size: 15px; }
     .rex-calc-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 20px; }
@@ -764,7 +737,7 @@
     }
 
     function modIcon(key) {
-      return key === 'overview' ? '' : `<img class="mod-icon" src="./mod-icons/${key}.png" alt="" width="18" height="18" aria-hidden="true">`;
+      return `<img class="mod-icon" src="./mod-icons/${key}.png" alt="" width="18" height="18" aria-hidden="true">`;
     }
 
     const modCardArt = {
@@ -772,12 +745,7 @@
       dh: 'doublehole', in: 'invisible', as: 'allspin', '2p': 'duo'
     };
 
-    function modCardFile(key) {
-      const base = key.startsWith('r') ? key.slice(1) : key;
-      return modCardArt[base];
-    }
-
-    function modTable(headers, rows, className = '') {
+    function modTable(headers, rows, className) {
       return `<div class="mod-table ${className}">${table(headers, rows)}</div>`;
     }
 
@@ -792,30 +760,17 @@
       return `<svg class="mod-field" viewBox="0 0 ${cols * cell} ${rows.length * cell}" role="img" aria-label="${label}"><rect width="100%" height="100%" fill="#101010"/>${blocks}</svg>`;
     }
 
-    function modEntry(name, quote, body, event = '') {
-      return { name, quote, body, event };
-    }
-
     function showMods(panel, code) {
-      if (!code) code = lastModCode;
-      const mods = getMods();
-      let overviewMode = code === 'overview' || code === 'roverview';
-      let reversed = code === 'roverview' || (!overviewMode && code.startsWith('r'));
-      if (!overviewMode && !Object.hasOwn(mods, code)) {
-        code = 'overview';
-        overviewMode = true;
-        reversed = false;
-      }
-      lastModCode = overviewMode ? (reversed ? 'roverview' : 'overview') : code;
-      const selected = overviewMode ? 'overview' : code;
-      const codes = ['overview', ...Object.keys(mods).filter(key => key.startsWith('r') === reversed)];
-      const label = key => key === 'overview' ? t('Overview', '总览') : modLabel(key);
-      const href = key => key === 'overview'
-        ? 'mods/' + (reversed ? 'roverview' : 'overview')
-        : 'mods/' + key;
+      code ||= lastModCode;
+      if (code !== 'overview' && code !== 'roverview' && !Object.hasOwn(mods, code)) code = 'overview';
+      lastModCode = code;
+      const reversed = code.startsWith('r');
+      const overview = reversed ? 'roverview' : 'overview';
+      const codes = [overview, ...Object.keys(mods).filter(key => key.startsWith('r') === reversed)];
+      const label = key => key === overview ? t('Overview', '总览') : modIcon(key) + modLabel(key);
       panel.innerHTML = `<div class="mod-nav">
         <div role="tablist" aria-label="${t('Mod type', 'Mod 类型')}">
-          ${codes.map(key => `<a role="tab" href="#${href(key)}">${modIcon(key)}${label(key)}</a>`).join('')}
+          ${codes.map(key => `<a role="tab" href="#mods/${key}">${label(key)}</a>`).join('')}
         </div>
         <button aria-pressed="${reversed}">⇅ ${t('Reversed', '逆位')}</button>
       </div>
@@ -823,30 +778,23 @@
       <div class="mod-info" role="tabpanel" id="mod-info"></div>`;
       const list = panel.querySelector('[role="tablist"]');
       const info = panel.querySelector('.mod-info');
-      selectTab(list, list.children[codes.indexOf(selected)], info);
+      selectTab(list, list.children[codes.indexOf(code)], info);
       panel.querySelector('button').onclick = () => {
-        const targetReversed = !reversed;
-        let other;
-        if (overviewMode) other = targetReversed ? 'roverview' : 'overview';
-        else {
-          other = targetReversed ? 'r' + code : code.slice(1);
-          if (!Object.hasOwn(mods, other)) other = targetReversed ? 'roverview' : 'overview';
-        }
+        const other = reversed ? code.slice(1) : 'r' + code;
         location.hash = 'mods/' + other;
       };
       if (reversed && showWarning(info, 'reversed-mods')) return;
-      if (overviewMode) {
+      if (code === overview) {
         info.innerHTML = getModOverview(reversed);
         return;
       }
-      const entry = mods[code];
-      const art = modCardFile(code);
+      const { name, quote, body } = mods[code]();
+      const art = modCardArt[code.replace(/^r/, '')];
       info.innerHTML = `<div class="mod-detail">
-        <h2 tabindex="-1">${label(code)} · ${entry.name}</h2>
+        <h2 tabindex="-1">${modLabel(code)} · ${name}</h2>
         <div class="mod-copy">
-          ${entry.event ? `<p class="note mod-event">${entry.event}</p>` : ''}
-          ${entry.quote ? `<blockquote class="mod-quote"><p>${entry.quote}</p></blockquote>` : ''}
-          ${entry.body}
+          <blockquote class="mod-quote"><p>${quote}</p></blockquote>
+          ${body}
         </div>
         <aside class="mod-card${reversed ? ' is-reversed' : ''}">
           <button type="button" class="mod-card-toggle" aria-label="${t('Flip card to back', '翻到背面')}" aria-pressed="false">
@@ -865,36 +813,35 @@
         toggle.setAttribute('aria-pressed', String(back));
         toggle.setAttribute('aria-label', t(back ? 'Flip card to front' : 'Flip card to back', back ? '翻回正面' : '翻到背面'));
       };
-      const calc = info.querySelector('.rex-calc');
-      if (calc) {
-        const floorInput = calc.querySelector('#rex-floor');
-        const levelInput = calc.querySelector('#rex-level');
-        const floorValue = calc.querySelector('#rex-floor-value');
-        const levelValue = calc.querySelector('#rex-level-value');
-        const speedOutput = calc.querySelector('#rex-fall-speed');
-        const multiplierOutput = calc.querySelector('#rex-fall-multiplier');
-        const sendOutput = calc.querySelector('#rex-send-rate');
-        const floorAltitudes = [0, 50, 150, 300, 450, 650, 850, 1100, 1350, 1650];
-        const update = () => {
-          const floor = Number(floorInput.value);
-          const level = Number(levelInput.value);
-          const speed = (floor * floor + floor + 10) / 20;
-          const multiplier = level / 4;
-          const send = speed * 60 / multiplier;
-          const floorLabel = `F${floor} (${floorAltitudes[floor - 1]}m)`;
-          floorValue.textContent = floorLabel;
-          levelValue.textContent = t(String(level), `Lv.${level}`);
-          speedOutput.textContent = `${speed.toFixed(2)} m/s`;
-          multiplierOutput.textContent = `×${multiplier.toFixed(2)}`;
-          sendOutput.textContent = `${Math.round(send)} ${t('send/min', '发送/分钟')}`;
-          sendOutput.title = `${send.toFixed(2)} ${t('send/min', '发送/分钟')}`;
-          floorInput.setAttribute('aria-valuetext', floorLabel);
-          levelInput.setAttribute('aria-valuetext', t(`Rank ${level}`, `Lv.${level}`));
-        };
-        floorInput.oninput = update;
-        levelInput.oninput = update;
-        update();
-      }
+      if (code === 'rex') bindRexCalculator(info.querySelector('.rex-calc'));
+    }
+
+    function bindRexCalculator(calc) {
+      const floorInput = calc.querySelector('#rex-floor');
+      const levelInput = calc.querySelector('#rex-level');
+      const floorValue = calc.querySelector('#rex-floor-value');
+      const levelValue = calc.querySelector('#rex-level-value');
+      const speedOutput = calc.querySelector('#rex-fall-speed');
+      const multiplierOutput = calc.querySelector('#rex-fall-multiplier');
+      const sendOutput = calc.querySelector('#rex-send-rate');
+      const update = () => {
+        const floor = Number(floorInput.value);
+        const level = Number(levelInput.value);
+        const speed = (floor * floor + floor + 10) / 20;
+        const multiplier = level / 4;
+        const send = speed * 60 / multiplier;
+        const floorLabel = `F${floor} (${floors[floor - 1][0]}m)`;
+        floorValue.textContent = floorLabel;
+        levelValue.textContent = t(String(level), `Lv.${level}`);
+        speedOutput.textContent = `${speed.toFixed(2)} m/s`;
+        multiplierOutput.textContent = `×${multiplier.toFixed(2)}`;
+        sendOutput.textContent = `${Math.round(send)} ${t('send/min', '发送/分钟')}`;
+        sendOutput.title = `${send.toFixed(2)} ${t('send/min', '发送/分钟')}`;
+        floorInput.setAttribute('aria-valuetext', floorLabel);
+        levelInput.setAttribute('aria-valuetext', t(`Rank ${level}`, `Lv.${level}`));
+      };
+      floorInput.oninput = levelInput.oninput = update;
+      update();
     }
 
     function showChapter() {
@@ -1040,7 +987,14 @@
 
     function getModOverview(reversed) {
       const intro = t('Mods are optional difficulty modifiers that can be enabled before the game starts to actively increase difficulty. They generally only make the game harder, but climbing to certain altitudes with a Mod (or a specific combination of Mods) enabled can earn achievements. There are 9 permanent Mods in total.', 'Mod是在游戏开始前可选开启的主动增加游戏难度的规则包，大体上只会提升难度，但是开启Mod（或特定的Mod组合）后爬到特定高度可以获取成就，常驻Mod总共有 9 个。');
-      const comboCell = keys => `<span class="mod-combo-icons" role="img" aria-label="${keys.map(modLabel).join(' ')}">${keys.map(key => modIcon(key)).join('')}</span>`;
+      return `<h2 tabindex="-1">${t('Mod Overview', 'Mod 总览')}</h2>
+        <p class="mod-intro">${intro}</p>
+        <p class="note">${t('“Hard Mode” in this document means [EX] or any rMod.', '本文档中的“困难模式”指开【EX】或任意【rXX】。')}</p>
+        ${reversed ? reversedOverview() : modCombinations()}`;
+    }
+
+    function modCombinations() {
+      const comboCell = keys => `<span class="mod-combo-icons" role="img" aria-label="${keys.map(modLabel).join(' ')}">${keys.map(modIcon).join('')}</span>`;
       const comboRows = [
         [['nh', 'gv'], t('A Modern Classic', '现代化的经典'), t('“Classic pieces” generally have no Hold, and this mainly tests high gravity.', '“经典块”普遍没有 Hold，且主要考察高重力。')],
         [['nh', 'as'], t('The Starving Artist', '挨饿艺术家'), t('Without Hold, All-Spin setups require more foresight; otherwise you often build one and do not have the matching piece.', '无 Hold 会让搭建 All-Spin 需要更多的预判，否则经常搭出来了没有对应的块。')],
@@ -1060,6 +1014,11 @@
         comboRows.map(([combo, name, notes]) => [Array.isArray(combo) ? comboCell(combo) : combo, name, notes]),
         'wide'
       );
+      return `<h3>${t('Mod Combinations', 'Mod 组合')}</h3>${comboTable}
+          <p class="note">${t('Block Rationing and Trained Professionals are achievement names; the combinations themselves do not have independent names.', 'Block Rationing 和 Trained Professionals 本身没有独立组合名，条目名只是对应的成就名称。')}</p>`;
+    }
+
+    function reversedOverview() {
       const rmodInfo = `<p>${t('Each Mod has a super-hard version with the same theme. Unlock it by climbing 30,000 m cumulatively with that Mod (multiple Mods can accumulate simultaneously). [r2P] is exempt. All rMods can only be played alone and cannot stack with other Mods.', '每个 Mod 都有相同主题的超难版本，需要带每个 Mod 累计爬 3 万米分别解锁（开了多个可以同时累计）（【r2P】不用）。所有的 rMod 都只能单独开启游玩，不能再叠加其他 Mod。')}</p>`;
       const quickPlan = `<h3>${t('Quick Unlock Plan', '快速解锁方案')}</h3>
         <p>${t('If you want to unlock all rMods as soon as possible, it is best to enable several at once. A concrete plan for reference (assuming you can comfortably play every single Mod and get a few F10s; otherwise it is not really “quick”):', '如果你想尽快解锁所有 rMod 的话建议同时开几个，以下给出一个具体的方案供参考（假设你的水平是能畅玩所有的单 Mod 且能拿到几个 f10，不然也说不上什么快速解锁）：')}</p>
@@ -1068,39 +1027,29 @@
           <li>${t('Round 2: then play [EX], [NH], and [IN] separately. If you are capable, combine them (harder, but double progress; you can calculate the efficiency before deciding). If you only play one, add [VL]; eat plenty of garbage and dig it with Quads to climb much faster. Try to send attack rather than cancel for more reward, but even cancellation is doubled, so [VL] is recommended.', '第二轮：然后分别打 EX、NH、IN，有能力也可以合起来打（虽然更难但进度双倍了，可以计算一下效率再决定），如果只打一个的话就推荐带上 VL，尽量多吃垃圾然后用消四挖开就可以爬得快很多（同时尽量打出攻击而不是抵消，奖励更多，但哪怕抵消也是双倍的量，所以推荐开双倍）。')}</li>
           <li>${t('If there are challenge projects you have not played much, you can work on them along the way, e.g. [EX][NH][DH]; you can move [DH] from round 1 to round 2 to make the farming more meaningful.', '另外如果有些成就项目没怎么打过的话也可以顺便打一打，比如【EX】【NH】【DH】，就可以把第一轮四个 mod 中的【DH】拿走放到第二轮里，刷得更有意义一些。')}</li>
         </ul>`;
-      let content = '';
-      if (reversed) {
-        content += rmodInfo + quickPlan;
-      } else {
-        content += `<h3>${t('Mod Combinations', 'Mod 组合')}</h3>${comboTable}
-          <p class="note">${t('Block Rationing and Trained Professionals are achievement names; the combinations themselves do not have independent names.', 'Block Rationing 和 Trained Professionals 本身没有独立组合名，条目名只是对应的成就名称。')}</p>`;
-      }
-      return `<h2 tabindex="-1">${t('Mod Overview', 'Mod 总览')}</h2>
-        <p class="mod-intro">${intro}</p>
-        <p class="note">${t('“Hard Mode” in this document means [EX] or any rMod.', '本文档中的“困难模式”指开【EX】或任意【rXX】。')}</p>
-        ${content}`;
+      return rmodInfo + quickPlan;
     }
 
-    function getMods() {
-      const legacy = getLegacyMods();
-      const legacyList = key => `<ul class="mod-rules">${legacy[key][1].map(line => `<li>${line}</li>`).join('')}</ul>`;
+    function duoTables() {
       const taskTable = modTable(
         t(['Conflict Mod', 'Difficulty', 'Task'], ['冲突mod', '难度', '任务']),
-        duoTasks.map(([tier, id, target, zh, en, hidden]) => [
-          hidden || '', tier === 'X(特殊)' ? t('X (Special)', 'X(特殊)') : tier, t(en, zh)
+        duoTasks.map(([tier, , , zh, en, conflict]) => [
+          conflict, tier === 'X(特殊)' ? t('X (Special)', 'X(特殊)') : tier, t(en, zh)
         ]),
         'task-table'
       );
-      const maxPlan = duoPlans[duoPlans.length - 1];
       const planGrid = `<ul class="plan-grid" aria-label="${t('Difficulty score and task tiers', '难度分与任务等级')}">${duoPlans.map((plan, index) => {
-        const isMax = plan === maxPlan;
+        const isMax = index === duoPlans.length - 1;
         const text = isMax
           ? `${plan} (${t('max; fixed ABA order', '上限，且顺序固定')})`
           : plan;
         return `<li class="plan-item${isMax ? ' wide' : ''}"><span class="plan-score">${index + 1}</span><span class="plan-tiers">${text}</span></li>`;
       }).join('')}</ul>`;
-      const messy = n => `${t('Messiness', '垃圾混乱度')} = ${n}%`;
-      const rEXFatigue = [
+      return planGrid + taskTable;
+    }
+
+    function rexFatigueTable() {
+      return fatigueTable([
         ['6:00', t('Garbage becomes messier (<code>Targeting Grace</code>’s messiness reduction is disabled)', '垃圾行更混乱（禁用<code>受击保护</code>带来的混乱度减免）'), t('YOUR POWER SLIPS…', '你的权力开始流逝…'), 'YOUR POWER SLIPS… garbage received becomes messier'],
         ['7:00', t('+25% incoming multiplier', '+25% 受击倍率'), t('WHISPERS OF DISCONTENT SPREAD…', '流言开始大肆传播…'), 'WHISPERS OF DISCONTENT SPREAD… receive 25% more garbage'],
         ['8:00', t('+3 permanent garbage lines', '+3 行实心垃圾'), t('PROTESTERS LINE THE STREETS…', '示威人群涌上街头…'), 'PROTESTERS LINE THE STREETS… +3 PERMANENT LINES'],
@@ -1108,8 +1057,12 @@
         ['10:00', t('+5 permanent garbage lines (8 total)', '+5 行实心垃圾（共 8 行）'), t('PARANOIA CLOUDS YOUR JUDGEMENT…', '偏执遮蔽了你的理性…'), 'PARANOIA CLOUDS YOUR JUDGEMENT… +5 PERMANENT LINES'],
         ['11:00', t('Garbage becomes completely messy (Full Scatter effect)', '垃圾行彻底混乱（获得全散效果）'), t('THE REVOLUTION HAS BEGUN…', '革命拉开了帷幕…'), 'THE REVOLUTION HAS BEGUN… garbage received becomes much messier'],
         ['12:00', t('+12 permanent garbage lines (20 total)', '+12 行实心垃圾（共 20 行）'), t('THE END OF AN ERA.', '时代的终结。'), 'THE END OF AN ERA. +12 PERMANENT LINES']
-      ];
-      const r2PFatigue = [
+      ]);
+    }
+
+    function duoFatigueTable() {
+      const messy = n => `${t('Messiness', '垃圾混乱度')} = ${n}%`;
+      return fatigueTable([
         ['1:00', messy(5), t('THE RELATIONSHIP STAGNATES…', '两人的关系陷入了停滞…'), 'THE RELATIONSHIP STAGNATES… garbage becomes a bit messier'],
         ['1:30', messy(15), t('INSECURITIES GROW STRONGER…', '不安感愈发强烈…'), 'INSECURITIES GROW STRONGER… garbage becomes messier'],
         ['2:00', messy(30), t('{PARTNER} FEELS NEGLECTED…', '{队友}感到被忽视…'), '{PARTNER} FEELS NEGLECTED… garbage becomes much messier'],
@@ -1129,158 +1082,142 @@
         ['9:30', messy(20), t('“I MISS YOU”', '“想念你”'), '"I MISS YOU" garbage becomes much cleaner'],
         ['10:00', messy(10), t('WHAT IF…?', '如果…？'), 'WHAT IF…? garbage becomes a bit cleaner'],
         ['10:30', t('+12 permanent garbage lines (16 total)', '+12 行实心垃圾（共 16 行）'), t('…', '…'), '… +12 PERMANENT LINES']
-      ];
-      return {
-        ex: modEntry(legacy.ex[0], t('A display of power for those willing to bear its burden.', '为那些愿意承受其重负的人而准备的力量的展现。'), legacyList('ex')),
-        nh: modEntry(legacy.nh[0], t('Use each piece as they come and embrace the natural flow of stacking.', '跟随序列的流动，拥抱自然的堆叠。'), legacyList('nh')),
-        ms: modEntry(legacy.ms[0], t('The only constant in life is change.', '生活中永恒不变的就是变化。'), legacyList('ms')),
-        gv: modEntry(legacy.gv[0], t('What will you do when it all comes crumbling down?', '大厦将倾时，你会如何应对？'), legacyList('gv')),
-        vl: modEntry(legacy.vl[0], t('Match great obstacles with greater determination.', '面对巨大的障碍，拿出更大的决心。'), legacyList('vl') +
-          `<p class="note">${t('This roughly doubles the number of garbage rows, which makes garbage relatively less messy; it can speed up early climbing, but the late-game threat is high, so whether it is good depends on what you are playing for.', '可以大致认为是从场地底部升起的垃圾行数量翻倍。由于只是让垃圾行数量直接增加，变相降低了垃圾混乱度，所以可以加快前期爬楼进度，不过后期威胁太大，好不好得看具体在打什么项目。')}</p>`),
-        dh: modEntry(legacy.dh[0], t('Redefine your limits or succumb to his chains.', '突破你的极限，或是屈服于他的枷锁。'), legacyList('dh')),
-        in: modEntry(legacy.in[0], t('If the clamor of the outside world makes you lose confidence, the voice within will guide you.', '若外界的喧嚣让你失去信心，内心的声音会为你指引方向。'), legacyList('in')),
-        as: modEntry(legacy.as[0], t('Inspiration is nothing short of magic.', '涌现的灵感无异于魔法。'), legacyList('as') +
-          `<p class="note">${t('“Identical notification text” is an intuitive description; the actual comparison uses the number of cleared lines and the clear type (normal, Mini or Spin). For spins, the piece is also compared; B2B and Combo are not included.', '“提示文本相同”是直观描述；实际比较的是消行数、Spin/Mini/普通消除分类，Spin类还会看是什么块，但B2B和Combo不参与比较。')}</p>
-          <p class="note">${t('For a player with enough skill, this is the only Mod that can clearly provide a net positive effect.', '是唯一一个玩家水平足够后显然能提供相当大正面效果的 Mod。')}</p>`),
-        '2p': modEntry(legacy['2p'][0], t('Love, and share weal and woe with another.', '去爱吧，与另一人休戚与共。'),
-          legacyList('2p') +
-          `<br>` +
-          `<p>${t('Task difficulty is the current floor plus accumulated revive difficulty. Each revival adds 1 on F1–5, 2 on F6–9, or 3 on F10 to the accumulated value.', '任务难度分 = 当前层数 + 复活累积难度。每次复活增加累积难度：F1～5 加 1，F6～9 加 2，F10 加 3。')}</p>` +
-          `<p>${t('After the difficulty score is determined, the task plan is chosen from the mapping below, then tasks are selected from the revive task list and shuffled.', '根据难度分从下方对应表选取任务方案，然后从复活任务列表中随机选取任务并打乱顺序。')}</p>` +
-          planGrid +
-          taskTable),
-        rex: modEntry(legacy.rex[0], t('Fear, oppression, and limitless ambition.', '恐惧、压迫和无限的野心。'), legacyList('rex') +
-          `<div class="rex-calc">
-            <h3>${t('Fall Speed & Required Send Rate', '下坠速度与所需发送')}</h3>
-            <div class="rex-calc-controls">
-              <div class="rex-calc-control">
-                <label for="rex-floor">${t('Floor', '楼层')} <output id="rex-floor-value" for="rex-floor">F1 (0m)</output></label>
-                <input id="rex-floor" type="range" min="1" max="10" step="1" value="1">
-              </div>
-              <div class="rex-calc-control">
-                <label for="rex-level">${t('Rank', '等级')} <output id="rex-level-value" for="rex-level">${t('3', 'Lv.3')}</output></label>
-                <input id="rex-level" type="range" min="1" max="26" step="1" value="3">
-              </div>
-            </div>
-            <div class="rex-calc-result" role="status" aria-live="polite">
-              <div><span>${t('Fall speed', '下坠速度')}</span><strong id="rex-fall-speed">0.60 m/s</strong></div>
-              <div><span>${t('Multiplier', '推进器倍率')}</span><strong id="rex-fall-multiplier">×0.75</strong></div>
-              <div><span>${t('Send rate to hold altitude', '维持高度所需发送')}</span><strong id="rex-send-rate" class="rex-send-rate">48 ${t('send/min', '发送/分钟')}</strong></div>
-            </div>
-            <p class="note">${t('The fall speed formula is (F² + F + 10) / 20 m/s, where F is the floor number. Falling in-game may look like it accelerates, but this is only a visual effect; the actual fall is at constant speed.', '下坠速度公式为 (层数^2 + 层数 + 10) / 20 m/s。游戏中的下落看起来有加速度，不过只是视觉效果，实际是匀速的。')}</p>
-          </div>
-          <div class="fatigue-table">
-            ${table(t(['Time', 'Negative effect', 'Text', 'Raw text'], ['时间', '负面效果', '文本', '原始文本']), rawRows(rEXFatigue))}
-          </div>`),
-        rnh: modEntry(legacy.rnh[0], t('A detachment from even that which is moderate.', '对哪怕是中庸之物的疏离。'), legacyList('rnh')),
-        rms: modEntry(legacy.rms[0], t('In a rigged game, your mind is the only fair advantage.', '在被操纵的游戏中，你的头脑是唯一合理的优势。'), legacyList('rms') +
-          modBoardSVG([
-            '..........',
-            '.XXX..XXX.',
-            '.X.X..X.X.',
-            '.XXX..XXX.',
-            '..........',
-            '.XXX..XXX.',
-            '.X.X..X.X.',
-            '.XXX..XXX.',
-            '..........',
-            '.XXX..XXX.',
-            '.X.X..X.X.',
-            '.XXX..XXX.',
-            '..........'
-          ], t('rMS starting field', 'rMS 开局场地'))),
-        rgv: modEntry(legacy.rgv[0], t('The ground you stood on never existed in the first place.', '你所站立的地面从始至终都不存在。'), legacyList('rgv')),
-        rvl: modEntry(legacy.rvl[0], t("Strength isn't necessary for those with nothing to lose.", '对那些一无所有的人而言，力量并非必需。'), legacyList('rvl')),
-        rdh: modEntry(legacy.rdh[0], t('Neither the freedom of life or peace of death.', '生无自由，死无宁静。'), legacyList('rdh') +
-          modBoardSVG([
-            '.G.G.R.G.G',
-            'G.R.R.R.G.',
-            '.G.R.R.O.G',
-            'R.G.O.R.G.',
-            '.G.R.R.R.R',
-            'G.R.O.G.G.',
-            '.G.Y.R.R.G',
-            'G.R.O.O.R.',
-            '.G.O.Y.R.G',
-            'G.O.Y.O.R.',
-            '.R.Y.O.O.G',
-            'G.R.Y.O.R.'
-          ], t('rDH starting field', 'rDH 初始场地'))),
-        rin: modEntry(legacy.rin[0], t('Never underestimate blind faith.', '永远不要低估盲目的信仰。'), legacyList('rin')),
-        ras: modEntry(legacy.ras[0], t('Into realms beyond heaven and earth.', '踏入超脱天地之境界。'), legacyList('ras') +
-          `<p class="note">${t('The 20-line penalty is effectively immediate death on the 20-high field.', '在 20 行的场地上，20 行惩罚等同于直接死亡。')}</p>`),
-        r2p: modEntry(t('Bleeding Hearts', '流血之心'), t('Even as we bleed, we still hold each other tight...', '即便已伤痕累累，我们仍紧紧相拥…'),
-          `<p class="note mod-event">${t('Originally a 2025/2026 Valentine’s event Mod: free for everyone (including the upright Mod) for one week, no unlock required. During the 2026 Valentine’s event, all players’ cumulative Duo altitude reached the goal, so this Mod became permanent.', '原为 2025/2026 年情人节活动限定，一周内所有人免费游玩（也包括正位），无需解锁。在 2026 年情人节活动中，所有玩家的 Duo 累计高度达标，因此转为常驻。')}</p>
-          <ul class="mod-rules">
-            <li>${t('When attacking (both sending and cancelling), Backfire applies: it prioritizes the teammate, and if the teammate is already dead it hits yourself. Its parameter is the 0.5× “unclear” effect from Zen mode; it is inserted into the field instantly with no warning and no delay.', '攻击时（送出/抵消都算）有 Backfire，优先给队友；如果队友已经死了就打给自己。参数是 zen 模式中的 unclear 0.5x，无预警无等待瞬间打入场地。')}</li>
-            <li>${t('If either player dies, the altitude is temporarily locked until that player is revived.', '任一人死了的时候高度会被暂时锁定，直到其复活。')}</li>
-            <li>${t('The Rank cap is 4 (default 99999, effectively unlimited).', '等级上限限制为 4（默认值 99999，相当于无限制）。')}</li>
-            <li>${t('A special fatigue schedule applies.', '特殊的疲劳流程。')}</li>
-          </ul>
-          <div class="fatigue-table">
-            ${table(t(['Time', 'Negative effect', 'Text', 'Raw text'], ['时间', '负面效果', '文本', '原始文本']), rawRows(r2PFatigue))}
-          </div>
-          <p class="note">${t('In this mode, messiness is determined only by the fatigue schedule and time; all normal messiness mechanics are ignored.', '该玩法中垃圾混乱度只根据疲劳流程和时间决定，原有的机制全都不管了。')}</p>
-          <p class="note">${t('After obtaining the “no revive” buff, the revive task pool becomes that one X-tier “impossible” task.', '获得“禁用复活”buff 后，复活任务组将固定变成那一条“做不了”的 X 级任务。')}</p>
-          <p class="note">${t('Revive tasks are the same as in Duo (see the 2P page); under r2P, the “no garbage on the field” task does not appear.', '复活任务与 2P 相同（见 2P 页面）；在 r2P 下不会出现“场内无垃圾”任务。')}</p>`),
-      };
+      ]);
     }
 
-    // Keep the short descriptions next to their translations.
-    function getLegacyMods() {
-      return {
-        ex: [t('Expert Mode', '专家模式'), [
+    function modEntry(name, quote, rules, extra = '', event = '') {
+      const items = rules.map(line => `<li>${line}</li>`).join('');
+      return { name, quote, body: `${event}<ul class="mod-rules">${items}</ul>${extra}` };
+    }
+
+    // Build only the selected entry, using the current language.
+    const mods = {
+      ex: () => modEntry(t('Expert Mode', '专家模式'),
+        t('A display of power for those willing to bear its burden.', '为那些愿意承受其重负的人而准备的力量的展现。'), [
           t('Harder to gain altitude and XP: line clears grant <strong>no</strong> XP; cancellation treats the line count as <strong>0</strong>; solo XP drain is multiplied by 5/3.', '更难获得高度和经验：消行<strong>不触发</strong>经验奖励；抵消触发时按 <strong>0</strong> 行计算；单人经验流失速度变为原来的 5/3。'),
           t('Base messiness is 5% per floor.', '基础混乱度改为每层 5%。'),
           t('Garbage Favor drops by 33.', '易挖度 −33。'),
           t('Garbage waits 40% of the usual time and rises without an animation.', '垃圾行等待时间缩短至原来的 40%，上涨时没有动画。'),
-          t('Remove the danger-state reduction of incoming weight and the extra attack for a 0-combo Single.', '取消危险时的受击权重减免和 0 Combo 普通消一的额外攻击。')]],
-        nh: [t('No Hold', '无暂存'), [t('Hold is disabled for the entire run.', '全程禁用暂存。')]],
-        ms: [t('Messier Garbage', '混乱垃圾'), [
+          t('Remove the danger-state reduction of incoming weight and the extra attack for a 0-combo Single.', '取消危险时的受击权重减免和 0 Combo 普通消一的额外攻击。')
+        ]),
+      nh: () => modEntry(t('No Hold', '无暂存'),
+        t('Use each piece as they come and embrace the natural flow of stacking.', '跟随序列的流动，拥抱自然的堆叠。'), [
+          t('Hold is disabled for the entire run.', '全程禁用暂存。')
+        ]),
+      ms: () => modEntry(t('Messier Garbage', '混乱垃圾'),
+        t('The only constant in life is change.', '生活中永恒不变的就是变化。'), [
           t('Messiness increases by 25%.', '混乱度增加 25%。'),
-          t('Garbage Favor drops by 25; incoming <code>Targeting Grace</code> no longer reduces messiness.', '易挖度 −25；<code>受击保护</code>不再降低混乱度。')]],
-        gv: [t('Gravity', '重力'), [
+          t('Garbage Favor drops by 25; incoming <code>Targeting Grace</code> no longer reduces messiness.', '易挖度 −25；<code>受击保护</code>不再降低混乱度。')
+        ]),
+      gv: () => modEntry(t('Gravity', '重力'),
+        t('What will you do when it all comes crumbling down?', '大厦将倾时，你会如何应对？'), [
           t('Gravity starts at 0.5 G. Entering each subsequent floor adds 0.3 G on top of the time-based increase.', '初始重力 0.5 G。除随时间增长外，每上升一层再加 0.3 G。'),
-          t('Lock delay from F1 to F10, in frames:', 'F1 至 F10 的锁定延迟（帧）：') + ' <code>30, 29, 28, 27, 26, 24, 22, 20, 18, 16</code>'] ],
-        vl: [t('Volatile Garbage', '双倍垃圾'), [t('Incoming garbage and cancellation are both doubled. An attack of 4 can cancel up to 8 incoming lines. This does not double outgoing attack.', '受击倍率和抵消倍率均为 ×2。4 点攻击最多可抵消 8 行垃圾，对外发送的攻击不翻倍。')]],
-        dh: [t('Double Hole Garbage', '双洞垃圾'), [t('Each garbage line has a 50% chance of an extra hole in a random column. This also applies to All-Spin penalty lines.', '每行垃圾有 50% 概率在随机位置多开一个洞。【AS】的惩罚行也受影响。')]],
-        in: [t('Invisible', '隐形'), [
+          t('Lock delay from F1 to F10, in frames:', 'F1 至 F10 的锁定延迟（帧）：') + ' <code>30, 29, 28, 27, 26, 24, 22, 20, 18, 16</code>'
+        ]),
+      vl: () => modEntry(t('Volatile Garbage', '双倍垃圾'),
+        t('Match great obstacles with greater determination.', '面对巨大的障碍，拿出更大的决心。'), [
+          t('Incoming garbage and cancellation are both doubled. An attack of 4 can cancel up to 8 incoming lines. This does not double outgoing attack.', '受击倍率和抵消倍率均为 ×2。4 点攻击最多可抵消 8 行垃圾，对外发送的攻击不翻倍。')
+        ],
+        `<p class="note">${t('This roughly doubles the number of garbage rows, which makes garbage relatively less messy; it can speed up early climbing, but the late-game threat is high, so whether it is good depends on what you are playing for.', '可以大致认为是从场地底部升起的垃圾行数量翻倍。由于只是让垃圾行数量直接增加，变相降低了垃圾混乱度，所以可以加快前期爬楼进度，不过后期威胁太大，好不好得看具体在打什么项目。')}</p>`),
+      dh: () => modEntry(t('Double Hole Garbage', '双洞垃圾'),
+        t('Redefine your limits or succumb to his chains.', '突破你的极限，或是屈服于他的枷锁。'), [
+          t('Each garbage line has a 50% chance of an extra hole in a random column. This also applies to All-Spin penalty lines.', '每行垃圾有 50% 概率在随机位置多开一个洞。【AS】的惩罚行也受影响。')
+        ]),
+      in: () => modEntry(t('Invisible', '隐形'),
+        t('If the clamor of the outside world makes you lose confidence, the voice within will guide you.', '若外界的喧嚣让你失去信心，内心的声音会为你指引方向。'), [
           t('Pieces you place become invisible.', '自己放置的方块会隐形。'),
-          t('The entire board flashes once every 5 seconds.', '整个场地每 5 秒闪烁一次。')]],
-        as: [t('All-Spin', '全旋'), [
+          t('The entire board flashes once every 5 seconds.', '整个场地每 5 秒闪烁一次。')
+        ]),
+      as: () => modEntry(t('All-Spin', '全旋'),
+        t('Inspiration is nothing short of magic.', '涌现的灵感无异于魔法。'), [
           t('Non-T Spins also deal twice the number of lines cleared as base attack (see the spin rules at the start).', '非 T 块 Spin 的基础攻击也变为消行数 ×2（Spin 判定规则见开头）。'),
-          t('On each clear or piece placement, if the top-left notification text is identical to the previous one, a special solid garbage line appears immediately as a penalty, with a countdown number <code>floor + 5</code> at a random position. Each unpenalized clear reduces the counter by 1; at 0 it becomes a normal single-hole garbage line, with the hole at the number’s position. A zero-line Spin can trigger a penalty but cannot reduce the counter.', '每当进行消除或落块时，如果左上角弹出的提示文本与上次完全一致，立刻出现一行特殊的实心垃圾行作为惩罚，上面随机位置写有倒计时数字 <code>当前层数+5</code>；每次未被惩罚的消除使倒计时 −1，归零时变为一行普通的单洞垃圾行，洞的位置与数字位置一致。不消行的 Spin 能触发惩罚，但不会降低计数器。')]],
-        '2p': [t('Duo', '双人'), [
+          t('On each clear or piece placement, if the top-left notification text is identical to the previous one, a special solid garbage line appears immediately as a penalty, with a countdown number <code>floor + 5</code> at a random position. Each unpenalized clear reduces the counter by 1; at 0 it becomes a normal single-hole garbage line, with the hole at the number’s position. A zero-line Spin can trigger a penalty but cannot reduce the counter.', '每当进行消除或落块时，如果左上角弹出的提示文本与上次完全一致，立刻出现一行特殊的实心垃圾行作为惩罚，上面随机位置写有倒计时数字 <code>当前层数+5</code>；每次未被惩罚的消除使倒计时 −1，归零时变为一行普通的单洞垃圾行，洞的位置与数字位置一致。不消行的 Spin 能触发惩罚，但不会降低计数器。')
+        ],
+        `<p class="note">${t('“Identical notification text” is an intuitive description; the actual comparison uses the number of cleared lines and the clear type (normal, Mini or Spin). For spins, the piece is also compared; B2B and Combo are not included.', '“提示文本相同”是直观描述；实际比较的是消行数、Spin/Mini/普通消除分类，Spin类还会看是什么块，但B2B和Combo不参与比较。')}</p>
+        <p class="note">${t('For a player with enough skill, this is the only Mod that can clearly provide a net positive effect.', '是唯一一个玩家水平足够后显然能提供相当大正面效果的 Mod。')}</p>`),
+      '2p': () => modEntry(t('Duo', '双人'),
+        t('Love, and share weal and woe with another.', '去爱吧，与另一人休戚与共。'), [
           t('Members can invite another player to play this mode as a pair.', '会员玩家可以邀请其他人和自己两个人一起玩此模式。'),
           t('Each player sends half attack.', '单个玩家对外发送出的攻击减半。'),
-          t('The run ends when both players are down; if one is down, the other can complete tasks to revive them.', '两个人都死了后游戏结束，但一个人死后另一个人可以做任务复活队友。')]],
-        rex: [t('The Tyrant (Reversed Expert Mode)', '暴君（逆位专家模式）'), [
+          t('The run ends when both players are down; if one is down, the other can complete tasks to revive them.', '两个人都死了后游戏结束，但一个人死后另一个人可以做任务复活队友。')
+        ],
+        `<br><p>${t('Task difficulty is the current floor plus accumulated revive difficulty. Each revival adds 1 on F1–5, 2 on F6–9, or 3 on F10 to the accumulated value.', '任务难度分 = 当前层数 + 复活累积难度。每次复活增加累积难度：F1～5 加 1，F6～9 加 2，F10 加 3。')}</p>
+        <p>${t('After the difficulty score is determined, the task plan is chosen from the mapping below, then tasks are selected from the revive task list and shuffled.', '根据难度分从下方对应表选取任务方案，然后从复活任务列表中随机选取任务并打乱顺序。')}</p>` +
+        duoTables()),
+      rex: () => modEntry(t('The Tyrant (Reversed Expert Mode)', '暴君（逆位专家模式）'),
+        t('Fear, oppression, and limitless ambition.', '恐惧、压迫和无限的野心。'), [
           t('On top of [EX]:', '在【EX】的基础上：'),
           t('KO base reward is reduced from 15 m to 8 m.', '击杀基础奖励从 15m 减少为 8m。'),
           t('Climb Speed no longer gains altitude over time; altitude must be gained through sending attacks and KOs.', '推进器不再随着时间增加高度，必须通过输出和击杀才能获得高度。'),
           t('<code>Targeting Grace</code> releases faster (see the Targeting Grace section).', '<code>受击保护</code>释放更快（详见受击保护相关章节）。'),
           t('Adds a falling mechanic: altitude decreases over time, but each floor stops it from dropping to a lower floor.', '添加下坠机制，高度会随时间下降，但会被每层的地板拦住，不降层。'),
           t('Staying on a floor for more than 60 seconds permanently adds 0.5% to the incoming multiplier per second (e.g. after 200 seconds total, all incoming attacks are doubled).', '在每层停留超过 60 秒时，每秒永久增加 0.5% 受击倍率（例如累计生效 200 秒后，受到攻击全都双倍）。'),
-          t('The fatigue mechanics become stricter.', '疲劳机制变得更严苛。')]],
-        rnh: [t('Asceticism (Reversed No Hold)', '禁欲（逆位无暂存）'), [
+          t('The fatigue mechanics become stricter.', '疲劳机制变得更严苛。')
+        ],
+        `<div class="rex-calc">
+          <h3>${t('Fall Speed & Required Send Rate', '下坠速度与所需发送')}</h3>
+          <div class="rex-calc-controls">
+            <div class="rex-calc-control">
+              <label for="rex-floor">${t('Floor', '楼层')} <output id="rex-floor-value" for="rex-floor">F1 (0m)</output></label>
+              <input id="rex-floor" type="range" min="1" max="10" step="1" value="1">
+            </div>
+            <div class="rex-calc-control">
+              <label for="rex-level">${t('Rank', '等级')} <output id="rex-level-value" for="rex-level">${t('3', 'Lv.3')}</output></label>
+              <input id="rex-level" type="range" min="1" max="26" step="1" value="3">
+            </div>
+          </div>
+          <div class="rex-calc-result" role="status" aria-live="polite">
+            <div><span>${t('Fall speed', '下坠速度')}</span><strong id="rex-fall-speed">0.60 m/s</strong></div>
+            <div><span>${t('Multiplier', '推进器倍率')}</span><strong id="rex-fall-multiplier">×0.75</strong></div>
+            <div><span>${t('Send rate to hold altitude', '维持高度所需发送')}</span><strong id="rex-send-rate" class="rex-send-rate">48 ${t('send/min', '发送/分钟')}</strong></div>
+          </div>
+          <p class="note">${t('The fall speed formula is (F² + F + 10) / 20 m/s, where F is the floor number. Falling in-game may look like it accelerates, but this is only a visual effect; the actual fall is at constant speed.', '下坠速度公式为 (层数^2 + 层数 + 10) / 20 m/s。游戏中的下落看起来有加速度，不过只是视觉效果，实际是匀速的。')}</p>
+        </div>
+        ${rexFatigueTable()}`),
+      rnh: () => modEntry(t('Asceticism (Reversed No Hold)', '禁欲（逆位无暂存）'),
+        t('A detachment from even that which is moderate.', '对哪怕是中庸之物的疏离。'), [
           t('Hold is disabled.', '禁用暂存。'),
           t('Fully random piece sequence.', '纯随机序列。'),
           t('One preview.', '1 预览。'),
           t('No ghost piece.', '没有影子。'),
           t('All Spins count as Minis (base attack = lines − 1).', 'Spin 全都计为 Mini（基础攻击为消行数 − 1）。'),
-          t('Garbage holes become two cells wide.', '垃圾行都变成 2 宽的样式。')]],
-        rms: [t('Loaded Dice (Reversed Messier Garbage)', '铅骰（逆位混乱垃圾）'), [
+          t('Garbage holes become two cells wide.', '垃圾行都变成 2 宽的样式。')
+        ]),
+      rms: () => modEntry(t('Loaded Dice (Reversed Messier Garbage)', '铅骰（逆位混乱垃圾）'),
+        t('In a rigged game, your mind is the only fair advantage.', '在被操纵的游戏中，你的头脑是唯一合理的优势。'), [
           t('Garbage messiness increases (100%).', '垃圾混乱度增加（100%）。'),
           t('Line clear delay increases from 0 to 70 frames (about 1.15 seconds).', '消行延迟从 0 增加到 70 帧（约 1.15 秒）。'),
           t('The board starts with the fixed six-ring pattern.', '初始场地变成固定的六个圈的图案。'),
-          t('Garbage line protection is enabled.', '启用垃圾行保护。')]],
-        rgv: [t('Freefall (Reversed Gravity)', '自由落体（逆位重力）'), [t('Gravity stays at 20 G. Lock delay from F1 to F10, in frames:', '全程 20 G。F1 至 F10 的锁定延迟（帧）：') + ' <code>24, 22, 20, 18, 16, 15, 14, 13, 12, 11</code>']],
-        rvl: [t('Last Stand (Reversed Volatile Garbage)', '顽抗（逆位双倍垃圾）'), [
+          t('Garbage line protection is enabled.', '启用垃圾行保护。')
+        ],
+        modBoardSVG([
+          '..........',
+          '.XXX..XXX.',
+          '.X.X..X.X.',
+          '.XXX..XXX.',
+          '..........',
+          '.XXX..XXX.',
+          '.X.X..X.X.',
+          '.XXX..XXX.',
+          '..........',
+          '.XXX..XXX.',
+          '.X.X..X.X.',
+          '.XXX..XXX.',
+          '..........'
+        ], t('rMS starting field', 'rMS 开局场地'))),
+      rgv: () => modEntry(t('Freefall (Reversed Gravity)', '自由落体（逆位重力）'),
+        t('The ground you stood on never existed in the first place.', '你所站立的地面从始至终都不存在。'), [
+          t('Gravity stays at 20 G. Lock delay from F1 to F10, in frames:', '全程 20 G。F1 至 F10 的锁定延迟（帧）：') + ' <code>24, 22, 20, 18, 16, 15, 14, 13, 12, 11</code>'
+        ]),
+      rvl: () => modEntry(t('Last Stand (Reversed Volatile Garbage)', '顽抗（逆位双倍垃圾）'),
+        t("Strength isn't necessary for those with nothing to lose.", '对那些一无所有的人而言，力量并非必需。'), [
           t('Incoming garbage is tripled; cancellation is not multiplied.', '受击倍率变为 3 倍（注意：抵消倍率不变）。'),
           t('The board is 14 rows high.', '14 高场地。'),
           t('Two garbage hole positions are previewed.', '垃圾行孔洞位置有两个预告。'),
-          t('Garbage Favor is locked at a high value (50), and <code>garbage gathering</code> is always on.', '垃圾易挖度锁定在一个很高的值（50），且永远开启<code>垃圾集中</code>。')]],
-        rdh: [t('Damnation (Reversed Double Hole Garbage)', '天谴（逆位双洞垃圾）'), [
+          t('Garbage Favor is locked at a high value (50), and <code>garbage gathering</code> is always on.', '垃圾易挖度锁定在一个很高的值（50），且永远开启<code>垃圾集中</code>。')
+        ]),
+      rdh: () => modEntry(t('Damnation (Reversed Double Hole Garbage)', '天谴（逆位双洞垃圾）'),
+        t('Neither the freedom of life or peace of death.', '生无自由，死无宁静。'), [
           t('Start with 12 rows of checkerboard garbage.', '初始场地变成 12 行棋盘垃圾行。'),
           t('Garbage lines become messy garbage lines with 3 to 4 random gray cells each.', '垃圾行变成每行随机 3～4 个灰格的混沌垃圾行。'),
           t('Spin judgment becomes T-Spin+ (only T pieces are checked for Spin), and B2B is disabled (it was hard to achieve anyway).', 'Spin 判定规则改为 T-Spin+（只有 T 块进行 Spin 判定），禁用 B2B（反正本来也基本打不出）。'),
@@ -1289,12 +1226,30 @@
           t('There are always 4 garbage rows on the field; when dug, they are replaced instantly.', '场地内固定有 4 行垃圾，挖了瞬间出。'),
           t('At most 2 garbage rows rise per piece.', '每次落块最多涨两行垃圾。'),
           t('Garbage line protection is enabled.', '启用垃圾行保护。'),
-          t('Gravity no longer increases over time.', '重力不再随时间增长。')]],
-        rin: [t('The Exile (Reversed Invisible)', '流亡者（逆位隐形）'), [
+          t('Gravity no longer increases over time.', '重力不再随时间增长。')
+        ],
+        modBoardSVG([
+          '.G.G.R.G.G',
+          'G.R.R.R.G.',
+          '.G.R.R.O.G',
+          'R.G.O.R.G.',
+          '.G.R.R.R.R',
+          'G.R.O.G.G.',
+          '.G.Y.R.R.G',
+          'G.R.O.O.R.',
+          '.G.O.Y.R.G',
+          'G.O.Y.O.R.',
+          '.R.Y.O.O.G',
+          'G.R.Y.O.R.'
+        ], t('rDH starting field', 'rDH 初始场地'))),
+      rin: () => modEntry(t('The Exile (Reversed Invisible)', '流亡者（逆位隐形）'),
+        t('Never underestimate blind faith.', '永远不要低估盲目的信仰。'), [
           t('Placed pieces become invisible (the board no longer flashes).', '放置方块会隐形（场地不再闪烁）。'),
           t('Only the top three garbage rows are visible.', '垃圾行只能看到最浅层的三行。'),
-          t('Start by receiving 3 garbage lines from the system.', '开局会收系统 3 行垃圾。')]],
-        ras: [t('The Warlock (Reversed All-Spin)', '邪术师（逆位全旋）'), [
+          t('Start by receiving 3 garbage lines from the system.', '开局会收系统 3 行垃圾。')
+        ]),
+      ras: () => modEntry(t('The Warlock (Reversed All-Spin)', '邪术师（逆位全旋）'),
+        t('Into realms beyond heaven and earth.', '踏入超脱天地之境界。'), [
           t('All non-Spin clears are called Void and deal no attack.', '所有非 Spin 消除称为“Void”，无攻击。'),
           t('Stricter repeated-action penalty: actions are recorded only as a Spin’s line count (including 0) or Void; if two consecutive actions are identical, 20 penalty lines are added, causing immediate death.', '更苛刻的连续相同消除惩罚：只记录 Spin 不同行数（包括 0）或者 Void 的动作，只要连续两个动作相同就罚 20 行直接死亡。'),
           t('After reaching B2B ×4: Surge starts at 4, the B2B bonus becomes +2, and zero-line Spins also deal 2 attack and increase the B2B count.', '到达 B2B ×4 之后：蓄力直接从 4 开始，B2B 加伤改为 +2，不消行的 Spin 也会获得部分消除奖励（2 攻击并增加 B2B 计数）。'),
@@ -1302,9 +1257,22 @@
           t('Garbage messiness increases.', '垃圾混乱度增加。'),
           t('Garbage line protection is enabled.', '启用垃圾行保护。'),
           t('Gravity no longer increases over time.', '重力不再随时间增长。'),
-          t('“Seriously?” If you reach 800 m while digging fewer than 5 garbage lines, XP from <code>AwardLines</code> is disabled (sending, cancelling, and line clears are all affected), but the altitude reward and floor-crossing check in that function still run.', '【认真的？】如果达到了 800m 且挖掘垃圾行数小于 5，通过 <code>AwardLines</code> 获得的经验会被关闭（发送、抵消、消行均受影响），但该函数中的高度奖励和越层判断仍执行。')]]
-      };
-    }
+          t('“Seriously?” If you reach 800 m while digging fewer than 5 garbage lines, XP from <code>AwardLines</code> is disabled (sending, cancelling, and line clears are all affected), but the altitude reward and floor-crossing check in that function still run.', '【认真的？】如果达到了 800m 且挖掘垃圾行数小于 5，通过 <code>AwardLines</code> 获得的经验会被关闭（发送、抵消、消行均受影响），但该函数中的高度奖励和越层判断仍执行。')
+        ],
+        `<p class="note">${t('The 20-line penalty is effectively immediate death on the 20-high field.', '在 20 行的场地上，20 行惩罚等同于直接死亡。')}</p>`),
+      r2p: () => modEntry(t('Bleeding Hearts', '流血之心'),
+        t('Even as we bleed, we still hold each other tight...', '即便已伤痕累累，我们仍紧紧相拥…'), [
+          t('When attacking (both sending and cancelling), Backfire applies: it prioritizes the teammate, and if the teammate is already dead it hits yourself. Its parameter is the 0.5× “unclear” effect from Zen mode; it is inserted into the field instantly with no warning and no delay.', '攻击时（送出/抵消都算）有 Backfire，优先给队友；如果队友已经死了就打给自己。参数是 zen 模式中的 unclear 0.5x，无预警无等待瞬间打入场地。'),
+          t('If either player dies, the altitude is temporarily locked until that player is revived.', '任一人死了的时候高度会被暂时锁定，直到其复活。'),
+          t('The Rank cap is 4 (default 99999, effectively unlimited).', '等级上限限制为 4（默认值 99999，相当于无限制）。'),
+          t('A special fatigue schedule applies.', '特殊的疲劳流程。'),
+        ],
+        `${duoFatigueTable()}
+          <p class="note">${t('In this mode, messiness is determined only by the fatigue schedule and time; all normal messiness mechanics are ignored.', '该玩法中垃圾混乱度只根据疲劳流程和时间决定，原有的机制全都不管了。')}</p>
+          <p class="note">${t('After obtaining the “no revive” buff, the revive task pool becomes that one X-tier “impossible” task.', '获得“禁用复活”buff 后，复活任务组将固定变成那一条“做不了”的 X 级任务。')}</p>
+          <p class="note">${t('Revive tasks are the same as in Duo (see the 2P page); under r2P, the “no garbage on the field” task does not appear.', '复活任务与 2P 相同（见 2P 页面）；在 r2P 下不会出现“场内无垃圾”任务。')}</p>`,
+        `<p class="note mod-event">${t('Originally a 2025/2026 Valentine’s event Mod: free for everyone (including the upright Mod) for one week, no unlock required. During the 2026 Valentine’s event, all players’ cumulative Duo altitude reached the goal, so this Mod became permanent.', '原为 2025/2026 年情人节活动限定，一周内所有人免费游玩（也包括正位），无需解锁。在 2026 年情人节活动中，所有玩家的 Duo 累计高度达标，因此转为常驻。')}</p>`),
+    };
 
     function table(headers, rows) {
       return `<table><thead><tr>${headers.map(text => `<th scope="col">${text}</th>`).join('')}</tr></thead>
@@ -1318,8 +1286,10 @@
       return `<strong>${text.slice(0, match.index)}</strong><br>${text.slice(match.index + 1)}`;
     }
 
-    function rawRows(rows) {
-      return rows.map(([time, effect, text, raw]) => [time, effect, text, rawText(raw)]);
+    function fatigueTable(rows) {
+      const headings = t(['Time', 'Negative effect', 'Text', 'Raw text'], ['时间', '负面效果', '文本', '原始文本']);
+      const values = rows.map(([time, effect, text, raw]) => [time, effect, text, rawText(raw)]);
+      return `<div class="fatigue-table">${table(headings, values)}</div>`;
     }
 
     function metrics(rows) {
@@ -1642,7 +1612,7 @@
         'M38 27H65L106 68Z'
       ].map((path, i) => `<g data-tier="${i + 3}"><path id="wing-${i}" d="${path}"/>
         <use href="#wing-${i}" transform="translate(1000 0) scale(-1 1)"/></g>`).join('');
-      panel.innerHTML = `<div class="booster">
+      const simulator = `<div class="booster">
         <div class="booster-stage">
           <span class="booster-frame-corner" aria-label="${t('Frame count', '帧数')}"></span>
           <svg class="booster-art" viewBox="0 0 1000 270" role="img" aria-labelledby="boost-altitude">
@@ -1654,21 +1624,21 @@
             <path data-tier="5" d="M448 190H478L500 213L522 190H552L500 242Z"/>
             ${wings}
             <use class="track" href="#boost-track"/>
-             <use class="charge" href="#boost-track" clip-path="url(#boost-fill)"/>
-             <line id="boost-threshold" class="boost-threshold" x1="500" x2="500" y1="68" y2="142"/>
-             <line id="boost-threshold-left" class="boost-threshold" x1="500" x2="500" y1="68" y2="142"/>
+            <use class="charge" href="#boost-track" clip-path="url(#boost-fill)"/>
+            <line id="boost-threshold" class="boost-threshold" x1="500" x2="500" y1="68" y2="142"/>
+            <line id="boost-threshold-left" class="boost-threshold" x1="500" x2="500" y1="68" y2="142"/>
             <text id="boost-altitude" transform="translate(500 101) scale(.84 1)" text-anchor="middle"><tspan></tspan><tspan font-size=".62em"></tspan></text>
           </svg>
-            <div class="booster-overlay" aria-hidden="true">
-              <div class="booster-overlay-left">
-               <span class="overlay-row overlay-factor" id="boost-factor"></span>
-               <span class="overlay-row" id="boost-level"></span>
-             </div>
-             <div class="booster-overlay-right">
-               <span class="overlay-row overlay-drain" id="boost-drain"></span>
-               <span class="overlay-row"><span class="xp-value" id="boost-xp"></span> / <span class="xp-denom" id="boost-cost"></span></span>
-                <span class="overlay-row" id="boost-protection-note"></span>
-             </div>
+          <div class="booster-overlay" aria-hidden="true">
+            <div class="booster-overlay-left">
+              <span id="boost-factor"></span>
+              <span id="boost-level"></span>
+            </div>
+            <div class="booster-overlay-right">
+              <span id="boost-drain"></span>
+              <span><span id="boost-xp"></span> / <span id="boost-cost"></span></span>
+              <span id="boost-protection-note"></span>
+            </div>
           </div>
         </div>
         <div class="booster-side">
@@ -1677,7 +1647,7 @@
             <button class="step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 4 11 8L5 20ZM19 4v16"/></svg>${t('Next frame', '下一帧')}</button>
             <button class="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>${t('Reset', '重置')}</button>
           </div>
-           <div class="booster-controls">
+          <div class="booster-controls">
             ${[1.05, 4.05, 10.05].map(n => `<button data-xp="${n}" aria-label="${t(`Add ${n} XP`, `增加 ${n} 点经验`)}">+${n}</button>`).join('')}
           </div>
           <div class="booster-charge">
@@ -1694,10 +1664,9 @@
           </div>
           <div class="boost-history" hidden aria-live="polite"></div>
         </div>
-      </div><div class="booster-rules"></div>`;
+      </div>`;
 
-      const rules = panel.querySelector('.booster-rules');
-      columns(rules, `
+      panel.innerHTML = `<div class="columns booster-rules"><div>
         <h2>${t('Climb Speed & Altitude', '推进器与高度')}</h2>
         <p class="note">${t('In the English community, CSP (Climb Speed) is sometimes used loosely to refer to Rank and XP together.', '英文社区中，CSP（Climb Speed）有时会被用来泛指“等级”和“经验”，不严格区分二者。')}</p>
         <p>${t('Rank scales all altitude gains by 0.25 per Rank.', '推进器等级会影响所有“获得高度”的倍率，每级 0.25 倍。')}</p>
@@ -1713,7 +1682,8 @@
         <p>${t('XP drains naturally over time, losing <code>mul × (rank² + rank) / 3600</code> points per frame.<br>Here mul is: solo normal = 3; with [(r)EX] or [r2P] enabled = 5; duo = 3 + number of Expert players.', '经验会随时间自然流失，每帧减少 <code>mul*(等级^2+等级)/3600</code> 点<br>其中的mul为：单人正常=3，开【(r)EX】或【r2P】时=5；双人时=3+专家模式人数')}</p>
         <p>${t('When XP drops below 0, the Rank decreases, then the previous Rank’s full XP requirement is <em>added</em>.', '当经验小于0时候降级，然后<em>增加</em>上一级的满经验数')}</p>
         <p>${t('A promotion grants a 5-second XP drain protection effect, preventing the tiny amount of XP left after promoting from instantly draining away and causing an immediate demotion.', '推进器升级时会获得一个5秒的经验流失保护效果，防止升级后只剩一点点经验瞬间流失完导致立刻降级')}</p>
-        <p>${t('The promotion fatigue mechanic: after each promotion, the 5-second no-drain window in the previous line is reduced by 1 second (down to 1 second), so repeated promotions and demotions make this effect progressively weaker.<br>To restore it, reach 50% of the previous Rank’s XP requirement after a promotion (not a demotion); at Rank 3 this is at the bottom of the XP bar’s slope, and around Rank 8 it converges to just below the top of the slope. Then the next time drain protection triggers, it will last 5 seconds again.', '升级疲劳机制：每次升级后，上一行中的5秒不流失会减少1秒（直至1秒），所以反复升降等级时这个效果就会越来越弱。<br>想恢复的话需要在一次升级动作（而非降级）后达到上一级的50%（3级在经验条斜坡底，8级左右收敛到斜坡顶不到一点），之后再触发经验流失保护时就会有5秒了')}</p>`, `
+        <p>${t('The promotion fatigue mechanic: after each promotion, the 5-second no-drain window in the previous line is reduced by 1 second (down to 1 second), so repeated promotions and demotions make this effect progressively weaker.<br>To restore it, reach 50% of the previous Rank’s XP requirement after a promotion (not a demotion); at Rank 3 this is at the bottom of the XP bar’s slope, and around Rank 8 it converges to just below the top of the slope. Then the next time drain protection triggers, it will last 5 seconds again.', '升级疲劳机制：每次升级后，上一行中的5秒不流失会减少1秒（直至1秒），所以反复升降等级时这个效果就会越来越弱。<br>想恢复的话需要在一次升级动作（而非降级）后达到上一级的50%（3级在经验条斜坡底，8级左右收敛到斜坡顶不到一点），之后再触发经验流失保护时就会有5秒了')}</p>
+      </div><div class="booster-right">${simulator}<div class="box">
         <h3>${t('Rank Skipping', '跳级')}</h3>
         <p>${t('Promotion is processed once per frame:', '升级流程每帧进行一次：')}</p>
         <ol>
@@ -1721,13 +1691,8 @@
           <li>${t('If surplus XP can fill the new XP bar (this only occurs when a huge B2B chain of dozens produces an enormous amount of attack in one frame), Rank skipping triggers: immediately gain <code>XP / required XP</code> Ranks, <strong>without consuming XP</strong>, and <strong>to some extent without being limited by the <code>Rank cap</code></strong>.', '如果有多余经验能把新的经验条填满（只会发生在爆了大几十B2B，在一帧内产生巨量攻击时），此时触发跳级：立刻升<code>经验/所需经验</code>级，<strong>且不消耗经验</strong>，<strong>且一定程度上不受<code>等级上限</code>限制</strong>')}
             <p>${t('This can produce the following situation:<br>On one frame, breaking B2B sends an enormous spike and grants a huge amount of XP, causing a promotion + Rank skip.<br>On the next frame, because the Rank skip did not consume XP, a large surplus remains, causing another promotion + Rank skip.<br>On the frame after that, the same thing repeats…', '也就是能出现这种情况：<br>某一帧 断B2B发出超大spike获得巨量经验，升级+跳级<br>下一帧 由于上一帧的跳级过程不消耗经验而有大量多余，再次升级+跳级<br>再下一帧 同理，……')}</p>
           </li>
-        </ol>`);
-      const rulesColumns = rules.querySelector('.columns');
-      const jumpBox = rulesColumns.querySelector(':scope > .box');
-      const simulatorColumn = document.createElement('div');
-      simulatorColumn.className = 'booster-right';
-      jumpBox.replaceWith(simulatorColumn);
-      simulatorColumn.append(panel.querySelector('.booster'), jumpBox);
+        </ol>
+      </div></div></div>`;
 
       const stage = panel.querySelector('.booster');
       const art = stage.querySelector('.booster-art');
@@ -1743,12 +1708,8 @@
       const history = stage.querySelector('.boost-history');
       const expert = stage.querySelector('.boost-expert input');
       const load = stage.querySelector('.boost-inspect');
-      function readNumber(node, value, digits) {
-        const rounded = value.toFixed(digits);
-        node.textContent = value && Number(rounded) === 0 ? value.toExponential(2) : rounded;
-        node.title = String(value);
-        node.classList.toggle('negative', value < 0);
-      }
+      const frameDisplay = stage.querySelector('.booster-frame-corner');
+      const protectionNote = stage.querySelector('#boost-protection-note');
       let shownLevel = 0;
       let shownExpert;
 
@@ -1767,7 +1728,7 @@
           levelDisplay.textContent = t(`Rank ${level}`, `Lv.${level}`);
           stage.querySelector('#boost-factor').textContent = `×${multiplier.toFixed(2)}`;
           stage.querySelector('#boost-cost').textContent = cost;
-          stage.querySelector('#boost-drain').textContent = (drainPerFrame(level, b.expert) * 60).toFixed(2) + ' XP/s';
+          stage.querySelector('#boost-drain').textContent = '-' + (drainPerFrame(level, b.expert) * 60).toFixed(2) + ' /s';
           for (const shape of stage.querySelectorAll('[data-tier]')) shape.classList.toggle('lit', level >= Number(shape.dataset.tier));
           shownLevel = level;
         }
@@ -1795,12 +1756,13 @@
             line.toggleAttribute('hidden', false);
           }
         } else for (const line of thresholds) line.toggleAttribute('hidden', true);
-        readNumber(xp, points, 2);
-        stage.querySelector('.booster-frame-corner').textContent = `${b.frame} F`;
+        const rounded = points.toFixed(2);
+        xp.textContent = points && Number(rounded) === 0 ? points.toExponential(2) : rounded;
+        xp.title = String(points);
+        xp.classList.toggle('negative', points < 0);
+        frameDisplay.textContent = `${b.frame} F`;
         levelDisplay.title = String(rank);
         const protectionLeft = Math.max(0, b.lockedUntil - b.frame) / 60;
-        stage.querySelector('#boost-drain').textContent = '-' + (drainPerFrame(level, b.expert) * 60).toFixed(2) + ' /s';
-        const protectionNote = stage.querySelector('#boost-protection-note');
         protectionNote.textContent = `${protectionLeft.toFixed(2)}s (${protectionSeconds()}/5s)`;
         protectionNote.classList.toggle('protection-none', protectionLeft <= 0);
         history.hidden = !b.lastBurst;
@@ -2411,9 +2373,7 @@
         columns(panel, `
           <h2>${t('Fatigue', '疲劳')}</h2>
           <p>${t('To keep a run from lasting too long, starting at 8 minutes you receive a negative effect every minute.', '为了防止一局游戏过长，从 8 分钟开始，每分钟会获得一个负面效果。')}</p>
-          <div class="fatigue-table">
-            ${table(t(['Time', 'Negative effect', 'Text', 'Raw text'], ['时间', '负面效果', '文本', '原始文本']), rawRows(rows))}
-          </div>
+          ${fatigueTable(rows)}
           <p class="note">${t('Fatigue behaves differently in [rEX] and [r2P]; see later sections.', '【rEX】和【r2P】时疲劳效果不同，详见后文。')}</p>
           <p class="note">${t('For all fatigue mechanics, +X% incoming is applied before [(r)VL] and is doubled (tripled) accordingly.', '所有疲劳机制中 +X% 受击在【(r)VL】结算之前，会对应地翻 2(3) 倍。')}</p>`, `
           <h3>${t('Gravity', '重力')}</h3>

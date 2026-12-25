@@ -15,15 +15,14 @@
       --line: #32333e;
       --muted: #adaebe;
       --accent: #b9a3ff;
-      --inset: #121319;
     }
     body { margin: 0; background: var(--bg); color: #f3f3fa; font: 14px/1.5 system-ui, sans-serif; }
     main { max-width: 1110px; padding: 28px 26px 36px; margin: auto; }
     h1, h2, h3, p { margin: 0; }
     a { color: inherit; text-decoration: none; }
     a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-    .row { display: flex; align-items: center; gap: 10px; }
-    .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .row, .bar { display: flex; align-items: center; gap: 10px; }
+    .bar { justify-content: space-between; gap: 12px; }
     .muted { color: var(--muted); }
     .icon { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
     header { margin-bottom: 24px; }
@@ -34,7 +33,6 @@
     .button:hover { border-color: var(--accent); }
     .intro {
       position: relative; overflow: hidden; isolation: isolate;
-      display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 22px;
       padding: 32px; border: 1px solid var(--line); border-radius: 16px;
       background: radial-gradient(ellipse at 90% 20%, #302743, transparent 65%), var(--panel);
     }
@@ -46,13 +44,9 @@
     .eyebrow { color: var(--accent); font-size: 11px; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; }
     .intro h2 { font-size: clamp(26px, 4vw, 38px); letter-spacing: -.045em; line-height: 1.15; margin: 9px 0 12px; }
     .intro p:not(.eyebrow) { max-width: 510px; color: var(--muted); }
-    .local-note { color: #d7caff; border: 1px solid #514568; background: #262237; border-radius: 8px; padding: 8px 11px; font-size: 12px; }
-    .local-note .icon { width: 15px; height: 15px; }
     .catalog-section { margin-top: 30px; }
-    .section-heading { margin-bottom: 13px; align-items: baseline; }
-    .section-heading h2 { font-size: 16px; }
-    .section-heading h2 small { margin-left: 8px; font-size: 12px; font-weight: 400; }
-    .section-heading p { font-size: 12px; text-align: right; }
+    .catalog-section h2 { margin-bottom: 13px; font-size: 16px; }
+    .catalog-section h2 small { margin-left: 8px; font-size: 12px; font-weight: 400; }
     .catalog { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
     .card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; transition: border-color .15s, background .15s; }
     .card:hover, .card:focus-visible { border-color: var(--accent); background: #20212a; }
@@ -74,7 +68,7 @@
       .doc-card { flex-direction: row; }
       .doc-card .stage { width: calc((100% - 32px) / 3); border-bottom: 0; border-right: 1px solid var(--line); }
     }
-    footer { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 18px; color: var(--muted); font-size: 12px; flex-wrap: wrap; }
+    footer { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 18px; color: var(--muted); font-size: 12px; }
     footer a { text-decoration: underline; text-underline-offset: 2px; }
     footer a:hover { color: var(--accent); }
     @media (max-width: 760px) {
@@ -87,7 +81,6 @@
       .logo { width: 30px; height: 30px; }
       header .button { padding: 7px 9px; }
       .intro { padding: 20px; }
-      .section-heading { align-items: start; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; }
@@ -111,17 +104,13 @@
     </header>
 
     <section class="intro" aria-labelledby="intro-title">
-      <div>
-        <p class="eyebrow">Community toolbox</p>
-        <h2 id="intro-title">Let's make something funny!</h2>
-        <p>A collection of creative tools about TETR.IO.</p>
-      </div>
+      <p class="eyebrow">Community toolbox</p>
+      <h2 id="intro-title">Let's make something funny!</h2>
+      <p>A collection of creative tools about TETR.IO.</p>
     </section>
 
     <section class="catalog-section" aria-labelledby="docs-title">
-      <div class="bar section-heading">
-        <h2 id="docs-title">Docs</h2>
-      </div>
+      <h2 id="docs-title">Docs</h2>
       <a class="card doc-card" href="./QP2-Doc.html" aria-labelledby="qp2-title" aria-describedby="qp2-description">
         <div class="stage" style="--glow: #30294b">
           <svg viewBox="0 0 290 178" aria-hidden="true">
@@ -151,9 +140,7 @@
          For articles or other resources, repeat .catalog-section with its own heading.
          Keep hrefs relative so this page works from GitHub Pages and from disk. -->
     <section class="catalog-section" aria-labelledby="studios-title">
-      <div class="bar section-heading">
-        <h2 id="studios-title">Studios<small class="muted">(offline tools)</small></h2>
-      </div>
+      <h2 id="studios-title">Studios<small class="muted">(offline tools)</small></h2>
       <div class="catalog">
         <a class="card" href="./Rank-Studio.html" aria-labelledby="rank-title" aria-describedby="rank-description">
           <div class="stage" style="--glow: #302343">

@@ -414,7 +414,7 @@
       ["Tiny Present", 5, "ZS/SZ"],
       ["Toy Truck", 5, "..LZZ./LLL.ZZ/TTTTTT/XTXXTX"],
       ["Water Gun", 5, "....OO./IIIIOO./.JJJJJJ/.XXJXXJ"]
-    ];
+    ].map(([name, level, data], index) => ({ id: index + 1, name, level, data }));
     const colors = ['#ff0066', '#00d142', '#596aff', '#ff5500', '#8f0048'];
     const starColors = ['#bdeaff', '#b6ff73', '#ff7aaf', '#ffca53', '#efa1ff'];
     // Palette order determines number keys (1–9, then 0). Atlas slots are zero-based.
@@ -613,12 +613,15 @@
     function pattern(rows) {
       const blocks = [], marks = [];
       let left = N, top = N, right = -1, bottom = -1;
-      rows.forEach((row, y) => Array.from(row).forEach((ch, x) => {
-        if (ch === '.') return;
-        left = Math.min(left, x); top = Math.min(top, y);
-        right = Math.max(right, x); bottom = Math.max(bottom, y);
-        (ch === 'X' ? marks : blocks).push([x, y, ch]);
-      }));
+      rows.forEach((row, y) => {
+        for (let x = 0; x < row.length; x++) {
+          const ch = row[x];
+          if (ch === '.') continue;
+          left = Math.min(left, x); top = Math.min(top, y);
+          right = Math.max(right, x); bottom = Math.max(bottom, y);
+          (ch === 'X' ? marks : blocks).push([x, y, ch]);
+        }
+      });
       return {blocks, marks, left, top, w: Math.max(0, right - left + 1), h: Math.max(0, bottom - top + 1)};
     }
     function mosaic(ctx, shape, cx, cy, span, shadow = 0) {
@@ -640,8 +643,8 @@
       for (const [u, v] of marks) cross(ctx, x(u + .5), y(v + .5), size);
       ctx.restore();
     }
-    function render(canvas, size) {
-      const shape = pattern(cells), center = size / 2;
+    function render(canvas, size, shape = pattern(cells)) {
+      const center = size / 2;
       canvas.width = canvas.height = size;
       const ctx = canvas.getContext('2d');
       ctx.imageSmoothingQuality = 'high';
@@ -659,34 +662,34 @@
       const span = 30 * Math.min(10, Math.max(8, shape.w, shape.h)) * scale;
       mosaic(ctx, shape, center, 289 * scale, span, $('shadow').checked ? 10 * scale : 0);
     }
-    let frame = 0, copying = false;
+    let pendingShape = null, copying = false;
     function refresh() {
-      const {w, h, left, top} = pattern(cells);
+      const shape = pattern(cells);
+      const {w, h, left, top} = shape;
       $('moveLeft').disabled = !w || left === 0;
       $('moveRight').disabled = !w || left + w === N;
       $('moveUp').disabled = !h || top === 0;
       $('moveDown').disabled = !h || top + h === N;
       for (const btn of $('swatches').children) pressed(btn, btn.value === $('tint').value);
       $('bounds').textContent = `${w} × ${h}`;
-      $('save').disabled = !$('card').checked && !w;
+      $('cardFields').disabled = !$('card').checked;
+      $('save').disabled = $('cardFields').disabled && !w;
       $('copy').disabled = copying || $('save').disabled;
       $('undo').disabled = !past.length;
       $('redo').disabled = !future.length;
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        render($('preview'), previewSize);
+      // Keep the most recent stroke for the next frame.
+      if (!pendingShape) requestAnimationFrame(() => {
+        render($('preview'), previewSize, pendingShape);
+        pendingShape = null;
       });
-    }
-    function updateCardMode() {
-      $('cardFields').disabled = !$('card').checked;
-      refresh();
+      pendingShape = shape;
     }
 
-    // [4] Preset thumbnails show only the toy.
+    // [4] Draw each thumbnail once. Filtering only changes which buttons are shown.
+    const samples = [];
     const starLabel = level => `${level} ${level === 1 ? 'star' : 'stars'}`;
-    function sample(id) {
-      const [name, level, data] = toys[id - 1], btn = document.createElement('button');
+    function sample({id, name, level, data}) {
+      const btn = document.createElement('button');
       btn.className = 'sample'; btn.dataset.toy = id;
       btn.setAttribute('aria-label', `${name} · ${starLabel(level)}`);
       const thumb = surface(128), info = document.createElement('span');
@@ -696,20 +699,22 @@
       info.lastChild.style.color = starColors[level - 1];
       info.lastChild.innerHTML = '<i class="star"></i>'.repeat(level);
       btn.append(thumb, info);
-      pressed(btn, id === chosen);
       btn.onclick = () => {
-        if ($('library').open) $('library').close();
+        $('library').close();
         change(() => load(id));
       };
       return btn;
     }
     function search() {
       const query = $('query').value.trim().toLowerCase().replace(/^#/, '');
-      const level = +$('filter').value, results = [];
-      toys.forEach(([name, stars], index) => {
-        if (level && stars !== level) return;
-        if (name.toLowerCase().includes(query) || index + 1 === Number(query)) results.push(sample(index + 1));
-      });
+      const level = +$('filter').value, id = Number(query), results = [];
+      for (const toy of toys) {
+        if (level && toy.level !== level) continue;
+        if (toy.id !== id && !toy.name.toLowerCase().includes(query)) continue;
+        const btn = samples[toy.id] ??= sample(toy);
+        pressed(btn, toy.id === chosen);
+        results.push(btn);
+      }
       $('catalog').replaceChildren(...results);
       $('catalog').scrollTop = 0;
       $('nothing').hidden = results.length > 0;
@@ -728,7 +733,7 @@
     }
     function load(id) {
       chosen = id;
-      const [name, level, data] = toys[id - 1], rows = data.split('/');
+      const {name, level, data} = toys[id - 1], rows = data.split('/');
       $('name').value = name.toUpperCase();
       rate(level, presetColor(level));
       cells = emptyBoard();
@@ -736,7 +741,6 @@
       rows.forEach((row, j) => cells[y + j].splice(x, row.length, ...row));
       selectBrush(Array.from(data).find(ch => tiles[ch]));
       $('card').checked = true;
-      updateCardMode();
     }
 
     // [5] Record each stroke as one undo step.
@@ -950,7 +954,7 @@
         $('query').value = ''; $('filter').value = '0'; search(); $('library').showModal();
       };
       $('query').oninput = $('filter').onchange = search;
-      for (let i = 1; i <= 5; i++) {
+      for (let i = 1; i <= starColors.length; i++) {
         const btn = document.createElement('button');
         btn.innerHTML = '<i class="star"></i>';
         btn.setAttribute('aria-label', starLabel(i));
@@ -971,14 +975,14 @@
         btn.onclick = () => change(() => { $('tint').value = color; });
         $('swatches').append(btn);
       });
-      for (const btn of document.querySelectorAll('.bg')) btn.onclick = () => {
+      const backgrounds = document.querySelectorAll('.bg');
+      for (const btn of backgrounds) btn.onclick = () => {
         $('stage').className = 'stage ' + btn.dataset.bg;
-        for (const other of document.querySelectorAll('.bg')) pressed(other, btn === other);
+        for (const other of backgrounds) pressed(other, btn === other);
       };
-      $('card').onchange = updateCardMode;
-      $('shadow').onchange = refresh;
+      $('card').onchange = $('shadow').onchange = refresh;
       $('save').onclick = save; $('copy').onclick = copy;
-      palette(); bindEditor(); load(chosen); drawBoard();
+      palette(); bindEditor(); load(chosen); drawBoard(); refresh();
     }
 
     // [7] Embedded PNGs in the order expected by start().
