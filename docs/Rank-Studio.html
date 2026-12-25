@@ -83,8 +83,7 @@
       }
       button,
       select,
-      input,
-      .upload {
+      input {
         font: inherit;
         color: inherit;
         border: 1px solid #3b3c48;
@@ -94,7 +93,6 @@
         padding: 8px 11px;
       }
       button,
-      .upload,
       select,
       input[type='color'],
       input[type='checkbox'] {
@@ -104,7 +102,6 @@
         justify-content: center;
       }
       button:hover,
-      .upload:hover,
       select:hover {
         border-color: var(--accent);
       }
@@ -266,6 +263,13 @@
       .controls > .bar {
         margin-top: 13px;
       }
+      .controls > .layoutRow {
+        margin-top: 14px;
+        display: none;
+      }
+      .layoutRow output {
+        width: 44px;
+      }
       .chars {
         width: 90px;
         font: bold 20px monospace;
@@ -364,9 +368,8 @@
         margin: 13px 0 0;
       }
       .effects {
-        display: flex;
-        gap: 15px;
-        flex-wrap: wrap;
+        display: grid;
+        gap: 11px;
         font-size: 13px;
       }
       .effects label {
@@ -404,10 +407,6 @@
       #samples button.active {
         background: #302b42;
         border-color: var(--accent);
-      }
-      #samples canvas {
-        display: block;
-        width: 100%;
       }
       #msg {
         color: #ffc895;
@@ -492,16 +491,13 @@
       #manual button {
         margin: auto;
       }
-      .effects.rule {
-        display: grid;
-        gap: 11px;
-      }
       .effectLine {
         display: grid;
         grid-template-columns: 86px minmax(0, 1fr) 44px;
         align-items: center;
         gap: 10px;
       }
+      .layoutRow output,
       .effectLine output {
         text-align: right;
         font: 13px monospace;
@@ -618,34 +614,20 @@
           </div>
           <div id="msg" role="status"></div>
 
-          <div id="horizontalRow" class="row" style="margin-top: 14px; display: none">
+          <div id="horizontalRow" class="row layoutRow">
             <label for="horizontal" class="muted">Horizontal offset</label>
             <input id="horizontal" class="grow" type="range" min="0" max="100" value="50" step="10" />
-            <output
-              for="horizontal"
-              id="horizontalValue"
-              style="width: 44px; text-align: right; font: 13px monospace"
-            >
-              50%
-            </output>
+            <output for="horizontal" id="horizontalValue">50%</output>
           </div>
-          <div id="markRow" class="row" style="margin-top: 14px; display: none">
+          <div id="markRow" class="row layoutRow">
             <label for="mark" class="muted">Suffix height</label>
             <input id="mark" class="grow" type="range" min="0" max="100" value="50" step="10" />
-            <output for="mark" id="markValue" style="width: 44px; text-align: right; font: 13px monospace">
-              50%
-            </output>
+            <output for="mark" id="markValue">50%</output>
           </div>
-          <div id="offsetRow" class="row" style="margin-top: 14px; display: none">
+          <div id="offsetRow" class="row layoutRow">
             <label for="offset" class="muted">Vertical offset</label>
             <input id="offset" class="grow" type="range" min="-200" max="200" value="100" step="10" />
-            <output
-              for="offset"
-              id="offsetValue"
-              style="width: 44px; text-align: right; font: 13px monospace"
-            >
-              100%
-            </output>
+            <output for="offset" id="offsetValue">100%</output>
           </div>
           <div class="bar rule">
             <h2>Colors</h2>
@@ -799,7 +781,22 @@
         ['U', 'ff161c', 'ff870a', 15, ['ff2814', 'ff5211', 'ff730d']],
         ['X', 'ff36ff', 'ffd4f5', 15, ['ff56ff', 'ff93fd', 'ffc0f9']],
       ];
-      const effects = ['bevel', 'shine', 'glow', 'star'];
+      const effects = [
+        ['bevel', 'Bevel', 'bevelStrength', 100],
+        ['shine', 'Shine', 'shineStrength', 100],
+        ['glow', 'Glow', 'glowStrength', 100],
+        ['star', 'Sparkle', 'starPower', 40],
+      ].map(([id, name, sliderId, value]) => {
+        const row = document.createElement('div');
+        row.className = 'effectLine';
+        row.innerHTML = `<label><input type="checkbox" id="${id}">${name}</label>
+          <input type="range" id="${sliderId}" min="0" max="100" value="${value}">
+          <output for="${sliderId}">${value}%</output>`;
+        $('effectPanel').append(row);
+        return { toggle: $(id), slider: $(sliderId) };
+      });
+      const allSliders = [...effects.map(({ slider }) => slider), $('offset'), $('mark'), $('horizontal')];
+      const route = $('route');
       let endpoints = [],
         pending = false;
 
@@ -820,16 +817,13 @@
           return Math.round(255 * (v / 100) * (1 - (s / 100) * Math.max(0, Math.min(k, 4 - k, 1))));
         });
       }
-      const hex = (c) =>
-        '#' +
-        rgb(c)
-          .map((v) => v.toString(16).padStart(2, '0'))
-          .join('');
+      const rgbHex = (channels) => '#' + channels.map((v) => v.toString(16).padStart(2, '0')).join('');
+      const hex = (c) => rgbHex(rgb(c));
       function interpolate(t, [h, s, v], [j, q, w]) {
         if (!s) h = j;
         if (!q) j = h;
         let d = (j - h + 360) % 360;
-        if (d && ($('route').value === 'down' || ($('route').value === 'short' && d > 180))) d -= 360;
+        if (d && (route.value === 'down' || (route.value === 'short' && d > 180))) d -= 360;
         return [h + d * t, s + (q - s) * t, v + (w - v) * t];
       }
       const curves = new Map();
@@ -839,25 +833,21 @@
         curves.set('#' + b + '#' + a, stops.slice().reverse());
       }
       let curve = null;
-      function syncCurve() {
-        curve = $('route').value === 'short' ? curves.get(endpoints.map(hex).join('')) : null;
-      }
       function mix(t) {
-        const stops = curve;
-        if (!stops) return interpolate(t, ...endpoints);
-        const u = Math.max(0, Math.min(1, t)) * (stops.length - 1),
-          i = Math.min(stops.length - 2, Math.floor(u));
-        return interpolate(u - i, stops[i], stops[i + 1]);
+        if (!curve) return interpolate(t, ...endpoints);
+        const u = t * (curve.length - 1),
+          i = Math.min(curve.length - 2, Math.floor(u));
+        return interpolate(u - i, curve[i], curve[i + 1]);
       }
-      function ramp() {
-        syncCurve();
-        return (
-          'linear-gradient(to right,' + Array.from({ length: 61 }, (_, i) => hex(mix(i / 60))).join(',') + ')'
-        );
+      function updateRamp() {
+        curve = route.value === 'short' ? curves.get(endpoints.map(hex).join('')) : null;
+        const colors = Array.from({ length: 61 }, (_, i) => hex(mix(i / 60)));
+        $('ramp').style.background = `linear-gradient(to right,${colors.join(',')})`;
+        schedule();
       }
 
       // [04] Color controls: 0 is the top, 1 the bottom.
-      function update(i, source) {
+      function syncEndpoint(i, source) {
         const c = endpoints[i],
           code = hex(c);
         $('well' + i).style.background = $('pick' + i).value = code;
@@ -872,11 +862,19 @@
             ? `linear-gradient(to right,${color(0)},${color(100)})`
             : 'linear-gradient(to right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)';
         }
-        $('ramp').style.background = ramp();
-        schedule();
+      }
+      function syncColors(i, source) {
+        if (source) {
+          custom();
+          syncEndpoint(i, source);
+        } else {
+          syncEndpoint(0);
+          syncEndpoint(1);
+        }
+        updateRamp();
       }
       for (let i = 0; i < 2; i++) {
-        let box = document.createElement('div');
+        const box = document.createElement('div');
         box.className = 'endpoint';
         const label = i ? 'Bottom color' : 'Top color';
         box.innerHTML =
@@ -889,16 +887,15 @@
             .join('');
         $('colors').append(box);
         for (const id of ['hex', 'pick']) {
-          let el = $(id + i);
+          const el = $(id + i);
           el.oninput = () => {
             if (/^#?[\da-f]{6}$/i.test(el.value)) {
               endpoints[i] = hsv(el.value);
-              custom();
-              update(i, el);
+              syncColors(i, el);
             }
           };
           if (id === 'pick') el.onchange = el.oninput;
-          el.onblur = () => update(i);
+          el.onblur = () => syncEndpoint(i);
         }
 
         for (let k = 0; k < 3; k++)
@@ -907,21 +904,19 @@
             el.oninput = () => {
               if (el.value === '') return;
               endpoints[i][k] = Math.min(+el.max, Math.max(0, +el.value));
-              custom();
-              update(i, el);
+              syncColors(i, el);
             };
-            el.onblur = () => update(i);
+            el.onblur = () => syncEndpoint(i);
           }
       }
       // [05] Apply presets and render thumbnails with the same renderer as the preview.
       function custom() {
         document.querySelector('#samples .active')?.classList.remove('active');
       }
-      function loadPreset(p) {
-        const [name, a, b, bits] = p;
+      function loadPreset([name, a, b, bits]) {
         endpoints = [hsv(a), hsv(b)];
-        $('route').value = 'short';
-        effects.forEach((id, k) => ($(id).checked = !!(bits & (1 << k))));
+        route.value = 'short';
+        effects.forEach(({ toggle }, k) => (toggle.checked = !!(bits & (1 << k))));
         for (const slider of allSliders) slider.value = slider.defaultValue;
         const reflection = { 'A-': 24, A: 38, 'A+': 38, 'S-': 60, S: 60 };
         if (name in reflection) $('shineStrength').value = reflection[name];
@@ -930,24 +925,25 @@
         $('sizes').elements.namedItem('pixels').value = '256';
         $('msg').textContent = '';
         $('layout').value = /[+-]$/.test(name) ? 'sub' : 'stack';
-        syncCurve();
+        curve = curves.get('#' + a + '#' + b);
       }
       function apply(p) {
         loadPreset(p);
         custom();
         $('preset' + p[0]).classList.add('active');
-        update(0);
-        update(1);
+        syncColors();
+      }
+      function surface(width, height = width) {
+        return Object.assign(document.createElement('canvas'), { width, height });
       }
       function buildPreviews() {
         const list = document.createDocumentFragment();
         for (const p of presets) {
           const button = document.createElement('button'),
-            thumb = document.createElement('canvas');
+            thumb = surface(128);
           button.id = 'preset' + p[0];
           button.title = p[0];
           button.setAttribute('aria-label', p[0]);
-          thumb.width = thumb.height = 128;
           loadPreset(p);
           render(thumb);
           button.append(thumb);
@@ -1106,19 +1102,6 @@
       }
 
       // [08] Mask each glyph, color it row by row, then add the sparkle.
-      const effectNames = { bevel: 'Bevel', shine: 'Shine', glow: 'Glow' };
-      for (const id of Object.keys(effectNames)) {
-        const row = document.createElement('div'),
-          name = effectNames[id];
-        row.className = 'effectLine';
-        row.innerHTML = `<label><input type="checkbox" id="${id}">${name}</label><input type="range" id="${id}Strength" min="0" max="100" value="100"><output for="${id}Strength">100%</output>`;
-        $('effectPanel').append(row);
-      }
-      $('effectPanel').insertAdjacentHTML(
-        'beforeend',
-        '<div class="effectLine"><label><input type="checkbox" id="star">Sparkle</label><input id="starPower" type="range" min="0" max="100" value="40"><output for="starPower">40%</output></div>',
-      );
-      const sliders = [...document.querySelectorAll('#effectPanel input[type=range]')];
       function sparkle(ctx, x, y, r) {
         ctx.save();
         ctx.translate(x, y);
@@ -1150,22 +1133,17 @@
         const chars = letters();
         if (!chars.length) return;
         const blocks = positions(chars);
-        const [bevel, shine, glow] = Object.keys(effectNames).map((id) =>
-          $(id).checked ? Number($(id + 'Strength').value) / 100 : 0,
+        const [bevel, shine, glow, power] = effects.map(({ toggle, slider }) =>
+          toggle.checked ? Number(slider.value) / 100 : 0,
         );
-        const layer = document.createElement('canvas');
-        layer.width = layer.height = N;
+        const layer = surface(N);
         const l = layer.getContext('2d', { willReadFrequently: true });
         let halo, tint;
         if (glow) {
-          halo = document.createElement('canvas').getContext('2d');
-          halo.canvas.width = halo.canvas.height = N;
-          tint = document.createElement('canvas').getContext('2d');
-          tint.canvas.width = 1;
-          tint.canvas.height = N;
+          halo = surface(N).getContext('2d');
+          tint = surface(1, N).getContext('2d');
         }
-        const power = $('star').checked ? Number($('starPower').value) / 100 : 0,
-          stars = [];
+        const stars = [];
         for (const [ch, x, y, w, h] of blocks) {
           l.setTransform(f, 0, 0, f, 0, 0);
           l.clearRect(0, 0, 256, 256);
@@ -1185,8 +1163,9 @@
           while (last > first && !hasInk(last)) last--;
           if (first > last) continue;
           // Share row colors with the glow, extending the endpoints beyond the outline.
-          const rowColor = (j) =>
-            mix(first === last ? 0.5 : Math.max(0, Math.min(1, (j - first) / (last - first))));
+          const colors = Array.from({ length: last - first + 1 }, (_, j) =>
+            rgb(mix(first === last ? 0.5 : j / (last - first))),
+          );
           if (glow) {
             // Draw the glyph offscreen so only its white shadow lands on the canvas.
             halo.clearRect(0, 0, N, N);
@@ -1198,7 +1177,7 @@
             halo.restore();
             // Stretch a column of gradient colors across the shadow mask.
             for (let j = 0; j < N; j++) {
-              tint.fillStyle = hex(rowColor(j));
+              tint.fillStyle = rgbHex(colors[Math.max(first, Math.min(last, j)) - first]);
               tint.fillRect(0, j, 1, 1);
             }
             halo.save();
@@ -1214,9 +1193,9 @@
             best = Infinity;
           for (let j = first; j <= last; j++) {
             const yy = (j + 0.5) / f;
-            const color = rgb(rowColor(j));
-            for (let i = Math.floor(x * f); i < Math.ceil((x + w) * f); i++) {
-              let p = 4 * (j * N + i);
+            const color = colors[j - first];
+            for (let i = left; i < right; i++) {
+              const p = 4 * (j * N + i);
               if (!pixels[p + 3]) continue;
               let white = 0,
                 dark = 0;
@@ -1278,28 +1257,22 @@
         requestAnimationFrame(() => {
           pending = false;
           const n = letters().length;
-          for (const slider of sliders) {
-            slider.disabled = !$(slider.id.replace(/Strength|Power/, '')).checked;
+          for (const { toggle, slider } of effects) slider.disabled = !toggle.checked;
+          for (const slider of allSliders) {
+            const pct = (100 * (slider.value - slider.min)) / (slider.max - slider.min);
             slider.nextElementSibling.value = slider.value + '%';
-            slider.style.background = `linear-gradient(to right,var(--accent) ${slider.value}%,#414250 ${slider.value}%)`;
-          }
-          const mode = $('layout').value;
-          $('offsetRow').style.display = n >= 2 && mode === 'stack' ? 'flex' : 'none';
-          $('markRow').style.display = n >= 2 && mode === 'sub' ? 'flex' : 'none';
-          $('horizontalRow').style.display = n >= 2 && mode === 'stack' ? 'flex' : 'none';
-          for (const id of ['offset', 'mark', 'horizontal']) {
-            const slider = $(id),
-              pct = (100 * (slider.value - slider.min)) / (slider.max - slider.min);
-            $(id + 'Value').value = slider.value + '%';
             slider.style.background = `linear-gradient(to right,var(--accent) ${pct}%,#414250 ${pct}%)`;
           }
+          const mode = $('layout').value;
+          const stacked = n >= 2 && mode === 'stack';
+          $('offsetRow').style.display = $('horizontalRow').style.display = stacked ? 'flex' : 'none';
+          $('markRow').style.display = n >= 2 && mode === 'sub' ? 'flex' : 'none';
           $('save').disabled = !n;
           $('copy').disabled = !n || copying;
           render($('preview'));
         });
       }
 
-      const allSliders = [...sliders, $('offset'), $('mark'), $('horizontal')];
       for (const slider of allSliders) {
         slider.oninput = schedule;
         slider.ondblclick = () => {
@@ -1319,17 +1292,21 @@
       };
       $('chars').oncompositionend = normalize;
       $('layout').onchange = normalize;
-      for (const id of ['font', ...effects, 'route'])
-        $(id).onchange = () => {
-          if (effects.includes(id) || id === 'route') custom();
-          $('ramp').style.background = ramp();
+      $('font').onchange = schedule;
+      for (const { toggle } of effects) {
+        toggle.onchange = () => {
+          custom();
           schedule();
         };
+      }
+      route.onchange = () => {
+        custom();
+        updateRamp();
+      };
       $('swap').onclick = () => {
         custom();
         endpoints.reverse();
-        update(0);
-        update(1);
+        syncColors();
       };
       for (const b of document.querySelectorAll('.bg'))
         b.onclick = () => {
@@ -1360,12 +1337,11 @@
       // [10] Copy, export, and startup. Downsample small icons and omit the preview background.
       function outputCanvas() {
         const size = +$('sizes').elements.namedItem('pixels').value,
-          c = document.createElement('canvas');
-        c.width = c.height = Math.max(768, size);
+          c = surface(Math.max(768, size));
         render(c);
-        const out = document.createElement('canvas');
-        out.width = out.height = size;
-        let ctx = out.getContext('2d');
+        if (c.width === size) return c;
+        const out = surface(size);
+        const ctx = out.getContext('2d');
         ctx.imageSmoothingQuality = 'high';
         ctx.drawImage(c, 0, 0, size, size);
         return out;
