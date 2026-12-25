@@ -989,7 +989,7 @@
       const intro = t('Mods are optional difficulty modifiers that can be enabled before the game starts to actively increase difficulty. They generally only make the game harder, but climbing to certain altitudes with a Mod (or a specific combination of Mods) enabled can earn achievements. There are 9 permanent Mods in total.', 'Mod是在游戏开始前可选开启的主动增加游戏难度的规则包，大体上只会提升难度，但是开启Mod（或特定的Mod组合）后爬到特定高度可以获取成就，常驻Mod总共有 9 个。');
       return `<h2 tabindex="-1">${t('Mod Overview', 'Mod 总览')}</h2>
         <p class="mod-intro">${intro}</p>
-        <p class="note">${t('“Hard Mode” in this document means [EX] or any rMod.', '本文档中的“困难模式”指开【EX】或任意【rXX】。')}</p>
+        <p class="note">${t('<strong>Hard Mode</strong> in this document means [EX] or any rMod.', '本文档中的<strong>困难模式</strong>指开【EX】或任意【rXX】。')}</p>
         ${reversed ? reversedOverview() : modCombinations()}`;
     }
 
@@ -1023,7 +1023,7 @@
       const quickPlan = `<h3>${t('Quick Unlock Plan', '快速解锁方案')}</h3>
         <p>${t('If you want to unlock all rMods as soon as possible, it is best to enable several at once. A concrete plan for reference (assuming you can comfortably play every single Mod and get a few F10s; otherwise it is not really “quick”):', '如果你想尽快解锁所有 rMod 的话建议同时开几个，以下给出一个具体的方案供参考（假设你的水平是能畅玩所有的单 Mod 且能拿到几个 f10，不然也说不上什么快速解锁）：')}</p>
         <ul class="mod-rules">
-          <li>${t('Round 1: enable [MS][GV][DH][AS] together and output heavily with All-Spin; try not to let garbage in, and farm the full 30,000 m. If you are not afraid of [IN], include it too; otherwise play it separately later.', '第一轮：MS、GV、DH、AS 四个一起开，然后靠 All-Spin 猛猛输出，尽量不要让垃圾行进来，刷满 3 万米。如果不怕 IN 就也可以带上，否则之后要单独打。')}</li>
+          <li>${t('Round 1: enable [MS][GV][DH][AS] together and spam attacks with All-Spin; try not to let garbage in, and farm the full 30,000 m. If you are not afraid of [IN], include it too; otherwise play it separately later.', '第一轮：MS、GV、DH、AS 四个一起开，然后靠 All-Spin 猛猛输出，尽量不要让垃圾行进来，刷满 3 万米。如果不怕 IN 就也可以带上，否则之后要单独打。')}</li>
           <li>${t('Round 2: then play [EX], [NH], and [IN] separately. If you are capable, combine them (harder, but double progress; you can calculate the efficiency before deciding). If you only play one, add [VL]; eat plenty of garbage and dig it with Quads to climb much faster. Try to send attack rather than cancel for more reward, but even cancellation is doubled, so [VL] is recommended.', '第二轮：然后分别打 EX、NH、IN，有能力也可以合起来打（虽然更难但进度双倍了，可以计算一下效率再决定），如果只打一个的话就推荐带上 VL，尽量多吃垃圾然后用消四挖开就可以爬得快很多（同时尽量打出攻击而不是抵消，奖励更多，但哪怕抵消也是双倍的量，所以推荐开双倍）。')}</li>
           <li>${t('If there are challenge projects you have not played much, you can work on them along the way, e.g. [EX][NH][DH]; you can move [DH] from round 1 to round 2 to make the farming more meaningful.', '另外如果有些成就项目没怎么打过的话也可以顺便打一打，比如【EX】【NH】【DH】，就可以把第一轮四个 mod 中的【DH】拿走放到第二轮里，刷得更有意义一些。')}</li>
         </ul>`;
@@ -1050,7 +1050,7 @@
 
     function rexFatigueTable() {
       return fatigueTable([
-        ['6:00', t('Garbage becomes messier (<code>Targeting Grace</code>’s messiness reduction is disabled)', '垃圾行更混乱（禁用<code>受击保护</code>带来的混乱度减免）'), t('YOUR POWER SLIPS…', '你的权力开始流逝…'), 'YOUR POWER SLIPS… garbage received becomes messier'],
+        ['6:00', t('Garbage becomes messier (Targeting Grace’s messiness reduction is disabled)', '垃圾行更混乱（禁用受击保护带来的混乱度减免）'), t('YOUR POWER SLIPS…', '你的权力开始流逝…'), 'YOUR POWER SLIPS… garbage received becomes messier'],
         ['7:00', t('+25% incoming multiplier', '+25% 受击倍率'), t('WHISPERS OF DISCONTENT SPREAD…', '流言开始大肆传播…'), 'WHISPERS OF DISCONTENT SPREAD… receive 25% more garbage'],
         ['8:00', t('+3 permanent garbage lines', '+3 行实心垃圾'), t('PROTESTERS LINE THE STREETS…', '示威人群涌上街头…'), 'PROTESTERS LINE THE STREETS… +3 PERMANENT LINES'],
         ['9:00', t('+25% incoming multiplier', '+25% 受击倍率'), t('YOUR CLOSEST ALLIES DEFECT…', '昔日同盟背叛了你…'), 'YOUR CLOSEST ALLIES DEFECT… receive 25% more garbage'],
@@ -1094,10 +1094,10 @@
     const mods = {
       ex: () => modEntry(t('Expert Mode', '专家模式'),
         t('A display of power for those willing to bear its burden.', '为那些愿意承受其重负的人而准备的力量的展现。'), [
-          t('Harder to gain altitude and XP: line clears grant <strong>no</strong> XP; cancellation treats the line count as <strong>0</strong>; solo XP drain is multiplied by 5/3.', '更难获得高度和经验：消行<strong>不触发</strong>经验奖励；抵消触发时按 <strong>0</strong> 行计算；单人经验流失速度变为原来的 5/3。'),
+          t('Harder to gain altitude and XP: ban line clears bonus; cancellation bonus treats the line count as 0; XP drain 5/3 as fast.', '更难获得高度和经验：不再触发消行奖励；触发抵消时按 0 行计算；经验流失速度 5/3 倍。'),
           t('Base messiness is 5% per floor.', '基础混乱度改为每层 5%。'),
           t('Garbage Favor drops by 33.', '易挖度 −33。'),
-          t('Garbage waits 40% of the usual time and rises without an animation.', '垃圾行等待时间缩短至原来的 40%，上涨时没有动画。'),
+          t('Garbage waits 40% of the usual time and rises instantly.', '垃圾行等待时间缩短至原来的 40%，且瞬间上涨。'),
           t('Remove the danger-state reduction of incoming weight and the extra attack for a 0-combo Single.', '取消危险时的受击权重减免和 0 Combo 普通消一的额外攻击。')
         ]),
       nh: () => modEntry(t('No Hold', '无暂存'),
@@ -1107,7 +1107,7 @@
       ms: () => modEntry(t('Messier Garbage', '混乱垃圾'),
         t('The only constant in life is change.', '生活中永恒不变的就是变化。'), [
           t('Messiness increases by 25%.', '混乱度增加 25%。'),
-          t('Garbage Favor drops by 25; incoming <code>Targeting Grace</code> no longer reduces messiness.', '易挖度 −25；<code>受击保护</code>不再降低混乱度。')
+          t('Garbage Favor drops by 25; incoming Targeting Grace no longer reduces messiness.', '易挖度 −25；受击保护不再降低混乱度。')
         ]),
       gv: () => modEntry(t('Gravity', '重力'),
         t('What will you do when it all comes crumbling down?', '大厦将倾时，你会如何应对？'), [
@@ -1148,8 +1148,8 @@
         t('Fear, oppression, and limitless ambition.', '恐惧、压迫和无限的野心。'), [
           t('On top of [EX]:', '在【EX】的基础上：'),
           t('KO base reward is reduced from 15 m to 8 m.', '击杀基础奖励从 15m 减少为 8m。'),
-          t('Climb Speed no longer gains altitude over time; altitude must be gained through sending attacks and KOs.', '推进器不再随着时间增加高度，必须通过输出和击杀才能获得高度。'),
-          t('<code>Targeting Grace</code> releases faster (see the Targeting Grace section).', '<code>受击保护</code>释放更快（详见受击保护相关章节）。'),
+          t('Climb Speed no longer gains altitude over time; altitude must be gained through sending attacks and KOs.', '不再随着时间增加高度，必须通过输出和击杀才能获得高度。'),
+          t('Targeting Grace releases faster (see the Targeting Grace section).', '受击保护释放更快（详见受击保护相关章节）。'),
           t('Adds a falling mechanic: altitude decreases over time, but each floor stops it from dropping to a lower floor.', '添加下坠机制，高度会随时间下降，但会被每层的地板拦住，不降层。'),
           t('Staying on a floor for more than 60 seconds permanently adds 0.5% to the incoming multiplier per second (e.g. after 200 seconds total, all incoming attacks are doubled).', '在每层停留超过 60 秒时，每秒永久增加 0.5% 受击倍率（例如累计生效 200 秒后，受到攻击全都双倍）。'),
           t('The fatigue mechanics become stricter.', '疲劳机制变得更严苛。')
@@ -1214,7 +1214,7 @@
           t('Incoming garbage is tripled; cancellation is not multiplied.', '受击倍率变为 3 倍（注意：抵消倍率不变）。'),
           t('The board is 14 rows high.', '14 高场地。'),
           t('Two garbage hole positions are previewed.', '垃圾行孔洞位置有两个预告。'),
-          t('Garbage Favor is locked at a high value (50), and <code>garbage gathering</code> is always on.', '垃圾易挖度锁定在一个很高的值（50），且永远开启<code>垃圾集中</code>。')
+          t('Garbage Favor is locked at a high value (50), and <strong>garbage centering</strong> is always on.', '垃圾易挖度锁定在一个很高的值（50），且永远开启<strong>垃圾集中</strong>。')
         ]),
       rdh: () => modEntry(t('Damnation (Reversed Double Hole Garbage)', '天谴（逆位双洞垃圾）'),
         t('Neither the freedom of life or peace of death.', '生无自由，死无宁静。'), [
@@ -1345,7 +1345,7 @@
         <div class="tower-info">
           <dl class="tower-data"></dl>
           <label class="tower-expert"><input type="checkbox" ${towerExpert ? 'checked' : ''}>${t('Expert Mode', '专家模式')}</label>
-          <p><strong>${t('Floor blocking and crossing: ', '卡层与越层：')}</strong>${t('Passive climb slows down over the last 6 m and stops 1 m short. A send, cancellation or line clear adds 3 m if the projected altitude is within 2 m of the next floor. This bonus ignores the multiplier.', '距下一层 6m 起，自然爬升逐渐减速，剩 1m 时停止。触发发送、抵消或消行时，若预计高度距下一层在 2m 内，则额外增加 3m，不乘推进器倍率。')}</p>
+          <p>${t('Floor blocking and crossing: ', '卡层与越层：')}${t('Passive climb slows down over the last 6 m and stops 1 m short. A send, cancellation or line clear adds 3 m if the projected altitude is within 2 m of the next floor. This bonus ignores the multiplier.', '距下一层 6m 起，自然爬升逐渐减速，剩 1m 时停止。触发发送、抵消或消行时，若预计高度距下一层在 2m 内，则额外增加 3m，不乘推进器倍率。')}</p>
         </div>
         <div class="tower-rail">
           <div class="tower-track" aria-hidden="true">${floors.map(([h]) => `<i style="bottom:${h / maxAltitude * 100}%"></i>`).join('')}</div>
@@ -1668,27 +1668,27 @@
 
       panel.innerHTML = `<div class="columns booster-rules"><div>
         <h2>${t('Climb Speed & Altitude', '推进器与高度')}</h2>
-        <p class="note">${t('In the English community, CSP (Climb Speed) is sometimes used loosely to refer to Rank and XP together.', '英文社区中，CSP（Climb Speed）有时会被用来泛指“等级”和“经验”，不严格区分二者。')}</p>
-        <p>${t('Rank scales all altitude gains by 0.25 per Rank.', '推进器等级会影响所有“获得高度”的倍率，每级 0.25 倍。')}</p>
+        <p class="note">${t('In the English community, Rank and XP in this doc are called CSP (Climb SPeed) / CSXP (Climb Speed XP).', '英文社区中，本文的“等级”和“经验”被称为 CSP（Climb SPeed）/ CSXP（Climb Speed XP）。')}</p>
+        <p>${t('All altitude gains are multiplied by 0.25 per Rank.', '所有高度获取的倍率都受等级的影响，每级 0.25 倍。')}</p>
         ${table(t(['Action', 'Base altitude', 'XP'], ['动作', '基础高度', '经验']), [
           [t('Passive', '自然增加'), '1m/s', '—'], [t('KO', '击杀'), '15m', '—'],
           [t('Send N lines', '发送 N 行'), 'N m', 'N + 0.05'], [t('Cancel N lines', '抵消 N 行'), '—', 'N + 0.05'],
           [t('Clear N lines', '消 N 行'), '—', 'min(N, 2) + 0.05']
         ])}
-        <p class="note">${t('Note: One placement can trigger multiple actions at once, including line clears, cancellation and sends.', '注：一次落块可以同时触发消行、抵消、发送等多个项目。')}</p>
-        <p>${t('When altitude is gained, it is first stored in a temporary buffer. Each frame releases 10% of the remaining buffer into the actual altitude, up to 10 m per frame.', '获得高度时，高度会先被存入一个临时变量，每帧释放剩余量的 10%加到实际高度上，不过每帧至多释放 10m。')}</p>
-        <p>${t('The XP required to promote is <code>4 × Rank</code>. When XP reaches that amount, the Rank increases by 1 and the required XP is deducted (if the <code>Rank cap</code> has already been reached, do not promote and remove the excess XP).', '推进器升级所需经验为<code>4*等级</code>，当经验达到升级所需经验时lv+1并扣除所需经验值（如果已经达到<code>等级上限</code>，不升级并移除溢出的经验）')}</p>
+        <p class="note">${t('Note: One placement can trigger multiple rewards at once, including line clears, cancellation and sends.', '注：一次落块可以同时触发消行、抵消、发送等多类奖励。')}</p>
+        <p>${t('When altitude is gained, it is first stored in a temporary buffer. Each frame releases 10% of the remaining buffer into the actual altitude, up to 10 m per frame.', '获得高度时，高度会先被存入一个临时变量，每帧释放剩余量的 10% 加到实际高度上，不过每帧至多释放 10m。')}</p>
+        <p>${t('The XP required to promote is <code>4 × Rank</code>. When XP reaches that amount, the Rank increases by 1 and the required XP is deducted (if the Rank cap has already been reached, do not promote and remove the excess XP).', '升级所需经验为<code>4*等级</code>，当经验达到升级所需经验时lv+1并扣除所需经验值（如果已经达到等级上限，不升级并移除溢出的经验）')}</p>
         <h3>${t('XP Drain', '经验流失')}</h3>
-        <p>${t('XP drains naturally over time, losing <code>mul × (rank² + rank) / 3600</code> points per frame.<br>Here mul is: solo normal = 3; with [(r)EX] or [r2P] enabled = 5; duo = 3 + number of Expert players.', '经验会随时间自然流失，每帧减少 <code>mul*(等级^2+等级)/3600</code> 点<br>其中的mul为：单人正常=3，开【(r)EX】或【r2P】时=5；双人时=3+专家模式人数')}</p>
-        <p>${t('When XP drops below 0, the Rank decreases, then the previous Rank’s full XP requirement is <em>added</em>.', '当经验小于0时候降级，然后<em>增加</em>上一级的满经验数')}</p>
-        <p>${t('A promotion grants a 5-second XP drain protection effect, preventing the tiny amount of XP left after promoting from instantly draining away and causing an immediate demotion.', '推进器升级时会获得一个5秒的经验流失保护效果，防止升级后只剩一点点经验瞬间流失完导致立刻降级')}</p>
-        <p>${t('The promotion fatigue mechanic: after each promotion, the 5-second no-drain window in the previous line is reduced by 1 second (down to 1 second), so repeated promotions and demotions make this effect progressively weaker.<br>To restore it, reach 50% of the previous Rank’s XP requirement after a promotion (not a demotion); at Rank 3 this is at the bottom of the XP bar’s slope, and around Rank 8 it converges to just below the top of the slope. Then the next time drain protection triggers, it will last 5 seconds again.', '升级疲劳机制：每次升级后，上一行中的5秒不流失会减少1秒（直至1秒），所以反复升降等级时这个效果就会越来越弱。<br>想恢复的话需要在一次升级动作（而非降级）后达到上一级的50%（3级在经验条斜坡底，8级左右收敛到斜坡顶不到一点），之后再触发经验流失保护时就会有5秒了')}</p>
+        <p>${t('XP <strong>drains naturally</strong> over time, losing <code>mul × (rank² + rank) / 3600</code> points per frame.<br>Here mul is: solo normal = 3; with [(r)EX] or [r2P] enabled = 5; duo = 3 + number of Expert players.', '经验会随时间<strong>自然流失</strong>，每帧减少 <code>mul*(等级^2+等级)/3600</code> 点<br>其中的mul为：单人正常=3，开【(r)EX】或【r2P】时=5；双人时=3+专家模式人数')}</p>
+        <p>${t('When XP drops below 0, the Rank decreases, then the previous Rank’s full XP requirement is <strong>added</strong>.', '当经验小于0时候降级，然后<strong>增加</strong>上一级的满经验数')}</p>
+        <p>${t('A promotion grants a 5-second <strong>XP drain protection</strong>, preventing the tiny amount of XP left after promoting from instantly draining away and causing an immediate demotion.', '升级时会获得一个5秒的<strong>经验流失保护</strong>，防止升级后只剩一点点经验瞬间流失完导致立刻降级')}</p>
+        <p>${t('<strong>Promotion fatigue</strong>: after each promotion, the 5-second no-drain window in the previous line is reduced by 1 second (down to 1 second), so repeated promotions and demotions make this effect progressively weaker.<br>To restore it, reach 50% of the previous Rank’s XP requirement after a promotion (not a demotion); at Rank 3 this is at the bottom of the XP bar’s slope, and around Rank 8 it converges to just below the top of the slope. Then the next time drain protection triggers, it will last 5 seconds again.', '<strong>升级疲劳</strong>：每次升级后，上一行中的5秒不流失会减少1秒（直至1秒），所以反复升降等级时这个效果就会越来越弱。<br>想恢复的话需要在一次升级动作（而非降级）后达到上一级的50%（3级在经验条斜坡底，8级左右收敛到斜坡顶不到一点），之后再触发经验流失保护时就会有5秒了')}</p>
       </div><div class="booster-right">${simulator}<div class="box">
         <h3>${t('Rank Skipping', '跳级')}</h3>
         <p>${t('Promotion is processed once per frame:', '升级流程每帧进行一次：')}</p>
         <ol>
           <li>${t('When XP reaches the amount required to promote, consume that XP and promote.', '经验达到了升级所需的量时，消耗经验并升级')}</li>
-          <li>${t('If surplus XP can fill the new XP bar (this only occurs when a huge B2B chain of dozens produces an enormous amount of attack in one frame), Rank skipping triggers: immediately gain <code>XP / required XP</code> Ranks, <strong>without consuming XP</strong>, and <strong>to some extent without being limited by the <code>Rank cap</code></strong>.', '如果有多余经验能把新的经验条填满（只会发生在爆了大几十B2B，在一帧内产生巨量攻击时），此时触发跳级：立刻升<code>经验/所需经验</code>级，<strong>且不消耗经验</strong>，<strong>且一定程度上不受<code>等级上限</code>限制</strong>')}
+          <li>${t('If surplus XP can fill the new XP bar (this only occurs when a huge B2B chain of dozens produces an enormous amount of attack in one frame), Rank skipping triggers: immediately gain <code>XP / required XP</code> Ranks, without consuming XP, and to some extent without being limited by the Rank cap.', '如果有多余经验能把新的经验条填满（只会发生在爆了大几十B2B，在一帧内产生巨量攻击时），此时触发跳级：立刻升<code>经验/所需经验</code>级，且不消耗经验，且一定程度上不受等级上限限制')}
             <p>${t('This can produce the following situation:<br>On one frame, breaking B2B sends an enormous spike and grants a huge amount of XP, causing a promotion + Rank skip.<br>On the next frame, because the Rank skip did not consume XP, a large surplus remains, causing another promotion + Rank skip.<br>On the frame after that, the same thing repeats…', '也就是能出现这种情况：<br>某一帧 断B2B发出超大spike获得巨量经验，升级+跳级<br>下一帧 由于上一帧的跳级过程不消耗经验而有大量多余，再次升级+跳级<br>再下一帧 同理，……')}</p>
           </li>
         </ol>
@@ -1892,7 +1892,7 @@
             </div>
             <div class="book-hero">
               <div class="book-main">
-                <p class="book-lore"><span>${t('Climbing the', '攀登')}</span><strong>${t('Zenith Tower', '天穹之塔')}</strong></p>
+                <p class="book-lore"><span>${t('Climbing the', '攀登')}</span>${t('Zenith Tower', '天穹之塔')}</p>
                 <h2 class="book-title">
                   <span class="book-qp2">QP2</span>
                   <span class="book-name">${t('Rulebook', '规则文档')}</span>
@@ -1900,8 +1900,8 @@
                 <p class="book-sub">${t('Interactive', '可交互')}</p>
                 <p class="book-tagline">${t('From the Hall of Beginnings to the Platform of The Gods.', '从初始大厅一路攀登至神之境。')}</p>
                 <div class="book-people">
-                  <div><span>${t('Editor', '编者')}</span><strong>MrZ</strong></div>
-                  <div><span>${t('Build Tool', '构建工具')}</span><strong>GPT-6.3-Astra</strong></div>
+                  <div><span>${t('Editor', '编者')}</span>MrZ</div>
+                  <div><span>${t('Build Tool', '构建工具')}</span>GPT-6.3-Astra</div>
                 </div>
               </div>
             </div>
@@ -1911,7 +1911,7 @@
             <div class="book-notes">
               <div class="book-note">
                 <h3>${t('About this document', '关于本文档')}</h3>
-                <p>${t('This document was written by players on their own initiative. It is not affiliated with or endorsed by the game’s developers, and no absolute guarantee can be made about the accuracy of its contents.', '本文档由玩家自发编写，没有官方参与，无法对内容准确性作出绝对保证。')}</p>
+                <p>${t('This document was written by community members, so no absolute guarantee can be made about the accuracy of its contents.', '本文档由玩家社区编写，无法对内容准确性作出绝对保证。')}</p>
                 <p class="about-source">${t('Adapted from: ', '改编自：')}${original}</p>
               </div>
               <div class="book-note">
@@ -1937,7 +1937,7 @@
         panel.innerHTML = `
           <div class="columns">
             <div>
-              <h2>${t('Attack, Surge, Windup', '攻击、蓄力攻击、多段攻击')}</h2>
+              <h2>${t('Attack, Surge, Windup', '攻击、蓄力攻击（Surge）、多段攻击（Windup）')}</h2>
               <h3>${t('Base Attack', '基础攻击')}</h3>
               ${table(t(['Clear', 'Attack', 'Special'], ['消除', '攻击', '特殊消除']), [
                 [t('Single / Double / Triple', '普通消一 / 二 / 三'), 'N − 1', ''],
@@ -1946,31 +1946,31 @@
                 [t('Mini', 'Mini'), 'N − 1', '✓'],
                 [t('Perfect Clear', '全消'), 3, '×2']
               ])}
-              <p class="note">${t('N is the number of lines cleared. In non-hard mode, a 0-Combo regular Single gains +1 attack, giving it 1 attack; this can be useful in specific situations. Hard mode disables the bonus. [EX] and all reversed Mods enable hard mode.', 'N 为消行数。非困难模式下，0 Combo 普通消一额外 +1 攻击，使它也有 1 点攻击，特定情况可以考虑利用。困难模式下禁用这个加成。【EX】及任意逆位 Mod 启用困难模式。')}</p>
+              <p class="note">${t('N is the number of lines cleared. In non-<strong>hard mode</strong>, a 0-Combo regular Single gains +1 attack, giving it 1 attack; this can be useful in specific situations. <strong>Hard mode</strong> disables the bonus.', 'N 为消行数。非<strong>困难模式</strong>下，0 Combo 普通消一额外 +1 攻击，使它也有 1 点攻击，特定情况可以考虑利用。<strong>困难模式</strong>下禁用这个加成。')}</p>
               <h3>All-Mini+</h3>
-              <p>${t('This mode uses <strong>All-Mini+</strong>, a variant of <strong>All-Spin</strong>. Besides T, Spins of every other piece also count as <strong>special clears</strong>.', '此模式使用 <strong>All-Mini+</strong> 规则，是 <strong>全旋</strong>（All-Spin）的一个亚种。除了 T 外，其他所有块的 Spin 也都计为 <strong>特殊消除</strong>。')}</p>
+              <p>${t('This mode uses All-Mini+, a variant of All-Spin. Besides T, Spins of every other piece also count as special clears.', '此模式使用 All-Mini+ 规则，是 全旋（All-Spin）的一个亚种。除了 T 外，其他所有块的 Spin 也都计为<strong>特殊消除</strong>。')}</p>
               <p>${t('Only T-Spins that pass the three-corner test count as regular Spins, with a base attack of <code>2 × lines</code>. T-Spins that fail the test, or non-T spins that satisfy the immobile test, count as Minis. A Mini has the same base attack as a regular clear: <code>lines − 1</code>.', '只有 T 块通过三角判定才算普通 Spin，拥有 <code>2 × 消行数</code> 的基础伤害；不满足三角判定，或非 T 块满足不可移动判定，都计为 Mini，基础伤害和普通消除一致，为 <code>消行数 − 1</code>。')}</p>
               <h3>${t('B2B & Surge', 'B2B 与蓄力攻击')}</h3>
-              <p>${t('Consecutive <strong>special clears</strong> accumulate the B2B counter from the second one onward, each adding +1 damage.', '连续 <strong>特殊消除</strong> 从第二个开始累计 B2B 计数，同时 +1 伤害。')}</p>
-              <p>${t('When B2B reaches ×4, <strong>Surge Attack</strong> starts accumulating from 1. Breaking B2B releases an amount of attack equal to the stored charge.', '达到 B2B ×4 时，会从 1 开始积累 <strong>蓄力攻击</strong>（Surge Attack），断 B2B 时会产生对应数量的攻击。')}</p>
-              <p><strong>${t('This is a very important mechanic in QP and is needed in specific situations.', '这是 QP 中一个很重要的机制，特定情况下很需要使用。')}</strong></p>
+              <p>${t('Consecutive special clears accumulate the B2B counter from the second one onward, each adding +1 damage.', '连续的<strong>特殊消除</strong>从第二个开始累计 B2B 计数，同时 +1 伤害。')}</p>
+              <p>${t('When B2B reaches ×4, Surge Attack starts accumulating from 1. Breaking B2B releases an amount of attack equal to the stored charge.', '达到 B2B ×4 时，会从 1 开始积累 蓄力攻击（Surge），断 B2B 时会产生对应数量的攻击。')}</p>
+              <p>${t('This is a very important mechanic in QP and is needed in specific situations.', '这是 QP 中一个很重要的机制，特定情况下很需要使用。')}</p>
             </div>
             <div class="box">
               <h3>${t('Rounding', '小数舍入')}</h3>
               <p>${t('Rounding uses RNG. Calculations keep fractional values, and the fractional part is finally used as the probability of rounding up. For example, 1.2 ends up as 2 with 20% probability and as 1 with 80% probability.', '舍入采用 RNG：计算过程保留小数，最后把小数部分作为概率决定是否向上取整。例如 1.2 最后有 20% 概率变成 2，80% 概率变成 1。')}</p>
               <h3>${t('Attack Slicing & Hesitated Attack', '攻击切片 & 攻击犹豫（Hesitated Attack）')}</h3>
               <ul class="attack-rules">
-                <li><strong>${t('Slicing', '切片')}</strong>: ${t('any player’s single attack above 4 is split into units of at most 4 before being sent. For example, 10 is sent as 4 + 4 + 2 at once.', '任何玩家的单次攻击超过 4 时，会被切分成最大 4 的单元再发送。例如 10 会被拆成 4 + 4 + 2 同时发出。')}</li>
-                <li><strong>${t('Hesitation', '犹豫')}</strong>: ${t('because of slicing, a player can receive several attacks from the same person in the same frame. If attacks from the same person arrive in the same frame, they are merged before creating red garbage.', '由于有切片机制，玩家可能在同一个帧内收到来自同一个人的多次攻击。如果同一帧内收到了来自同一个人的攻击，会先合并再生成红条。')}</li>
+                <li>${t('Slicing', '切片')}: ${t('any player’s single attack above 4 is split into units of at most 4 before being sent. For example, 10 is sent as 4 + 4 + 2 at once.', '任何玩家的单次攻击超过 4 时，会被切分成最大 4 的单元再发送。例如 10 会被拆成 4 + 4 + 2 同时发出。')}</li>
+                <li>${t('Hesitation', '犹豫')}: ${t('because of slicing, a player can receive several attacks from the same person in the same frame. If attacks from the same person arrive in the same frame, they are merged before creating red garbage.', '由于有切片机制，玩家可能在同一个帧内收到来自同一个人的多次攻击。如果同一帧内收到了来自同一个人的攻击，会先合并再生成红条。')}</li>
               </ul>
               <p>${t('Both mechanisms are usually transparent (unobservable). For example, if A sends 4 + 3 to B, B merges them into 7 before creating red garbage.', '上述两个机制在通常情况下是透明的（无法被观测到）。例如 A 发出 4 + 3 都打给 B，B 会将其合并成 7 再生成红条。')}</p>
               <p>${t('It can be inferred that the purpose of these systems is: when the server processes, for example, 25 groups of 4 attack converted from 100 Surge, even if all 25 groups arrive at once, the server can still switch the attack target midway, preventing all 100 attack from hitting the same player.', '可以推测这两个系统的目的是：服务器在处理例如 100 点蓄力攻击转化成的 25 组 4 点攻击时，哪怕这 25 组攻击是一瞬间的，服务器也可以在中途切换攻击对象，从而避免让 100 点攻击全打给同一个人。')}</p>
-              <p>${t('Combined with <code>Targeting Factor</code> and <code>Targeting Grace</code>, it can further be inferred that when assigning attacks the server has reason to decide or switch targets directly from values such as <code>Targeting Grace</code> and <code>Targeting Factor</code>.', '同时结合<code>受击权重</code>和<code>受击保护</code>等值可以继续推测：在分配攻击时，服务器有理由直接根据<code>受击保护</code>、<code>受击权重</code>等值来决定或切换攻击对象。')}</p>
+              <p>${t('Combined with Targeting Factor and Targeting Grace, it can further be inferred that when assigning attacks the server has reason to decide or switch targets directly from values such as Targeting Grace and Targeting Factor.', '同时结合受击权重和受击保护等值可以继续推测：在分配攻击时，服务器有理由直接根据受击保护、受击权重等值来决定或切换攻击对象。')}</p>
               <h3>${t('Differences in TL', 'TL 不同点')}</h3>
               <ul class="attack-rules">
-                <li><strong>${t('Perfect Clear', '全消')}</strong>: ${t('deals 5 attack, but neither adds to nor breaks B2B.', '5 点攻击，但不增加也不打断 B2B。')}</li>
-                <li><strong>${t('Surge', '蓄力攻击')}</strong>: ${t('also starts at B2B ×4, but the charge starts directly at 4.', '同样从 B2B ×4 开始，但充能直接从 4 开始。')}</li>
-                <li><strong>${t('Rounding', '舍入')}</strong>: ${t('uses floor instead of random rounding.', '使用向下取整，而非随机舍入。')}</li>
+                <li>${t('Perfect Clear', '全消')}: ${t('deals 5 attack, but neither adds to nor breaks B2B.', '5 点攻击，但不增加也不打断 B2B。')}</li>
+                <li>${t('Surge', '蓄力攻击')}: ${t('also starts at B2B ×4, but the charge starts directly at 4.', '同样从 B2B ×4 开始，但充能直接从 4 开始。')}</li>
+                <li>${t('Rounding', '舍入')}: ${t('uses floor instead of random rounding.', '使用向下取整，而非随机舍入。')}</li>
               </ul>
             </div>
           </div>
@@ -1979,11 +1979,11 @@
           <p class="note">${t('The value used is the amount after penalty, Targeting Grace protection, incoming multiplier and rounding, not the attacker’s original output.', '注：取的是经过惩罚、保护、受击倍率和取整后的数量，不是攻击者的原始输出。')}</p>
           <p>${t('Split rules:', '具体拆分规则：')}</p>
           <ul class="attack-rules">
-            <li>${t('Define <strong>hypothetical attack</strong> = 16.', '定义 <strong>假想攻击</strong> = 16。')}</li>
-            <li>${t('Starting at 4000 m, every 500 m multiple passed adds 1 to the hypothetical attack.', '从 4000m 开始，每过一个 500m 的倍数，<strong>假想攻击</strong> +1。')}</li>
-            <li>${t('If (r)VL is enabled, the hypothetical attack is multiplied by 2.', '如果开了【(r)VL】，<strong>假想攻击</strong> ×2。')}</li>
-            <li>${t('Split the hypothetical attack as evenly as possible into four parts, with larger numbers placed last. For example, 18 becomes [4, 4, 5, 5].', '将 <strong>假想攻击</strong> 尽可能平均拆成四份，大的数字排在后，例如 18 拆成 [4, 4, 5, 5]。')}</li>
-            <li>${t('Fill the <strong>actual attack</strong> into the hypothetical attack parts one by one. Stop when the actual attack runs out before a part is full, or when the total is exceeded; the filled result is the final multi-segment attack counts.', '将 <strong>实际攻击</strong> 按照 <strong>假想攻击</strong> 逐个填充，填不满或者超出总数都停止，填充结果就是最终的多段攻击数量。')}
+            <li>${t('Define hypothetical attack = 16.', '定义 假想攻击 = 16。')}</li>
+            <li>${t('Starting at 4000 m, every 500 m multiple passed adds 1 to the hypothetical attack.', '从 4000m 开始，每过一个 500m 的倍数，假想攻击 +1。')}</li>
+            <li>${t('If (r)VL is enabled, the hypothetical attack is multiplied by 2.', '如果开了【(r)VL】，假想攻击 ×2。')}</li>
+            <li>${t('Split the hypothetical attack as evenly as possible into four parts, with larger numbers placed last. For example, 18 becomes [4, 4, 5, 5].', '将 假想攻击 尽可能平均拆成四份，大的数字排在后，例如 18 拆成 [4, 4, 5, 5]。')}</li>
+            <li>${t('Fill the actual attack into the hypothetical attack parts one by one. Stop when the actual attack runs out before a part is full, or when the total is exceeded; the filled result is the final multi-segment attack counts.', '将 实际攻击 按照 假想攻击 逐个填充，填不满或者超出总数都停止，填充结果就是最终的多段攻击数量。')}
               <ul class="attack-rules">
                 <li>${t('Example 1: filling 11 into [4, 4, 5, 5] gives [4, 4, 3].', '例 1：把 11 填入 [4, 4, 5, 5] 得到 [4, 4, 3]。')}</li>
                 <li>${t('Example 2: filling 21 into [4, 4, 5, 5] gives [4, 4, 5, 5].', '例 2：把 21 填入 [4, 4, 5, 5] 得到 [4, 4, 5, 5]。')}</li>
@@ -2002,9 +2002,9 @@
             <div class="windup-axis"><span>0</span><span>0.5</span><span>1</span><span>1.5</span><span>2</span><span>2.5</span><span>3</span></div>
           </div>
           <ul class="attack-rules">
-            <li><strong>S</strong>: ${t('start phase, plays the exclamation animation, lasts 1 s.', '开始阶段，播放感叹号动画，占用 1s。')}</li>
-            <li><strong>A</strong>: ${t('attack phase, each segment lasts 0.5 s.', '攻击阶段，每段攻击占用 0.5s。')}</li>
-            <li><strong>E</strong>: ${t('end phase, lasts 1 s. <code>windupwaituntil</code> corresponds to the moment the whole sequence ends; from start to end, the total is <code>2 + 0.5 × segments</code> seconds.', '结束阶段，占用 1s。<code>windupwaituntil</code> 对应整个流程结束的时间点；从流程开始到结束共 <code>2 + 0.5 × 段数</code> 秒。')}</li>
+            <li>S: ${t('start phase, plays the exclamation animation, lasts 1 s.', '开始阶段，播放感叹号动画，占用 1s。')}</li>
+            <li>A: ${t('attack phase, each segment lasts 0.5 s.', '攻击阶段，每段攻击占用 0.5s。')}</li>
+            <li>E: ${t('end phase, lasts 1 s. <code>windupwaituntil</code> corresponds to the moment the whole sequence ends; from start to end, the total is <code>2 + 0.5 × segments</code> seconds.', '结束阶段，占用 1s。<code>windupwaituntil</code> 对应整个流程结束的时间点；从流程开始到结束共 <code>2 + 0.5 × 段数</code> 秒。')}</li>
           </ul>
           <p>${t('Later Windup attacks queue and start only after <code>windupwaituntil</code>. Within this time window, the cap on the cancel penalty’s incoming attack is first clamped to 6, then adjusted by the VL rules.', '后续 Windup 会排队等到 <code>windupwaituntil</code> 后才开始。在该时间窗口内，抵消惩罚的攻击量上限还会先与 6 取较小值，再按 VL 规则调整。')}</p>
           <div class="windup-calc">
@@ -2205,9 +2205,9 @@
           <h2>${t('Getting Hit', '受击相关')}</h2>
           <section class="damage-protection">
             <h3>${t('Targeting Grace', '受击保护')}</h3>
-          <p>${t('There is a <code>Targeting Grace</code> variable. Taking an attack increases it by the number of incoming red lines—not the raw attack, but the value after penalties and protection; only under [rVL], divide that amount by 3 and round down. It caps at <strong>18</strong>.', '有一个 <code>受击保护</code> 变量，受到攻击时增加与红条等量的值（不是原始攻击数，而是经过各种惩罚/保护调整后的值；仅当有【rVL】时除以 3 并向下取整），最多到 <strong>18</strong> 封顶。')}</p>
-          <p>${t('<code>Targeting Grace</code> reduces garbage messiness, but this effect is disabled by: reaching 6 minutes of game time in [rEX], and [(r)MS].', '<code>受击保护</code> 内的值会降低垃圾混乱度，不过此机制会被以下原因关闭：【rEX】中游戏时间达到 6 分钟、【(r)MS】。')}</p>
-          <p>${t('If <code>Targeting Grace</code> is greater than 0, it decreases by 1 after some time since the last hit, and the last-hit time is reset to now. The decay intervals are:', '如果 <code>受击保护</code> 大于 0，则会在距离“最后受击时间”一段时间后减少 1，并把“最后受击时间”刷新为当前时间。释放间隔如下：')}</p>
+          <p>${t('There\'s a <strong>Targeting Grace</strong> variable. Taking an attack increases it by the number of incoming red lines—not the raw attack, but the value after penalties and protection; only under [rVL], divide that amount by 3 and round down. It caps at 18.', '有一个<strong>受击保护</strong>变量，受到攻击时增加与红条等量的值（不是原始攻击数，而是经过各种惩罚/保护调整后的值；仅当有【rVL】时除以 3 并向下取整），最多到 18 封顶。')}</p>
+          <p>${t('Targeting Grace reduces garbage messiness, but this effect is disabled by: reaching 6 minutes of game time in [rEX], and [(r)MS].', '受击保护内的值会降低垃圾混乱度，不过此机制会被以下原因关闭：【rEX】中游戏时间达到 6 分钟、【(r)MS】。')}</p>
+          <p>${t('If Targeting Grace is greater than 0, it decreases by 1 after some time since the last hit, and the last-hit time is reset to now. The decay intervals are:', '如果受击保护大于 0，则会在距离“最后受击时间”一段时间后减少 1，并把“最后受击时间”刷新为当前时间。释放间隔如下：')}</p>
             <div class="table-scroll">
               ${table(t(['Floor', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'], ['层数', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10']), [
                 [t('Decay interval (s)', '释放间隔（秒）'), '3.8 (4.8)', '3.0 (3.9)', '2.3 (2.1)', '1.7 (1.4)', '1.2 (1.3)', '0.8 (0.9)', '0.5 (0.6)', '0.5 (0.4)', '0.5 (0.3)', '0.2 (0.2)'],
@@ -2221,18 +2221,18 @@
               <h3>${t('Incoming Attack Calculation', '受击数量计算')}</h3>
           <p>${t('When you are hit, the attack amount is adjusted by several factors and finally appears as red lines in the attack queue. The process is:', '受到攻击时会根据各种因素调整数量，最终在攻击缓冲中出现红条，具体流程如下：')}</p>
           <ol class="attack-rules">
-            <li><strong>${t('Altitude penalty', '高度惩罚')}</strong>
-              <p>${t('Compute <code>critical altitude = max(min(attacker’s altitude, 3500), min(your altitude − 1000, 2000))</code>. If your altitude is greater than the critical altitude, the attack is multiplied by <code>100% + 0.4% × (your altitude − critical altitude)² / (your altitude + critical altitude)</code>.', '计算 <code>临界高度 = max(min(攻击者高度, 3500), min(高度 − 1000, 2000))</code>。如果自己的高度大于<code>临界高度</code>，攻击乘 <code>100% + 0.4% × (高度 − 临界高度)² / (高度 + 临界高度)</code>。')}</p>
+            <li>${t('Altitude penalty', '高度惩罚')}
+              <p>${t('Compute <code>critical altitude = max(min(attacker’s altitude, 3500), min(your altitude − 1000, 2000))</code>. If your altitude is greater than the critical altitude, the attack is multiplied by <code>100% + 0.4% × (your altitude − critical altitude)² / (your altitude + critical altitude)</code>.', '计算 <code>临界高度 = max(min(攻击者高度, 3500), min(高度 − 1000, 2000))</code>。如果自己的高度大于临界高度，攻击乘 <code>100% + 0.4% × (高度 − 临界高度)² / (高度 + 临界高度)</code>。')}</p>
             </li>
-            <li><strong>${t('Teammate penalty', '队友惩罚')}</strong>
-              <p>${t('If [(r)2P] is enabled and the teammate is dead, the attack is multiplied by <code>150%</code>.', '如果开了【(r)2P】且队友死了，攻击乘 <code>150%</code>。')}</p>
+            <li>${t('Teammate penalty', '队友惩罚')}
+              <p>${t('If [(r)2P] is enabled and the teammate is dead, the attack is multiplied by 150%.', '如果开了【(r)2P】且队友死了，攻击乘 150%。')}</p>
             </li>
-            <li><strong>${t('Cancel penalty (pattern penalty)', '抵消惩罚（定式惩罚）')}</strong>
-              <p>${t('First, choose the penalty coefficient:', '先取<code>惩罚系数</code>：')}</p>
+            <li>${t('Cancel penalty (pattern penalty)', '抵消惩罚（定式惩罚）')}
+              <p>${t('First, choose the penalty coefficient:', '先取惩罚系数：')}</p>
               <ul class="attack-rules">
-                <li>${t('Default: <code>0.001</code>', '默认：<code>0.001</code>')}</li>
-                <li>${t('[VL] without [AS]: <code>0.0003</code>', '有【VL】没【AS】：<code>0.0003</code>')}</li>
-                <li>${t('[AS] without [VL]: <code>0.002</code>', '有【AS】没【VL】：<code>0.002</code>')}</li>
+                <li>${t('Default: 0.001', '默认：0.001')}</li>
+                <li>${t('[VL] without [AS]: 0.0003', '有【VL】没【AS】：0.0003')}</li>
+                <li>${t('[AS] without [VL]: 0.002', '有【AS】没【VL】：0.002')}</li>
               </ul>
               <p>${t('The attack increases by <code>penalty coefficient × C²</code>, where C is the consecutive-cancel counter, but the increase is capped:', '攻击增加 <code>惩罚系数 × C²</code>，其中 C 为连续抵消计数；不过增加量不会超过：')}</p>
               <ul class="attack-rules">
@@ -2241,14 +2241,14 @@
                 <li>${t('With [VL], the cap is multiplied by 2.', '如果有【VL】，则该上限乘 2。')}</li>
               </ul>
             </li>
-            <li><strong>${t('Veteran–newbie protection', '老带新保护')}</strong>
+            <li>${t('Veteran–newbie protection', '老带新保护')}
               <p>${t('If [(r)2P] is enabled and the altitude contribution from sending attacks or KOs is less than 20%, the attack is multiplied by <code>55% + contribution%</code>.', '如果开了【(r)2P】且通过发送攻击/击杀提供的高度贡献占比小于 20%，攻击乘 <code>55% + 贡献度%</code>。')}</p>
             </li>
-            <li><strong>${t('Targeting Grace protection', '受击保护保护')}</strong>
-              <p>${t('If <code>Targeting Grace</code> exceeds 8, the attack is multiplied by <code>100% − 5% × (Targeting Grace − 8)</code>.', '如果 <code>受击保护</code> 超过 8，攻击乘 <code>100% − 5% × (受击保护 − 8)</code>。')}</p>
+            <li>${t('Targeting Grace protection', '受击保护保护')}
+              <p>${t('If Targeting Grace exceeds 8, the attack is multiplied by <code>100% − 5% × (Targeting Grace − 8)</code>.', '如果受击保护超过 8，攻击乘 <code>100% − 5% × (受击保护 − 8)</code>。')}</p>
             </li>
           </ol>
-          <p><strong>${t('Settlement', '结算')}</strong>: ${t('Multiply the attack by the incoming multiplier and round. In QP the fractional part is used as the probability of rounding up. This generates the red lines.', '攻击乘以<code>受击倍率</code>，然后取整（QP 中以小数部分作为向上取整的概率权重），生成红条。')}</p>
+          <p>${t('Settlement', '结算')}: ${t('Multiply the attack by the incoming multiplier and round. In QP the fractional part is used as the probability of rounding up. This generates the red lines.', '攻击乘以受击倍率，然后取整（QP 中以小数部分作为向上取整的概率权重），生成红条。')}</p>
             </div>
             <div class="box">
               <h3>${t('Altitude Penalty Chart', '高度惩罚图')}</h3>
@@ -2263,12 +2263,12 @@
               <div>
                 <h3>${t('Targeting Factor', '受击权重')}</h3>
                 <p class="note">${t('(In this mode, the attack target cannot be changed manually.)', '（本模式无法手动指定改变攻击对象）')}</p>
-                <p>${t('Each player has a <code>Targeting Factor</code> state that affects their chance of being attacked. It starts at <strong>3</strong>; the higher it is, the more likely other players are to attack this player.', '玩家有一个<code>受击权重</code>状态会影响自身被攻击的概率，初始值为 <strong>3</strong>，越大越容易被其他人攻击。')}</p>
+                <p>${t('Each player has a Targeting Factor state that affects their chance of being attacked. It starts at 3; the higher it is, the more likely other players are to attack this player.', '玩家有一个受击权重状态会影响自身被攻击的概率，初始值为 3，越大越容易被其他人攻击。')}</p>
                 <h4>${t('Temporary Reduction While in Danger', '危险时临时减免')}</h4>
-                <p>${t('(Disabled in Hard mode) Every 0.25 seconds, the game checks: if the highest occupied row + red-bar height is ≥16, <code>Targeting Factor</code> is temporarily reduced by 1.5; once no longer in danger, the 1.5 is added back.', '（困难模式下禁用）每 0.25 秒检查一次：若场地最高占用行 + 红条高度 ≥ 16，<code>受击权重</code>临时减 1.5，脱离后 1.5 会加回来。')}</p>
+                <p>${t('(Disabled in <strong>Hard mode</strong>) Every 0.25 seconds, the game checks: if the highest occupied row + red-bar height is ≥16, Targeting Factor is temporarily reduced by 1.5; once no longer in danger, the 1.5 is added back.', '（<strong>困难模式</strong>下禁用）每 0.25 秒检查一次：若场地最高占用行 + 红条高度 ≥ 16，受击权重临时减 1.5，脱离后 1.5 会加回来。')}</p>
                 <h4>${t('Increase over Time', '随时间增加')}</h4>
-                <p>${t('When the game time reaches 3, 5, and 7 minutes, <code>Targeting Factor</code> gains +1 each time.', '当时间达到 3 / 5 / 7 分钟时，<code>受击权重</code> +1。')}</p>
-                <p>${t('<code>Targeting Factor</code> changes over time / while in danger:', '<code>受击权重</code>随时间 / 处于危险状态中的变化：')}</p>
+                <p>${t('When the game time reaches 3, 5, and 7 minutes, Targeting Factor gains +1 each time.', '当时间达到 3 / 5 / 7 分钟时，受击权重 +1。')}</p>
+                <p>${t('Targeting Factor changes over time / while in danger:', '受击权重随时间 / 处于危险状态中的变化：')}</p>
                 ${table(t(['Time period', 'Weight', 'In danger'], ['时间段', '权重', '危险时']), [
                   [t('0–2 min', '0~2 分钟'), '3', '−50%'],
                   [t('3–4 min', '3~4 分钟'), '4', '−37.5%'],
@@ -2276,7 +2276,7 @@
                   [t('7+ min', '7 分钟后'), '6', '−25%']
                 ])}
                 <h4>${t('Garbage Line Protection (Off by Default; Used Only When Enabled by Certain Mods; See Below)', '垃圾行保护（默认关闭，仅在部分 Mod 开启时使用，详见后文）')}</h4>
-                <p>${t('Every non-permanent garbage row on the board (a row containing clearable <strong>gray</strong> cells) reduces <code>Targeting Factor</code> by 0.5, up to 2.5, refreshed every 0.25 seconds.', '场地内的每一行非永久垃圾行（包含可消除的<strong>灰色</strong>格子的行）会使<code>受击权重</code>减少 0.5，至多减 2.5，每 0.25 秒刷新一次。')}</p>
+                <p>${t('Every non-permanent garbage row on the board (a row containing clearable gray cells) reduces Targeting Factor by 0.5, up to 2.5, refreshed every 0.25 seconds.', '场地内的每一行非永久垃圾行（包含可消除的灰色格子的行）会使受击权重减少 0.5，至多减 2.5，每 0.25 秒刷新一次。')}</p>
               </div>
               <div class="box">
                 <h3>${t('Attack Target', '攻击对象')}</h3>
@@ -2300,8 +2300,8 @@
               <p>${t('Controls how likely the hole position of a garbage line is to stay the same. The higher the value, the more likely a new garbage line is to change its hole position.', '影响垃圾行洞位置连续的概率。该值越大，新垃圾行洞位置越容易变化。')}</p>
               <p>${t('In TETR.IO, garbage messiness is determined by two numbers:', '在 TETR.IO 中，垃圾行的混乱度由两个数字决定：')}</p>
               <ul class="garbage-rules">
-                <li><strong>${t('Within-segment hole-change chance (X, continuous)', '连续洞位改变概率（X，同段内）')}</strong>: ${t('each line in the same garbage segment has an X% chance of rerolling its hole position.', '同一段垃圾中每一行有 X% 的概率重抽洞的位置。')}</li>
-                <li><strong>${t('Between-segment hole-change chance (Y, discontinuous)', '间断洞位改变概率（Y，跨段）')}</strong>: ${t('when moving to a different garbage segment, there is a Y% chance of rerolling the hole position.', '不同段垃圾行有 Y% 的概率重抽洞的位置。')}</li>
+                <li>${t('<strong>Messiness within attack</strong> (X, continuous)', '<strong>同段混乱度</strong>（X，同段内）')}: ${t('each line in the same garbage segment has an X% chance of rerolling its hole position.', '同一段垃圾中每一行有 X% 的概率重抽洞的位置。')}</li>
+                <li>${t('<strong>Messiness on change</strong> (Y, discontinuous)', '<strong>分段混乱度</strong>（Y，跨段）')}: ${t('when change to a different garbage segment, there is a Y% chance of rerolling the hole position.', '不同段垃圾行有 Y% 的概率重抽洞的位置。')}</li>
               </ul>
               <p>${t('In TL, X = 0% and Y = 100%: garbage within the same segment is always in the same column, while different segments are almost always in different columns (a reroll lands on the same column 10% of the time, leaving it unchanged).', '在 TL 中 X = 0%，Y = 100%：同段垃圾一定在同一列，不同段几乎一定不同列（重抽到同一个位置就不变，占 10%）。')}</p>
               <p>${t('In QP2 these two values are less extreme, so the hole position feels less tied to the grouping of garbage segments.', '而在 QP2 中这两个数就不这么极端了，所以你会感觉 QP2 中垃圾行洞的位置似乎和几段垃圾行关系不大。')}</p>
@@ -2314,7 +2314,7 @@
                 <li>${t('Under [MS], X + 25%; under [rMS], X + 100%.', '【MS】时 X + 25%；【rMS】时 X + 100%')}</li>
                 <li>${t('Under [rAS], X + 30%.', '【rAS】时 X + 30%')}</li>
                 <li>${t('When the Full Scatter effect triggers at 11 minutes of [rEX] fatigue, X and Y are locked at 100%.', '触发【rEX】疲劳 11 分钟的全散效果时，锁死 X = Y = 100%')}</li>
-                <li>${t('<code>Targeting Grace</code> (calculated when garbage lines appear) acts as a reduction of <code>Targeting Grace × 1.5%</code> to X and <code>Targeting Grace × 3.75%</code> to Y (at most 27% and 67.5%).', '<code>受击保护</code>（垃圾行出现时计算）会让 X - <code>受击保护 × 1.5%</code>（至多减 27%），Y - <code>受击保护 × 3.75%</code>（至多减 67.5%）')}</li>
+                <li>${t('Targeting Grace (calculated when garbage lines appear) acts as a reduction of <code>Targeting Grace × 1.5%</code> to X and <code>Targeting Grace × 3.75%</code> to Y (at most 27% and 67.5%).', '受击保护（垃圾行出现时计算）会让 X - <code>受击保护 × 1.5%</code>（至多减 27%），Y - <code>受击保护 × 3.75%</code>（至多减 67.5%）')}</li>
               </ul>
             </div>
           </div>
@@ -2322,7 +2322,7 @@
             <div>
               <h3>${t('Garbage Favor', '垃圾易挖度')}</h3>
               <p>${t('Garbage Favor controls which columns garbage holes tend to use. It can be positive or negative: the higher the positive value, the more holes are placed in easy-to-dig columns; the more negative the value, the harder the chosen columns.', '决定了垃圾行洞位置的选取倾向。该值可正可负：正数越大，洞就会选得越好挖；反之负得越多越难挖。')}</p>
-              <p>${t('When the value is 0 (the usual case in TL and similar modes), hole positions are chosen uniformly at random. If <code>messiness_nosame</code> (garbage no-same, e.g. a custom room setting) is also enabled, the previous column is avoided.', '该值为 0 时（TL 等模式的通常情况），垃圾行洞的位置均等随机选取。如果同时开启了 <code>垃圾行不连续</code>（<code>messiness_nosame</code>，如自定义房间设置），则会避开上一次选取的列。')}</p>
+              <p>${t('When the value is 0 (the usual case in TL and similar modes), hole positions are chosen uniformly at random. If <code>messiness_nosame</code> (garbage no-same, e.g. a custom room setting) is also enabled, the previous column is avoided.', '该值为 0 时（TL 等模式的通常情况），垃圾行洞的位置均等随机选取。如果同时开启了 垃圾行不连续（<code>messiness_nosame</code>，如自定义房间设置），则会避开上一次选取的列。')}</p>
               <ul class="garbage-rules">
                 <li>${t('In QP2, the default formula is <code>33 − 3F</code> (F is the floor), so later floors are harder.', '在 QP2 中，该值默认的公式为 <code>33 − 3F</code>（F 为层数），越到后面越难。')}</li>
                 <li>${t('Under [(r)EX], the value is reduced by 33, so the run starts uniform.', '【(r)EX】时，该值 −33，也就是开局时均等随机。')}</li>
@@ -2330,10 +2330,10 @@
                 <li>${t('Under [rVL], the value is fixed at 50 for the entire run.', '【rVL】时，该值全程锁定为 50。')}</li>
               </ul>
               <p class="note">${t('The worst case is [EX] + [MS] after floor 10: −55.<br>The easiest case is [rVL]: 50.', '最坏的情况是【EX】【MS】10 层后的 −55。<br>最简单的是【rVL】的 50。')}</p>
-              <h3>${t('Garbage Gathering', '垃圾集中')}</h3>
-              <p>${t('There is a <code>garbage gathering</code> switch. It is enabled while the within-segment hole-change chance (X) is ≤15% and you are within the first 5 floors.', '有一个<code>垃圾集中</code>开关，在连续洞位改变概率（X）≤ 15% 且在前 5 层内开启。')}</p>
+              <h3>${t('Garbage centering', '垃圾集中')}</h3>
+              <p>${t('There is a <strong>garbage centering</strong> switch. It is enabled while the <strong>Messiness within attack</strong> (X) is ≤15% and you are within the first 5 floors.', '有一个<strong>垃圾集中</strong>开关，在<strong>同段混乱度</strong>（X）≤ 15% 且在前 5 层内开启。')}</p>
               <p>${t('When enabled, garbage holes will never be in the two outermost columns on each side of the board; on a normal 10-wide board, this leaves the middle six columns (3–8).', '开启时，垃圾行洞位置一定不会在场地两侧各两列（在通常的 10 宽场地内就是中间六列，3～8 列）。')}</p>
-              <p class="note">${t('Note: with only [EX] at floor 3, <code>0.05 * 3 == 0.15000000000000002</code>, so <code>garbage gathering</code> is disabled.', '注：只带【EX】到 3 层时，因为 <code>0.05 * 3 == 0.15000000000000002</code>，所以<code>垃圾集中</code>会被关闭。')}</p>
+              <p class="note">${t('Note: with only [EX] at floor 3, <code>0.05 * 3 == 0.15000000000000002</code>, so <strong>garbage centering</strong> is disabled.', '注：只带【EX】到 3 层时，因为 <code>0.05 * 3 == 0.15000000000000002</code>，所以<strong>垃圾集中</strong>会被关闭。')}</p>
             </div>
             <div class="box garbage-flow">
               <h3>${t('Detailed Hole-Selection Process', '详细的选择垃圾行洞位置流程')}</h3>
@@ -2354,7 +2354,7 @@
                     <li>${t('The x-axis is the column index in the sorted order (0 on the left is the easiest to dig, 9 on the right is the hardest); the y-axis is weight. Use the slider on the left to adjust <code>favor</code>.', '图像的 X 轴为排序后的列编号（左侧第 0 列最好挖，右侧第 9 列最难挖），Y 轴为权重，用左侧滑块调整 <code>favor</code> 的值。')}</li>
                   </ol>
                 </li>
-                <li>${t('If <code>messiness_nosame</code> is enabled, the previous hole column has weight 0. If <code>garbage gathering</code> is active, columns outside the allowed range have weight 0. Then randomly choose a column index using the final weights.', '若启用 <code>messiness_nosame</code>，上次洞列的权重归零；启用<code>垃圾集中</code>时，限制范围外的列权重归零。根据最终权重随机选择一个列号。')}</li>
+                <li>${t('If <code>messiness_nosame</code> is enabled, the previous hole column has weight 0. If <strong>garbage centering</strong> is active, columns outside the allowed range have weight 0. Then randomly choose a column index using the final weights.', '若启用 <code>messiness_nosame</code>，上次洞列的权重归零；启用<strong>垃圾集中</strong>时，限制范围外的列权重归零。根据最终权重随机选择一个列号。')}</li>
                 <li>${t('Using the sorted order from step 3, take the column at the index chosen in step 5. That is the final garbage hole position.', '按照第 3 步的列顺序，取第“第 5 步选出的列号”个，就是最终的垃圾行洞位置。')}</li>
               </ol>
               <p class="note">${t('In older versions, the sort direction in step 3 was reversed, so the larger the score, the harder the column (sigh, who wrote this code).<br>After the fix, runs with [EX] or [MS] became somewhat harder, but old scores were not removed when the fix was applied.', '在旧版本中，第 3 步的排序方向反了，越大越难挖（唉，谁写的代码）。<br>修复之后带有【EX】或【MS】的对局都会一定程度上变难，然而修复时旧的成绩并没有被删除。')}</p>
@@ -2384,7 +2384,7 @@
           <p><code>g = 0.02 + 0.0005t</code></p>
           ${metrics([['0:00','0.02 G'],['5:00','0.17 G'],['10:00','0.32 G']])}
           <h3>${t('Targeting Factor', '受击权重')}</h3>
-          <p>${t('As mentioned in the Targeting Factor section, <code>Targeting Factor</code> increases at 3, 5, and 7 minutes. This is a hidden fatigue mechanic.', '在受击权重章节提过，3 / 5 / 7 分钟时 <code>受击权重</code> 会增加，这是一种隐形的疲劳机制。')}</p>`);
+          <p>${t('As mentioned in the Targeting Factor section, Targeting Factor increases at 3, 5, and 7 minutes. This is a hidden fatigue mechanic.', '在受击权重章节提过，3 / 5 / 7 分钟时 受击权重 会增加，这是一种隐形的疲劳机制。')}</p>`);
       },
       hyperspeed(panel) {
         columns(panel, `
@@ -2418,26 +2418,26 @@
           <h2 tabindex="-1">${t('Cancel Streak', '连续抵消')}</h2>
           <p>${t('This mechanic was essentially added because of the opener <a href="https://bilibili.com/opus/997806608970940469">Mechanical Heart</a>, to prevent mindless high-speed looping of openers; if you can cancel all garbage, you can tear through a large number of challenge projects.', '此机制基本可以认为是由于定式<a href="https://bilibili.com/opus/997806608970940469">机械之心</a>的出现而添加的，用于防止无脑定式高速循环，只要能抵消全部垃圾就可以杀穿大量项目。')}</p>
           <ol class="cancel-rules">
-            <li>${t('There is a <code>Cancel Streak</code> variable: canceling N garbage lines adds <strong>+N</strong>.', '有一个 <code>连续抵消</code> 变量，抵消 N 行垃圾 <strong>+N</strong>。')}</li>
-            <li>${t('Perfect Clear: <strong>+3</strong>.', '全消时 <strong>+3</strong>。')}</li>
-            <li>${t('[Mechanical Heart killer] Record whether S or Z was used for each S/Z Spin line clear; if five of the six most recent records match the current piece, <strong>+2</strong>.', '【机心专杀】记录 S/Z Spin 消行时用的是 S 还是 Z，如果最近之前六个中有五个和此次相同，则 <strong>+2</strong>。')}</li>
-            <li>${t('[Mechanical Heart killer] If an I piece is placed vertically in one of the two columns nearest either edge without clearing a line, check the four cells beside it in the other of those two columns on the same side; if they are all cyan I-piece cells, <strong>+3</strong>.', '【机心专杀】如果 I 块竖着放在场地边两列且没有消行，则检查同侧边两列的另一列相邻四格；如果都是 I 块的青色格子，则 <strong>+3</strong>。')}</li>
-            <li>${t('Clearing gray cells (garbage lines) immediately resets it to <strong>0</strong>.', '消除灰色格子（垃圾行）时立刻减为 <strong>0</strong>。')}</li>
-            <li>${t('When the attack queue releases, <strong>−3</strong> for each garbage line that rises onto the field.', '攻击缓冲释放时，场地里每冒出一行垃圾 <strong>−3</strong>。')}</li>
-            <li>${t('I-Spin line clear: <strong>−2</strong>.', 'I 块 Spin 消行时 <strong>−2</strong>。')}</li>
-            <li>${t('Quad: <strong>−3</strong>. Record the column; if it differs from both of the previous two records (duplicates are not recorded; only new records are kept), subtract another <strong>4</strong>.', '消四时 <strong>−3</strong>，记录列数；如果和前两次（不重复记录，只留新的）都不一样，则再 <strong>−4</strong>。')}</li>
-            <li>${t('S/Z Spin line clears follow the same column rule as I-piece Quads, except the tracked value is the rotation-center column (a separate table); when it differs from both previous records, <strong>−2</strong>.', 'S/Z Spin 消行时和 I 块消四一样，只是换成旋转中心列数（独立的表），都不一样时 <strong>−2</strong>。')}</li>
+            <li>${t('There is a Cancel Streak variable: canceling N garbage lines adds +N.', '有一个 连续抵消 变量，抵消 N 行垃圾 +N。')}</li>
+            <li>${t('Perfect Clear: +3.', '全消时 +3。')}</li>
+            <li>${t('[Mechanical Heart killer] Record whether S or Z was used for each S/Z Spin line clear; if five of the six most recent records match the current piece, +2.', '【机心专杀】记录 S/Z Spin 消行时用的是 S 还是 Z，如果最近之前六个中有五个和此次相同，则 +2。')}</li>
+            <li>${t('[Mechanical Heart killer] If an I piece is placed vertically in one of the two columns nearest either edge without clearing a line, check the four cells beside it in the other of those two columns on the same side; if they are all cyan I-piece cells, +3.', '【机心专杀】如果 I 块竖着放在场地边两列且没有消行，则检查同侧边两列的另一列相邻四格；如果都是 I 块的青色格子，则 +3。')}</li>
+            <li>${t('Clearing gray cells (garbage lines) immediately resets it to 0.', '消除灰色格子（垃圾行）时立刻减为 0。')}</li>
+            <li>${t('When the attack queue releases, −3 for each garbage line that rises onto the field.', '攻击缓冲释放时，场地里每冒出一行垃圾 −3。')}</li>
+            <li>${t('I-Spin line clear: −2.', 'I 块 Spin 消行时 −2。')}</li>
+            <li>${t('Quad: −3. Record the column; if it differs from both of the previous two records (duplicates are not recorded; only new records are kept), subtract another 4.', '消四时 −3，记录列数；如果和前两次（不重复记录，只留新的）都不一样，则再 −4。')}</li>
+            <li>${t('S/Z Spin line clears follow the same column rule as I-piece Quads, except the tracked value is the rotation-center column (a separate table); when it differs from both previous records, −2.', 'S/Z Spin 消行时和 I 块消四一样，只是换成旋转中心列数（独立的表），都不一样时 −2。')}</li>
             <li>${t('J/L Spin line clears follow the same rule as S/Z Spin.', 'J/L Spin 消行时和 S/Z Spin 一样。')}</li>
-            <li>${t('Every 30 seconds without an action that reduces <code>Cancel Streak</code>: <strong>+5</strong>.', '每 30 秒没有做减少<code>连续抵消</code>的动作时 <strong>+5</strong>。')}</li>
-            <li>${t('Every 75 pieces without an action that reduces <code>Cancel Streak</code>: <strong>+5</strong>.', '每 75 块没有做减少<code>连续抵消</code>的动作时 <strong>+5</strong>。')}</li>
+            <li>${t('Every 30 seconds without an action that reduces Cancel Streak: +5.', '每 30 秒没有做减少连续抵消的动作时 +5。')}</li>
+            <li>${t('Every 75 pieces without an action that reduces Cancel Streak: +5.', '每 75 块没有做减少连续抵消的动作时 +5。')}</li>
           </ol>
-          <p class="note">${t('Note 1: <code>Cancel Streak</code> will not be reduced below 0.', '注1：<code>连续抵消</code>不会降到负数。')}</p>
+          <p class="note">${t('Note 1: Cancel Streak will not be reduced below 0.', '注1：连续抵消不会降到负数。')}</p>
           <p class="note">${t('Note 2: All of the above conditions have already been overcome by an expanded version of Mechanical Heart, though it requires learning more variations.', '注2：上述所有条件都已经被机心的拓展版本攻克，虽然要多学一些变化。')}</p>
           <p class="note">${t('Note 3: Under [rAS], Spin 0 does not trigger the position-related mechanics for S/Z/J/L Spin line clears.', '注3：【rAS】的 Spin 0 不会触发 S/Z/J/L Spin 消除位置相关机制。')}</p>
-          <p>${t('It also shortens the garbage wait time: when <code>Cancel Streak</code> reaches 25 and [VL] is not enabled, the garbage countdown is halved.', '还会缩短垃圾行等待时间：<code>连续抵消</code>达到 25 且未启用【VL】时，垃圾行倒计时减半。')}</p>
+          <p>${t('It also shortens the garbage wait time: when Cancel Streak reaches 25 and [VL] is not enabled, the garbage countdown is halved.', '还会缩短垃圾行等待时间：连续抵消达到 25 且未启用【VL】时，垃圾行倒计时减半。')}</p>
           <p>${t('It also increases the amount of garbage received. See Incoming Attack Calculation for details.', '还会增加收到的垃圾行数量，详见受击数量计算章节。')}</p>`, `
           <h3>${t('7-Bag Changes', '7-bag 序列修改')}</h3>
-          <p>${t('Once <code>Cancel Streak</code> reaches certain values, the normal 7-bag sequence is modified by adding extra pieces to each bag:', '当<code>连续抵消</code>达到一定值后，原本的 7-bag 序列会被修改，向每包添加额外方块：')}</p>
+          <p>${t('Once Cancel Streak reaches certain values, the normal 7-bag sequence is modified by adding extra pieces to each bag:', '当连续抵消达到一定值后，原本的 7-bag 序列会被修改，向每包添加额外方块：')}</p>
           <div class="cancel-table">${table(t(['Cancel Streak', 'Added to each bag'], ['连续抵消', '每包额外方块']), [
             ['20', 'O'],
             ['30', t('Random L or J', 'L/J 随机一块')],
