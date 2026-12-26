@@ -110,18 +110,9 @@
     }
     .book-in { display: flex; flex-direction: column; width: 37%; min-width: 0; }
     .book-top { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; color: #cfc4ea; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; }
-    .book-kicker { padding: 5px 11px; border: 1px solid #ffffff2b; border-radius: 999px; background: #ffffff08; }
+    .book-kicker { padding: 7px 14px; font-size: 13px; border: 1px solid #ffffff2b; border-radius: 999px; background: #ffffff08; }
     .book-hero { position: relative; z-index: 2; margin: 6px 0 14px; }
     .book-main { min-width: 0; padding: 12px 0 0; }
-    .book-lore {
-      display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 9px; margin: 0 0 8px;
-      color: #b0b9e5; font-family: Georgia, "Times New Roman", "Songti SC", "Noto Serif CJK SC", serif;
-      font-size: 15px; line-height: 1.4; letter-spacing: .05em;
-    }
-    .book-lore::before { content: ""; align-self: center; width: 26px; height: 1px; margin-right: 4px; background: linear-gradient(90deg, #ffda91, transparent); }
-    .book-lore span { font-style: italic; opacity: .82; }
-    :root:lang(zh) .book-lore span { font-style: normal; letter-spacing: .16em; }
-    .book-lore strong { color: #ffda91; font-size: 17px; font-weight: 500; letter-spacing: .12em; text-shadow: 0 0 18px #ffda9140; }
     .book-title {
       display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 0;
       font-family: Georgia, "Times New Roman", "Songti SC", "Noto Serif CJK SC", serif;
@@ -1890,13 +1881,12 @@
             </div>
             <div class="book-hero">
               <div class="book-main">
-                <p class="book-lore"><span>${t('Climbing the', '攀登')}</span>${t('Zenith Tower', '天穹之塔')}</p>
                 <h2 class="book-title">
                   <span class="book-qp2">QP2</span>
                   <span class="book-name">${t('Rulebook', '规则文档')}</span>
                 </h2>
-                <p class="book-sub">${t('Interactive', '可交互')}</p>
-                <p class="book-tagline">${t('From the Hall of Beginnings to the Platform of The Gods.', '从初始大厅一路攀登至神之境。')}</p>
+                <p class="book-sub">${t('Interactive manual about climbing the Zenith Tower', '助你攀登天穹之塔的可交互手册')}</p>
+                <p class="book-tagline">${t('From the Hall of Beginnings to the Platform of The Gods.', '从初始大厅到神之境。')}</p>
                 <div class="book-people">
                   <div><span>${t('Editor', '编者')}</span>MrZ</div>
                   <div><span>${t('Build Tool', '构建工具')}</span>GPT-6.3-Astra</div>
@@ -1909,17 +1899,17 @@
             <div class="book-notes">
               <div class="book-note">
                 <h3>${t('About this document', '关于本文档')}</h3>
-                <p>${t('This document was written by community members, so no absolute guarantee can be made about the accuracy of its contents.', '本文档由玩家社区编写，无法对内容准确性作出绝对保证。')}</p>
+                <p>${t('This document was written by community members, cannot make any guarantee about the accuracy.', '本文档由玩家社区编写，无法保证内容准确性。')}</p>
                 <p class="about-source">${t('Adapted from: ', '改编自：')}${original}</p>
               </div>
               <div class="book-note">
-                <h3>${t('Credits', '鸣谢')}</h3>
+                <h3>${t('Credits', '致谢')}</h3>
                 <ul class="about-credits">
-                  <li>Card Art by Ricman</li>
-                  <li>Floor Art by Largeonions, S. Zhang, Lauren Sheng</li>
-                  <li>World Design by Garbo</li>
-                  <li>Tower BG reconstructed by DJ Asriel</li>
-                  <li>Mod Icon from TETR.IO</li>
+                  <li>${t('Card Art by Ricman', '塔罗牌卡面：Ricman')}</li>
+                  <li>${t('Floor Art by Largeonions, S. Zhang, Lauren Sheng', '楼层背景：Largeonions、S. Zhang、Lauren Sheng')}</li>
+                  <li>${t('World Design by Garbo', '世界观设计：Garbo')}</li>
+                  <li>${t('Tower Background Reconstructed by DJ Asriel', '背景重制：DJ Asriel')}</li>
+                  <li>${t('Mod Icons from TETR.IO', 'Mod 图标来源：TETR.IO')}</li>
                 </ul>
               </div>
             </div>
