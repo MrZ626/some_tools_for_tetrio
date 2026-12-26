@@ -752,6 +752,10 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h17l-5-5m8 13H5l5 5"/></svg>
       <span>Cancel Streak</span>
     </a>
+    <a role="tab" href="#lab" data-zh="实验室">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8"/></svg>
+      <span>Lab</span>
+    </a>
   </div>
   <main></main>
   <div class="music-control">
@@ -945,10 +949,51 @@
       update();
     }
 
+    let lab, labLoad;
+    const labAssets = new Map();
+    function loadLabAsset(file) {
+      if (labAssets.has(file)) return labAssets.get(file);
+      const asset = new Promise((resolve, reject) => {
+        const css = file.endsWith('.css');
+        const node = document.createElement(css ? 'link' : 'script');
+        const url = './simulator/' + file;
+        if (css) { node.rel = 'stylesheet'; node.href = url; }
+        else node.src = url;
+        node.onload = resolve;
+        node.onerror = () => { node.remove(); labAssets.delete(file); reject(new Error(file)); };
+        document.head.append(node);
+      });
+      labAssets.set(file, asset);
+      return asset;
+    }
+    async function showLab(panel) {
+      panel.textContent = t('Loading lab…', '正在加载实验室…');
+      try {
+        labLoad ??= Promise.all([
+          loadLabAsset('lab.css'), loadLabAsset('rules.js'), loadLabAsset('lab.js'),
+          loadLabAsset('controls.js').then(() => loadLabAsset('session.js'))
+        ]);
+        await labLoad;
+        if (!panel.isConnected) return;
+        lab ??= window.createQP2Lab({ t, floors, hyperEntryRank, levelColor, modIcon, modLabel,
+          modName: key => mods[key]().name, boosterArt, boostFillPolygon, createTowerView, syncMusic });
+        lab.mount(panel);
+      } catch (err) {
+        labLoad = null;
+        if (!panel.isConnected) return;
+        lab?.unmount();
+        console.error(err);
+        panel.innerHTML = '<p>' + t('Lab failed to load.', '实验室加载失败。') +
+          ' <button>' + t('Retry', '重试') + '</button> · <a href="#about">' + t('Back to the guide', '返回文档') + '</a></p>';
+        panel.querySelector('button').onclick = () => showLab(panel);
+      }
+    }
+
     function showChapter() {
       const [hash, code] = location.hash.split('/');
       const selected = tabs.find(tab => tab.hash === hash) || tabs[0];
       const chapter = selected.hash.slice(1);
+      lab?.unmount();
       const focusMod = document.activeElement.closest('.mod-nav');
       main.innerHTML = '<section id="chapter" role="tabpanel"></section>';
       const panel = main.firstElementChild;
@@ -1426,7 +1471,7 @@
     function setExpertMode(enabled) {
       booster.expert = enabled;
       updateHyperspeed();
-      syncMusic(false);
+      music?.applyExpert();
     }
     const floorAt = height => floors.findLastIndex(row => height >= row[0]);
 
@@ -1448,7 +1493,7 @@
           if (this.current === 'Home' && name !== 'Home' && this.gameResume) {
             const resume = this.gameResume;
             this.gameResume = null;
-            if (name === resume.current || name === resume.target) {
+            if (name === resume.current) {
               this.target = name;
               this.resetEffects();
               this.current = resume.current;
@@ -1466,7 +1511,7 @@
           else this.applyExpert();
         }
         applyExpert() {
-          for (const n of expertTracks[this.current]) this.song.channels[n - 1].muted = !booster.expert;
+          for (const n of expertTracks[this.current]) this.song.channels[n - 1].muted = !(lab?.musicState()?.expert ?? booster.expert);
         }
         startSong() {
           this.resetEffects();
@@ -1528,8 +1573,8 @@
       }
     }
     function syncMusic(home) {
-      const floorMusic = altitude === 0 ? 'F0' : `F${floorAt(altitude) + 1}`;
-      selectedMusic = home ? 'Home' : booster.hyper ? 'HYPER' : floorMusic;
+      const live = lab?.musicState();
+      selectedMusic = home ? 'Home' : !live ? 'F0' : live.hyper ? 'HYPER' : 'F' + live.floor;
       if (music?.playing) music.select(selectedMusic);
       updateMusicButton();
     }
@@ -1560,6 +1605,42 @@
     musicButton.onclick = () => setMusicVolume(music?.playing ? 0 : lastVolume);
     musicVolume.oninput = () => setMusicVolume(musicVolume.valueAsNumber);
 
+    // The guide supplies a smoothed camera height. The Lab supplies its exact
+    // simulation height, including when stepping, loading or replaying.
+    function createTowerView(view) {
+      view.innerHTML = `<div class="tower-sky"></div><img class="tower-moon" alt="" src="./tower/moon.webp">
+        <div class="tower-climb">${floors.map((_, i) =>
+          `<img alt="" src="./tower/f${i + 1}.${i === 9 ? 'webp' : 'jpg'}" fetchpriority="${i === 0 ? 'high' : 'low'}">`).join('')}</div>
+        <div class="tower-veil"></div>`;
+      const climb = view.querySelector('.tower-climb');
+      const summit = floors.at(-1)[0];
+      let backgroundFloor = -1;
+      return function drawTower(height, entering = false) {
+        if (view.hidden !== (height < 0)) view.hidden = height < 0;
+        if (view.hidden) return;
+        height = Math.min(maxAltitude, height || 0);
+        const index = entering ? floors.length - 1 : floorAt(height);
+        climb.classList.toggle('summit-entry', entering);
+        if (index !== backgroundFloor) {
+          for (let i = 0; i < climb.children.length; i++) {
+            climb.children[i].className = i === index ? 'current' : i === index + 1 ? 'above' : '';
+          }
+          backgroundFloor = index;
+        }
+        const start = floors[index][0];
+        const end = floors[index + 1]?.[0] ?? towerTop;
+        // Each strip spans one floor, with the next strip attached to its top edge.
+        const rise = (height - start) / (end - start);
+        climb.style.setProperty('--rise', Math.min(rise, 1) * 100 + '%');
+        climb.hidden = height >= towerTop;
+        const night = Math.max(0, Math.min(1, (height - summit) / 250));
+        view.style.setProperty('--sky-top', `rgb(0 0 ${51 * (1 - night)})`);
+        view.style.setProperty('--sky-bottom', `hsl(${285 - 55 * night} 65% ${28 - 17 * night}%)`);
+        // At entry the lower limb of the moon (excluding its halo) meets the top edge.
+        view.style.setProperty('--moon-distance', (maxAltitude - height) / (maxAltitude - moonEntry));
+      };
+    }
+
     function showFloors(panel) {
       const rows = floors.map(([base, en, zh, , color], i) => {
         const span = floors[i + 1] ? (floors[i + 1][0] - base) + 'm' : '∞';
@@ -1570,12 +1651,7 @@
       });
       const unitLabel = t('Altitude in meters', '高度（米）');
       panel.innerHTML = `<div class="tower">
-        <div class="tower-view" aria-hidden="true">
-          <div class="tower-sky"></div><img class="tower-moon" alt="" src="./tower/moon.webp">
-          <div class="tower-climb">${floors.map((_, i) =>
-            `<img alt="" src="./tower/f${i + 1}.${i === 9 ? 'webp' : 'jpg'}" fetchpriority="${i === 0 ? 'high' : 'low'}">`).join('')}</div>
-          <div class="tower-veil"></div>
-        </div>
+        <div class="tower-view" aria-hidden="true"></div>
         <div class="tower-head">
           <div><h2>${t('Zenith Tower', '天穹之塔')}</h2><div class="tower-title" aria-live="polite"></div></div>
           <div class="altimeter">
@@ -1595,13 +1671,12 @@
       </div>`;
       const tower = panel.querySelector('.tower');
       const view = panel.querySelector('.tower-view');
-      const climb = panel.querySelector('.tower-climb');
+      const drawTower = createTowerView(view);
       const number = panel.querySelector('[type="number"]');
       const slider = panel.querySelector('[type="range"]');
       const buttons = panel.querySelectorAll('.floors button');
       const veil = view.querySelector('.tower-veil');
       let currentFloor = -1;
-      let backgroundFloor = -1;
       let backgroundHeight = altitude;
       const summit = floors.at(-1)[0];
       let summitFadeUntil = 0;
@@ -1636,27 +1711,7 @@
           ? Math.max(0, Math.min(1, (height - 1560) / 50))
           : Math.max(0, (summitFadeUntil - now) / 1000);
         view.style.setProperty('--summit-fade', fade);
-        if (cover === 1) return;
-        const index = entering ? floors.length - 1 : floorAt(height);
-        climb.classList.toggle('summit-entry', entering);
-        if (index !== backgroundFloor) {
-          for (let i = 0; i < climb.children.length; i++) {
-            climb.children[i].className = i === index ? 'current' : i === index + 1 ? 'above' : '';
-          }
-          backgroundFloor = index;
-        }
-        const start = floors[index][0];
-        const end = floors[index + 1]?.[0];
-        // Each strip spans exactly one floor. Its bottom reaches the viewport bottom
-        // at entry, then the next strip follows its top edge without a gap.
-        const rise = (height - start) / ((end ?? towerTop) - start);
-        climb.style.setProperty('--rise', Math.min(rise, 1) * 100 + '%');
-        climb.hidden = height >= towerTop;
-        const night = Math.max(0, Math.min(1, (height - summit) / 250));
-        view.style.setProperty('--sky-top', `rgb(0 0 ${51 * (1 - night)})`);
-        view.style.setProperty('--sky-bottom', `hsl(${285 - 55 * night} 65% ${28 - 17 * night}%)`);
-        // At entry the lower limb of the moon (excluding its halo) meets the top edge.
-        view.style.setProperty('--moon-distance', (maxAltitude - height) / (maxAltitude - moonEntry));
+        if (cover !== 1) drawTower(height, entering);
       }
 
       function animate(now) {
@@ -1698,7 +1753,6 @@
         slider.setAttribute('aria-valuetext', altitude.toFixed(1) + ' m');
         tower.style.setProperty('--progress', altitude / maxAltitude * 100 + '%');
         const index = floorAt(altitude);
-        syncMusic(false);
         if (index !== currentFloor) setFloor(index);
         if (frame === null && altitude !== backgroundHeight) {
           lastTime = performance.now();
@@ -1848,8 +1902,7 @@
       return { x, y, nx: 0, ny: 1 };
     }
 
-    function showMultiplier(panel) {
-      const b = booster;
+    function boosterArt() {
       // Keep tier visibility on the live groups, outside the SVG <use> shadow tree.
       const wings = [
         'M360 142H430L470 183H441L421 163H381Z',
@@ -1863,10 +1916,7 @@
         'M38 27H65L106 68Z'
       ].map((path, i) => `<g data-tier="${i + 3}"><path id="wing-${i}" d="${path}"/>
         <use href="#wing-${i}" transform="translate(1000 0) scale(-1 1)"/></g>`).join('');
-      const simulator = `<div class="booster">
-        <div class="booster-stage">
-          <span class="booster-frame-corner" aria-label="${t('Frame count', '帧数')}"></span>
-          <svg class="booster-art" viewBox="0 0 1000 270" role="img" aria-labelledby="boost-altitude">
+      return `<svg class="booster-art" viewBox="0 0 1000 270" role="img" aria-labelledby="boost-altitude">
             <defs>
               <path id="boost-track" d="M85 75H310L357 122H643L690 75H915L872 87H695L648 134H352L305 87H128Z"/>
               <clipPath id="boost-fill"><polygon/></clipPath>
@@ -1879,7 +1929,15 @@
             <line id="boost-threshold" class="boost-threshold" x1="500" x2="500" y1="68" y2="142"/>
             <line id="boost-threshold-left" class="boost-threshold" x1="500" x2="500" y1="68" y2="142"/>
             <text id="boost-altitude" transform="translate(500 101) scale(.84 1)" text-anchor="middle"><tspan></tspan><tspan font-size=".62em"></tspan></text>
-          </svg>
+          </svg>`;
+    }
+
+    function showMultiplier(panel) {
+      const b = booster;
+      const simulator = `<div class="booster">
+        <div class="booster-stage">
+          <span class="booster-frame-corner" aria-label="${t('Frame count', '帧数')}"></span>
+          ${boosterArt()}
           <div class="booster-overlay" aria-hidden="true">
             <div class="booster-overlay-left">
               <span id="boost-factor"></span>
@@ -1966,7 +2024,6 @@
 
       function render() {
         const { rank, points, fatigue, promoted } = b;
-        if (b.hyper !== (selectedMusic === 'HYPER')) syncMusic(false);
         const level = Math.floor(rank);
         const cost = 4 * level;
         if (level !== shownLevel || shownExpert !== b.expert) {
@@ -2184,6 +2241,7 @@
 
     const pages = {
       about: showAbout,
+      lab: showLab,
       tower: showFloors,
       multiplier: showMultiplier,
       attack(panel) {
