@@ -1,9 +1,9 @@
 // No browser, network, local client or third-party dependencies.
 const test = require('node:test');
 const assert = require('node:assert/strict');
-require('../docs/simulator/controls.js');
-require('../docs/simulator/rules.js');
-require('../docs/simulator/session.js');
+require('../docs/scripts/controls.js');
+require('../docs/scripts/rules.js');
+require('../docs/scripts/session.js');
 const C = QPControls;
 const R = QP2Rules(
   [0, 50, 150, 300, 450, 650, 850, 1100, 1350, 1650].map((v, i) => [
