@@ -4,11 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>QP2 Doc</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath fill='%23b9a3ff' d='M1 6Q10 4 17 9V32Q10 27 1 29ZM35 6Q26 4 19 9V32Q26 27 35 29Z'/%3E%3Cpath fill='%23ffda91' d='M25 5h6v15l-3-3-3 3Z'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath fill='%23b83a1b' d='M1 6Q10 4 17 9V32Q10 27 1 29ZM35 6Q26 4 19 9V32Q26 27 35 29Z'/%3E%3Cpath fill='%23ffda91' d='M25 5h6v15l-3-3-3 3Z'/%3E%3C/svg%3E">
   <style>
     * { box-sizing: border-box; }
-    :root { color-scheme: dark; scrollbar-gutter: stable; --bg: #101115; --line: #32333e; --muted: #adaebe; --accent: #b9a3ff; }
-    body { max-width: 1110px; margin: auto; padding: 28px 26px 36px; background: var(--bg); color: #f3f3fa; font: 14px/1.5 system-ui, sans-serif; }
+    :root {
+      color-scheme: dark; scrollbar-gutter: stable;
+      --base-bg: #100602; --base-fg: #26100b; --base-line: #60271b; --base-accent: #471e11;
+      --bg: var(--base-bg); --fg: var(--base-fg); --line: var(--base-line); --accent: var(--base-accent);
+      --muted: #efc6ba; --accent-text: #ffb699;
+    }
+    :root.reversed-theme {
+      --reverse-hue: 317;
+      --muted: hsl(from #efc6ba var(--reverse-hue) s l);
+      --accent-text: hsl(from #ffb699 var(--reverse-hue) s l);
+      --button-line: hsl(from #aa4b32 var(--reverse-hue) s l);
+      --bg: hsl(from var(--base-bg) var(--reverse-hue) s l);
+      --fg: hsl(from var(--base-fg) var(--reverse-hue) s l);
+      --accent: hsl(from var(--base-accent) var(--reverse-hue) s l);
+      --line: hsl(from var(--base-line) var(--reverse-hue) s l);
+    }
+    body { max-width: 1110px; margin: auto; padding: 28px 26px 36px; background: var(--bg); color: #fff7f2; font: 14px/1.5 system-ui, sans-serif; }
     a { color: inherit; text-decoration: none; }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     svg { flex: none; width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -16,16 +31,16 @@
     header { margin-bottom: 18px; }
     .logo { width: 35px; height: 35px; stroke: none; }
     h1 { margin: 0; font-size: 20px; letter-spacing: -.6px; white-space: nowrap; }
-    small { margin-left: 4px; border-left: 1px solid #40414e; padding-left: 14px; color: var(--muted); font-size: 12px; }
+    small { margin-left: 4px; border-left: 1px solid var(--button-line, #aa4b32); padding-left: 14px; color: var(--muted); font-size: 12px; }
     .languages {
       margin-left: auto; padding: 3px; gap: 2px; height: 36px; cursor: pointer;
-      border: 1px solid #3b3c48; border-radius: 8px; background: #1a1b22;
+      border: 1px solid hsl(from #8c3826 var(--reverse-hue, h) s l); border-radius: 8px; background: var(--fg);
       font: inherit; font-size: 13px; font-weight: 550; color: var(--muted);
     }
     .languages:hover { border-color: var(--accent); }
     .languages span { padding: 0 9px; line-height: 28px; border-radius: 5px; }
     :root:lang(en) .languages span:lang(en),
-    :root:lang(zh) .languages span:lang(zh) { color: #decfff; background: #39304f; }
+    :root:lang(zh) .languages span:lang(zh) { color: #ffffff; background: var(--accent); }
     [role="tablist"] { display: flex; overflow-x: auto; scrollbar-width: thin; }
     #chapters { position: sticky; top: 0; z-index: 1; background: var(--bg); box-shadow: inset 0 -1px var(--line); }
     [role="tab"] {
@@ -34,23 +49,23 @@
     }
     [role="tab"]:focus-visible { outline-offset: -3px; }
     [role="tab"]:hover { color: white; background: #ffffff06; }
-    [role="tab"][aria-selected="true"] { color: var(--accent); border-color: currentColor; background: linear-gradient(transparent, #b9a3ff12); }
-    main { padding-top: 24px; line-height: 1.7; color: #d5d5e2; }
+    [role="tab"][aria-selected="true"] { color: white; border-color: var(--accent); background: var(--accent); }
+    main { padding-top: 24px; line-height: 1.7; color: #ffe6dd; }
     h2, h3, h4, p, dl { margin: 0; }
-    h2, h3, h4, strong { color: #f3f3fa; }
+    h2, h3, h4, strong { color: #fff7f2; }
     h2 { font-size: 22px; line-height: 1.35; letter-spacing: -.02em; }
     h3 { font-size: 16px; margin: 22px 0 6px; }
     h4 { font-size: 14px; margin: 18px 0 5px; }
     p + p, h2 + p { margin-top: 9px; }
-    main a:not([role="tab"]) { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    main a:not([role="tab"]) { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
     main a:hover { color: white; }
     main button, input[type="range"] { cursor: pointer; }
     main button, input { color: inherit; font: inherit; }
-    main button { border: 1px solid #40414e; background: #262730; padding: 6px 14px; border-radius: 8px; }
+    main button { border: 1px solid var(--button-line, #aa4b32); background: var(--fg); padding: 6px 14px; border-radius: 8px; }
     main button:hover { border-color: var(--accent); }
     .columns { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: start; }
     .columns > * { min-width: 0; }
-    .box { padding: 20px 22px; border: 1px solid var(--line); background: #1a1b22; border-radius: 14px; }
+    .box { padding: 20px 22px; border: 1px solid var(--line); background: var(--fg); border-radius: 14px; }
     .box > :first-child, .columns > div > h3:first-child { margin-top: 0; }
     .note { margin-top: 16px; font-size: 13px; color: var(--muted); }
     .booster-rules ol, .attack-rules, .garbage-rules, .hyperspeed-tips { margin: 8px 0 0; padding-left: 22px; }
@@ -70,9 +85,9 @@
     .garbage-steps li > ol { margin-top: 6px; padding-left: 20px; }
     .garbage-steps li > ol > li + li { margin-top: 4px; }
     .about-credits { display: grid; grid-template-columns: 1fr; gap: 1px; margin: 0; padding: 0; list-style: none; }
-    .about-credits li { position: relative; padding-left: 9px; color: #b4afcb; font-size: 10.5px; line-height: 1.5; }
+    .about-credits li { position: relative; padding-left: 9px; color: #edc9bd; font-size: 10.5px; line-height: 1.5; }
     .about-credits li::before { content: ""; position: absolute; left: 0; top: .62em; width: 3px; height: 3px; border-radius: 50%; background: #ffda9199; }
-    .about-source { margin-top: 6px; color: #a8a2c2; font-size: 11px; line-height: 1.55; }
+    .about-source { margin-top: 6px; color: #e8b9ab; font-size: 11px; line-height: 1.55; }
     main .book-notes a { color: #ffda91; text-decoration-color: #ffda9170; }
     main .book-notes a:hover { color: #fff4d8; }
     .book-cover {
@@ -109,10 +124,36 @@
       box-shadow: 0 0 12px #b9a3ff40;
     }
     .book-in { display: flex; flex-direction: column; width: 37%; min-width: 0; }
-    .book-top { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; color: #cfc4ea; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; }
+    .book-top { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; color: #ffdfd1; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; }
     .book-kicker { padding: 7px 14px; font-size: 13px; border: 1px solid #ffffff2b; border-radius: 999px; background: #ffffff08; }
-    .book-music {
+    .music-control {
       position: fixed; z-index: 100; right: calc(22px + env(safe-area-inset-right)); bottom: calc(20px + env(safe-area-inset-bottom));
+    }
+    .music-volume {
+      position: absolute; bottom: 100%; left: 50%; transform: translate(-50%, 10px); padding-bottom: 10px;
+      visibility: hidden; opacity: 0; transition: opacity .16s, transform .16s, visibility .16s;
+    }
+    .music-control:hover .music-volume, .music-control:has(:focus-visible) .music-volume,
+    .music-volume:active { visibility: visible; opacity: 1; transform: translate(-50%, 0); }
+    .music-volume label {
+      position: relative; display: grid; justify-items: center; align-items: end;
+      width: 58px; height: min(196px, 38vh); overflow: hidden; border-radius: 29px;
+      background: #171526f5; border: 1px solid color-mix(in srgb, var(--music-color) 50%, #ffffff30);
+      box-shadow: 0 4px 18px #0006, inset 0 1px 4px #0004;
+    }
+    .music-volume label::before {
+      content: ''; position: absolute; inset: auto 0 0; height: var(--volume, 0%); background: var(--music-color);
+    }
+    .music-volume label:has(:focus-visible) { outline: 2px solid white; outline-offset: 3px; }
+    .music-volume span {
+      position: relative; pointer-events: none; margin-bottom: 12px; padding: 3px 6px; border-radius: 12px;
+      background: #100e20c9; color: white; font: 600 12px system-ui; font-variant-numeric: tabular-nums;
+    }
+    .music-volume input[type="range"] {
+      position: absolute; inset: 0; opacity: 0; writing-mode: vertical-lr; direction: rtl;
+      width: 100%; height: 100%; margin: 0; touch-action: none;
+    }
+    .book-music {
       display: grid; place-items: center; box-sizing: border-box;
       width: 96px; height: 96px; padding: 0; border: 1px solid var(--music-color); border-radius: 50%;
       background: color-mix(in srgb, var(--music-color) 20%, #100e20); color: #fff; font: 600 15px/1.2 system-ui, sans-serif; cursor: pointer;
@@ -122,9 +163,9 @@
     .book-music[aria-pressed="true"] { color: #080611; background: var(--music-color); }
     @property --music-hue { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
     @keyframes music-rainbow { to { --music-hue: 360deg; } }
-    .book-music.hyper { --music-color: hsl(var(--music-hue) 100% 72%); animation: music-rainbow 1s linear infinite; }
+    .music-control.hyper { --music-color: hsl(var(--music-hue) 100% 72%); animation: music-rainbow 1s linear infinite; }
     .book-music:is(:hover, :focus-visible) { outline: 2px solid #dacfff; outline-offset: 3px; }
-    @media (max-width: 520px) { .book-music { right: calc(10px + env(safe-area-inset-right)); bottom: calc(10px + env(safe-area-inset-bottom)); } }
+    @media (max-width: 520px) { .music-control { right: calc(10px + env(safe-area-inset-right)); bottom: calc(10px + env(safe-area-inset-bottom)); } }
     .book-hero { position: relative; z-index: 2; margin: 6px 0 14px; }
     .book-main { min-width: 0; padding: 12px 0 0; }
     .book-title {
@@ -138,14 +179,14 @@
       -webkit-background-clip: text; background-clip: text; color: transparent;
       filter: drop-shadow(0 4px 18px #ffda9126);
     }
-    .book-name { font-size: clamp(19px, 2.3vw, 27px); font-weight: 600; letter-spacing: .16em; color: #f1ecff; white-space: nowrap; }
-    .book-sub { display: flex; align-items: center; gap: 12px; margin: 10px 0 0; color: #b9a3ff; font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase; }
+    .book-name { font-size: clamp(19px, 2.3vw, 27px); font-weight: 600; letter-spacing: .16em; color: #fff1e8; white-space: nowrap; }
+    .book-sub { display: flex; align-items: center; gap: 12px; margin: 10px 0 0; color: var(--accent-text); font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase; }
     .book-sub::before { content: ""; width: 34px; height: 1px; background: linear-gradient(90deg, #ffda91, transparent); }
-    .book-tagline { max-width: 34em; margin: 9px 0 0; color: #b8bad6; font-size: 12.5px; line-height: 1.6; text-wrap: balance; }
+    .book-tagline { max-width: 34em; margin: 9px 0 0; color: #f5cec1; font-size: 12.5px; line-height: 1.6; text-wrap: balance; }
     .book-people { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; margin-top: 16px; font-size: 12px; }
     .book-people div { display: flex; align-items: baseline; gap: 7px; }
-    .book-people span { color: #9488b3; font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
-    .book-people strong { color: #f6f2ff; font-size: 12.5px; font-weight: 600; letter-spacing: .02em; }
+    .book-people span { color: #e6ad99; font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+    .book-people strong { color: #fff8ef; font-size: 12.5px; font-weight: 600; letter-spacing: .02em; }
     .book-tower {
       position: absolute; top: 0; right: 0; bottom: 0; z-index: 1; width: 63%;
       margin: 0; padding: 0; overflow: hidden; pointer-events: none;
@@ -166,8 +207,8 @@
     }
     .book-note { min-width: 0; }
     .book-note h3 { margin: 0 0 4px; color: #ffda91; font-size: 9.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
-    .book-note p { color: #b6b3ca; font-size: 11px; line-height: 1.55; text-wrap: balance; }
-    .book-note .about-source { margin-top: 5px; color: #a8a2c2; font-size: 10.5px; line-height: 1.55; }
+    .book-note p { color: #e7baae; font-size: 11px; line-height: 1.55; text-wrap: balance; }
+    .book-note .about-source { margin-top: 5px; color: #e8b9ab; font-size: 10.5px; line-height: 1.55; }
     @media (max-width: 760px) {
       .book-cover { min-height: 0; padding: 22px 20px 20px 44px; }
       .book-in { width: 100%; }
@@ -180,12 +221,12 @@
     .windup-bar { display: flex; height: 34px; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; }
     .windup-bar span { display: grid; place-items: center; font-size: 13px; font-weight: 600; }
     .windup-bar span + span { border-left: 1px solid var(--line); }
-    .windup-bar .s { background: #2b2740; color: #d2c1ff; }
-    .windup-bar .a { background: #39304f; color: #fff; }
-    .windup-bar .e { background: #1a1b22; color: var(--muted); }
+    .windup-bar .s { background: #6e2215; color: #ffded0; }
+    .windup-bar .a { background: var(--accent); color: #fff; }
+    .windup-bar .e { background: var(--fg); color: var(--muted); }
     .windup-axis { display: flex; justify-content: space-between; margin-top: 4px; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
     .windup-calc, .rex-calc {
-      margin-top: 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: #1a1b22;
+      margin-top: 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--fg);
     }
     .windup-calc {
       display: grid; grid-template-columns: clamp(96px, 16vw, 148px) minmax(0, 1fr);
@@ -196,17 +237,17 @@
     .windup-calc-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 16px; }
     .windup-calc-field { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 12px; }
     .windup-calc-form input[type="number"] {
-      width: 112px; padding: 6px 8px; border: 1px solid #40414e; border-radius: 6px;
-      background: #101115; color: #f3f3fa; font: inherit;
+      width: 112px; padding: 6px 8px; border: 1px solid #aa4b32; border-radius: 6px;
+      background: var(--bg); color: #fff7f2; font: inherit;
     }
     .windup-calc-form input[type="number"]:focus { border-color: var(--accent); }
-    .windup-calc-modes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding-bottom: 8px; color: #d5d5e2; font-size: 13px; }
+    .windup-calc-modes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding-bottom: 8px; color: #ffe6dd; font-size: 13px; }
     .windup-calc-modes label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
     .windup-calc-form button { align-self: flex-end; }
     .windup-calc-height { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
     .windup-calc-height label { color: var(--muted); font-size: 12px; }
     .windup-calc-height input[type="range"] { width: 170px; max-width: 100%; margin: 0; }
-    .windup-calc-height output { min-width: 6ch; color: var(--accent); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .windup-calc-height output { min-width: 6ch; color: var(--accent-text); font-size: 12px; font-variant-numeric: tabular-nums; }
     .windup-calc-output { margin-top: 10px; }
     .windup-calc-result { margin-top: 4px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
     .windup-calc-result.error { color: #ff9b9b; }
@@ -216,7 +257,7 @@
     .height-chart img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
     .height-chart figcaption { margin-top: 8px; color: var(--muted); font-size: 12px; line-height: 1.55; }
     .damage-formula, .garbage-formula { margin-top: 8px; }
-    .damage-formula code, .garbage-formula code { display: block; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: #101115; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.65; }
+    .damage-formula code, .garbage-formula code { display: block; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.65; }
     .damage-protection { margin-bottom: 26px; }
     .damage-protection .table-scroll, .fatigue-table { margin-top: 14px; overflow-x: auto; }
     .damage-protection .table-scroll table { min-width: 680px; margin-top: 0; }
@@ -227,19 +268,49 @@
     .fatigue-table td, .mod-table td { vertical-align: top; }
     .fatigue-table td:first-child { white-space: nowrap; }
     .fatigue-table td:last-child { color: var(--muted); font-size: 12px; }
+    .fatigue-table {
+      --rose: #cf0095;
+      --fg: color-mix(in srgb, var(--rose) 44%, #100b10);
+      --line: color-mix(in srgb, var(--rose) 32%, #100b10);
+      --muted: #ffffffbf;
+    }
+    .fatigue-table table { background: color-mix(in srgb, var(--rose) 12%, #100b10); color: white; }
+    .fatigue-table :is(td:first-child, strong) { color: white; }
+    .fatigue-table tbody tr:hover { background: color-mix(in srgb, var(--rose) 16%, transparent); }
+    .fatigue-table .event-normal { --event-fg: #fff; --event-bg: #801346; }
+    .fatigue-table .event-end { --event-fg: #fff; --event-bg: #870815; }
+    .fatigue-table .event-pink { --event-fg: #ff006f; --event-bg: #420a25; }
+    .fatigue-table .event-orange { --event-fg: #ffb700; --event-bg: #421d04; }
+    .fatigue-table .event-red { --event-fg: #ff2600; --event-bg: #000000; }
+    .fatigue-table tbody tr[class] {
+      background: var(--event-bg);
+      --line: color-mix(in srgb, var(--event-fg) 32%, var(--event-bg));
+    }
+    .fatigue-table tbody tr[class]:hover { background: color-mix(in srgb, var(--event-fg) 16%, var(--event-bg)); }
     table { width: 100%; margin: 14px 0 0; border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums; }
     th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); }
-    th { font-size: 12px; color: var(--muted); font-weight: 550; background: #1a1b22; }
+    th { font-size: 12px; color: white; font-weight: 550; background: var(--fg); }
     tbody tr:hover { background: #ffffff05; }
-    td:first-child { color: #eeeafa; }
-    code, .number { font: 500 13px/1.6 ui-monospace, Consolas, monospace; color: #d2c1ff; }
-    code { background: #282436; padding: 2px 5px; border-radius: 4px; }
+    td:first-child { color: #fff3ed; }
+    code, .number { font: 500 13px/1.6 ui-monospace, Consolas, monospace; color: #ffded0; }
+    code { background: hsl(from #491810 var(--reverse-hue, h) s l); padding: 2px 5px; border-radius: 4px; }
+    .box code { background-color: var(--fg); }
     .metrics div, .mod-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     input[type="range"] { width: 100%; margin: 15px 0 10px; accent-color: var(--accent); }
+    :is(.rex-calc-control, .windup-calc-height) input[type="range"] {
+      appearance: none; height: 20px; padding: 0; border: 0;
+      background: linear-gradient(to right, var(--accent) var(--fill), #000 var(--fill)) center / 100% 6px no-repeat;
+    }
+    :is(.rex-calc-control, .windup-calc-height) input::-webkit-slider-thumb {
+      appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: 1px solid var(--accent-text);
+    }
+    :is(.rex-calc-control, .windup-calc-height) input::-moz-range-thumb {
+      box-sizing: border-box; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: 1px solid var(--accent-text);
+    }
     .metrics div { padding: 7px 0; border-bottom: 1px solid var(--line); }
     .metrics div:last-child { border: 0; padding-bottom: 0; }
     dt { color: var(--muted); }
-    dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; color: #eeeafa; }
+    dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; color: #fff3ed; }
     /* Tower atlas. The scenery fills the frame independently of the text layout. */
     .tower {
       position: relative; isolation: isolate; overflow: hidden; border-radius: 16px;
@@ -383,15 +454,21 @@
       .floors { width: 148px; }
     }
     /* Multiplier demo */
+    .reversed-theme .booster {
+      --boost-border: hsl(from #8c3826 var(--reverse-hue) s l);
+      --boost-stage: hsl(from #280b07 var(--reverse-hue) s l);
+      --boost-release: hsl(from #732511 var(--reverse-hue) s l);
+      --boost-hover: hsl(from #972e15 var(--reverse-hue) s l);
+    }
     .booster {
       display: grid; grid-template-columns: minmax(0, 1fr);
-      border: 1px solid #3b3c49; border-radius: 16px; overflow: hidden;
-      background: #1a1b22; margin-bottom: 0; font-variant-numeric: tabular-nums;
+      border: 1px solid var(--boost-border, #8c3826); border-radius: 16px; overflow: hidden;
+      background: var(--fg); margin-bottom: 0; font-variant-numeric: tabular-nums;
     }
     .booster-stage {
       display: flex; flex-direction: column; justify-content: space-between; gap: 12px; min-width: 0; position: relative;
       container-type: inline-size;
-      padding: 20px 22px; background: radial-gradient(#ffffff0b 1px, transparent 1px) 50% 50% / 18px 18px, #0e0f17;
+      padding: 20px 22px; background: radial-gradient(#ffffff0b 1px, transparent 1px) 50% 50% / 18px 18px, var(--boost-stage, #280b07);
     }
     #boost-xp { color: var(--xp-color); }
     .booster-art { display: block; width: 100%; height: auto; stroke: none; color: var(--level-color); }
@@ -417,20 +494,20 @@
       flex: 1; min-width: 0; justify-content: space-between; gap: 4px; padding: 6px 9px; font-size: 13px;
       touch-action: none; user-select: none; -webkit-touch-callout: none;
     }
-    .booster-charge .charge-xp:active { background: #39304f; border-color: var(--accent); }
-    .charge-xp b { color: #d9caff; font: 650 13px ui-monospace, Consolas, monospace; white-space: nowrap; }
-    .booster-charge .release-xp { padding-inline: 12px; color: #deceff; border-color: #67588f; background: #302947; }
+    .booster-charge .charge-xp:active { background: var(--accent); border-color: var(--accent); }
+    .charge-xp b { color: #ffddc8; font: 650 13px ui-monospace, Consolas, monospace; white-space: nowrap; }
+    .booster-charge .release-xp { padding-inline: 12px; color: #ffebdb; border-color: hsl(from #ae5035 var(--reverse-hue, h) s l); background: var(--boost-release, #732511); }
     .booster-charge .release-xp:disabled { color: var(--muted); border-color: var(--line); background: transparent; opacity: .65; cursor: default; }
     .boost-history { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
-    .boost-history b { display: block; font-size: 14px; color: #d9caff; }
+    .boost-history b { display: block; font-size: 14px; color: #ffddc8; }
     .boost-history .wow { color: #ff6262; }
     .booster button { display: flex; align-items: center; justify-content: center; font-weight: 600; line-height: 1.4; min-height: 40px; }
     .booster button:enabled:active { transform: translateY(1px); }
     .booster [data-xp] { flex: 1; padding-inline: 3px; font: 650 14px ui-monospace, Consolas, monospace; }
     .booster [data-xp]:hover { color: var(--xp-color); border-color: currentColor; }
-    .booster .play { background: var(--accent); color: #191428; border-color: transparent; }
-    .booster .play:hover { background: #cebcff; }
-    .booster-side { display: flex; flex-direction: column; gap: 12px; padding: 20px; border-top: 1px solid var(--line); background: #171821; }
+    .booster .play { background: var(--accent); color: #ffffff; border-color: transparent; }
+    .booster .play:hover { background: var(--boost-hover, #972e15); }
+    .booster-side { display: flex; flex-direction: column; gap: 12px; padding: 20px; border-top: 1px solid var(--line); background: var(--fg); }
     .booster-right { display: flex; flex-direction: column; gap: 26px; min-width: 0; }
     .booster-overlay { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
     .booster-overlay-left, .booster-overlay-right {
@@ -465,21 +542,25 @@
     .mod-nav { margin-top: -6px; }
     .mod-nav [role="tablist"] { flex: 1; gap: 5px; }
     .mod-nav [role="tab"] { border: 1px solid var(--line); border-radius: 7px; padding: 6px 12px; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
-    .mod-nav [aria-selected="true"] { border-color: #67588f; background: #302947; }
+    .mod-nav [role="tab"]:hover { background: var(--fg); border-color: var(--button-line, #aa4b32); }
+    .mod-nav [role="tab"][aria-selected="true"] {
+      border-color: hsl(from #ae5035 var(--reverse-hue, h) s l);
+      background: hsl(from #732511 var(--reverse-hue, h) s l);
+    }
     .mod-nav button { white-space: nowrap; font-size: 13px; }
-    .mod-nav button[aria-pressed="true"] { border-color: #a88757; color: #ffda91; }
+    .mod-nav button[aria-pressed="true"] { background: #cf0095; border-color: var(--accent-text); color: white; }
     .mod-icon { width: 18px; height: 18px; flex: 0 0 auto; object-fit: contain; }
     .warning { text-align: center; max-width: 520px; margin: 48px auto; padding: 30px 22px; }
     .warning svg { width: 34px; height: 34px; color: #ffda91; margin-bottom: 10px; }
     .warning p { color: var(--muted); }
     .warning button { margin: 22px 4px 0; }
-    .warning .reveal { background: var(--accent); color: #211831; border-color: transparent; font-weight: 600; }
-    .warning .reveal:hover { background: #cebdff; }
+    .warning .reveal { background: var(--accent); color: #ffffff; border-color: transparent; font-weight: 600; }
+    .warning .reveal:hover { background: hsl(from #972e15 var(--reverse-hue, h) s l); }
     .mod-note { margin: 10px 0 20px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
     .mod-intro { max-width: 800px; margin-bottom: 14px; color: var(--muted); font-size: 13px; }
     .mod-info > :not(.warning) { max-width: 800px; }
     .mod-info > h2 { margin-bottom: 4px; }
-    .mod-quote { margin: 12px 0 4px; padding-left: 14px; border-left: 2px solid #67588f; color: var(--muted); }
+    .mod-quote { margin: 12px 0 4px; padding-left: 14px; border-left: 2px solid hsl(from #ae5035 var(--reverse-hue, h) s l); color: var(--muted); }
     .mod-quote p { margin: 0; }
     .mod-event { margin: 8px 0 0; }
     .mod-table { margin-top: 12px; overflow-x: auto; }
@@ -488,7 +569,7 @@
     .mod-table.task-table th:nth-child(1), .mod-table.task-table td:nth-child(1),
     .mod-table.task-table th:nth-child(2), .mod-table.task-table td:nth-child(2) { width: 1%; white-space: nowrap; }
     .plan-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
-    .plan-item { display: flex; align-items: baseline; gap: 7px; min-width: 0; padding: 6px 8px; border: 1px solid var(--line); border-radius: 7px; background: #1a1b22; font-size: 12px; line-height: 1.35; }
+    .plan-item { display: flex; align-items: baseline; gap: 7px; min-width: 0; padding: 6px 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--fg); font-size: 12px; line-height: 1.35; }
     .plan-item.wide { grid-column: span 2; }
     .plan-score { flex: 0 0 auto; min-width: 1.4em; color: var(--muted); font-variant-numeric: tabular-nums; }
     .plan-score::after { content: '→'; margin-left: 4px; color: var(--muted); }
@@ -504,7 +585,7 @@
     .rex-calc h3 { margin: 0 0 10px; font-size: 15px; }
     .rex-calc-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 20px; }
     .rex-calc-control label { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 12px; }
-    .rex-calc-control output { color: var(--accent); font-variant-numeric: tabular-nums; }
+    .rex-calc-control output { color: var(--accent-text); font-variant-numeric: tabular-nums; }
     .rex-calc-control input[type="range"] { margin: 5px 0 0; }
     .rex-calc-result { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
     .rex-calc-result > div { display: flex; flex-direction: column; gap: 2px; min-width: 110px; }
@@ -617,10 +698,10 @@
   </svg>
   <header>
     <svg class="logo" viewBox="0 0 36 36" aria-hidden="true">
-      <path fill="#7056b4" stroke="#bb9ffe" stroke-width="1.3" d="M1 8Q10 6 18 11Q26 6 35 8V30Q26 28 18 33Q10 28 1 30Z"/>
-      <path fill="#e2d8ff" d="M3 4Q11 3 17.3 8V30Q11 25 3 26Z"/>
-      <path fill="#bba5ff" d="M33 4Q25 3 18.7 8V30Q25 25 33 26Z"/>
-      <path stroke="#8268ba" stroke-width="1.4" d="M6 10q4 0 8 2m-8 3q4 0 8 2m-8 3q3 0 5 1"/>
+      <path fill="#B83A1B" stroke="#ff986d" stroke-width="1.3" d="M1 8Q10 6 18 11Q26 6 35 8V30Q26 28 18 33Q10 28 1 30Z"/>
+      <path fill="#ffe1cf" d="M3 4Q11 3 17.3 8V30Q11 25 3 26Z"/>
+      <path fill="#ffac89" d="M33 4Q25 3 18.7 8V30Q25 25 33 26Z"/>
+      <path stroke="#b83a1b" stroke-width="1.4" d="M6 10q4 0 8 2m-8 3q4 0 8 2m-8 3q3 0 5 1"/>
       <path fill="#ffda91" stroke="#735137" stroke-width=".7" d="M24 5q3-1.4 6-1.4V19l-3-2.6-3 2.6Z"/>
     </svg>
     <h1>QP2 Doc</h1><small lang="en">Design &amp; Write By MrZ, Built By GPT-6.3-Astra</small>
@@ -673,7 +754,13 @@
     </a>
   </div>
   <main></main>
-  <button type="button" class="book-music" aria-pressed="false"></button>
+  <div class="music-control">
+    <button type="button" class="book-music" aria-pressed="false"></button>
+    <div class="music-volume"><label>
+      <input id="music-volume" type="range" min="0" max="100" value="0" aria-orientation="vertical">
+      <span aria-hidden="true">0%</span>
+    </label></div>
+  </div>
 
   <script>
     const tablist = document.querySelector('#chapters');
@@ -771,6 +858,7 @@
       if (code !== 'overview' && code !== 'roverview' && !Object.hasOwn(mods, code)) code = 'overview';
       lastModCode = code;
       const reversed = code.startsWith('r');
+      document.documentElement.classList.toggle('reversed-theme', reversed);
       const overview = reversed ? 'roverview' : 'overview';
       const codes = [overview, ...Object.keys(mods).filter(key => key.startsWith('r') === reversed)];
       const label = key => key === overview ? t('Overview', '总览') : modIcon(key) + modLabel(key);
@@ -822,6 +910,11 @@
       if (code === 'rex') bindRexCalculator(info.querySelector('.rex-calc'));
     }
 
+    function updateRangeFill(input) {
+      const ratio = (input.valueAsNumber - input.min) / (input.max - input.min);
+      input.style.setProperty('--fill', `calc(${ratio * 100}% + ${8 - ratio * 16}px)`);
+    }
+
     function bindRexCalculator(calc) {
       const floorInput = calc.querySelector('#rex-floor');
       const levelInput = calc.querySelector('#rex-level');
@@ -831,6 +924,8 @@
       const multiplierOutput = calc.querySelector('#rex-fall-multiplier');
       const sendOutput = calc.querySelector('#rex-send-rate');
       const update = () => {
+        updateRangeFill(floorInput);
+        updateRangeFill(levelInput);
         const floor = Number(floorInput.value);
         const level = Number(levelInput.value);
         const speed = (floor * floor + floor + 10) / 20;
@@ -1002,7 +1097,7 @@
     function modCombinations() {
       const comboCell = keys => `<span class="mod-combo-icons" role="img" aria-label="${keys.map(modLabel).join(' ')}">${keys.map(modIcon).join('')}</span>`;
       const comboRows = [
-        [['nh', 'gv'], t('A Modern Classic', '现代化的经典'), t('“<strong>Classic pieces</strong>” generally have no <strong>Hold</strong>, and this mainly tests high gravity.', '“<strong>经典块</strong>”普遍没有 <strong>Hold</strong>，且主要考察高重力。')],
+        [['nh', 'gv'], t('A Modern Classic', '现代化的经典'), t('“<strong>Classic pieces</strong>” generally have no <strong>Hold</strong>, and this mainly tests high gravity.', '“经典块”普遍没有 <strong>Hold</strong>，且主要考察高重力。')],
         [['nh', 'as'], t('The Starving Artist', '挨饿艺术家'), t('Without Hold, All-Spin setups require more foresight; otherwise you often build one and do not have the matching piece.', '无 Hold 会让搭建 All-Spin 需要更多的预判，否则经常搭出来了没有对应的块。')],
         [['gv', 'in'], t('The Grandmaster', '特级大师'), t('From the TGM series (Tetris The Grand Master); tests high gravity plus invisibility.', '出处为 TGM 系列（Tetris The Grand Master），考察高重力+隐形。')],
         [['ex', 'ms'], t('Block Rationing', '方块紧缺'), t('Special goal: total attack in the first 400 pieces. EX and MS greatly increase messiness, so the optimal solution is not just digging garbage.', '特殊目标：前 400 块总攻击数。使用 EX 和 MS 大幅增加垃圾混乱度，让最优解不是纯靠挖掘垃圾行。')],
@@ -1063,10 +1158,16 @@
         ['10:00', t('+5 permanent garbage lines (8 total)', '+5 行实心垃圾（共 8 行）'), t('PARANOIA CLOUDS YOUR JUDGEMENT…', '偏执遮蔽了你的理性…'), 'PARANOIA CLOUDS YOUR JUDGEMENT… +5 PERMANENT LINES'],
         ['11:00', t('Garbage becomes completely messy (Full Scatter)', '垃圾行彻底混乱（全散）'), t('THE REVOLUTION HAS BEGUN…', '革命拉开了帷幕…'), 'THE REVOLUTION HAS BEGUN… garbage received becomes much messier'],
         ['12:00', t('+12 permanent garbage lines (20 total)', '+12 行实心垃圾（共 20 行）'), t('THE END OF AN ERA.', '时代的终结。'), 'THE END OF AN ERA. +12 PERMANENT LINES']
-      ]);
+      ], ([time]) => time === '12:00' ? 'event-red' : 'event-pink');
     }
 
     function duoFatigueTable() {
+      // Match zenithFatigueRevDuo waterfall colors by timestamp, independent of language.
+      const eventClass = ([time]) => {
+        if (['2:30', '3:00', '5:00', '9:30', '10:00'].includes(time)) return 'event-orange';
+        if (['8:30', '10:30'].includes(time)) return 'event-red';
+        return 'event-pink';
+      };
       const messy = n => `${t('Messiness', '垃圾混乱度')} = ${n}%`;
       return fatigueTable([
         ['1:00', messy(5), t('THE RELATIONSHIP STAGNATES…', '两人的关系陷入了停滞…'), 'THE RELATIONSHIP STAGNATES… garbage becomes a bit messier'],
@@ -1088,7 +1189,7 @@
         ['9:30', messy(20), t('“I MISS YOU”', '“想念你”'), '"I MISS YOU" garbage becomes much cleaner'],
         ['10:00', messy(10), t('WHAT IF…?', '如果…？'), 'WHAT IF…? garbage becomes a bit cleaner'],
         ['10:30', t('+12 permanent garbage lines (16 total)', '+12 行实心垃圾（共 16 行）'), t('…', '…'), '… +12 PERMANENT LINES']
-      ]);
+      ], eventClass);
     }
 
     function modEntry(name, quote, rules, extra = '', event = '') {
@@ -1266,7 +1367,7 @@
           t('（Seriously?） If you reach 800 m while digging fewer than 5 garbage lines, XP from <code>AwardLines</code> is disabled (sending, cancelling, and line clears are all affected), but the altitude reward and floor-crossing check in that function still run.', '（认真的？）如果达到了 800m 且挖掘垃圾行数小于 5，通过 <code>AwardLines</code> 获得的经验会被关闭（发送、抵消、消行均受影响），但该函数中的高度奖励和越层判断仍执行。')
         ]),
       r2p: () => modEntry(t('Bleeding Hearts', '流血之心'),
-        t('Even as we bleed, we still hold each other tight...', '即便已伤痕累累，我们仍紧紧相拥…'), [
+        t('Even as we bleed, we keep holding on...', '即便已伤痕累累，我们仍紧紧相拥…'), [
           t('When attacking (both sending and cancelling), <strong>Backfire</strong> applies: it prioritizes the teammate, and if the teammate is already dead it hits yourself. Its parameter is the 0.5× “unclear” effect from Zen mode; it is inserted into the field instantly with no warning and no delay.', '攻击时（送出/抵消都算）有 <strong>Backfire</strong>，优先给队友；如果队友已经死了就打给自己。参数是 zen 模式中的 unclear 0.5x，无预警无等待瞬间打入场地。'),
           t('If either player dies, the altitude is temporarily locked until that player is revived.', '任一人死了的时候高度会被暂时锁定，直到其复活。'),
           t('The Rank cap is 4 (default 99999, effectively unlimited).', '等级上限限制为 4（默认值 99999，相当于无限制）。'),
@@ -1279,9 +1380,9 @@
         `<p class="note mod-event">${t('Originally a 2025/2026 Valentine’s event Mod: free for everyone (including the upright Mod) for one week, no unlock required. During the 2026 Valentine’s event, all players’ cumulative Duo altitude reached the goal, so this Mod became permanent.', '原为 2025/2026 年情人节活动限定，一周内所有人免费游玩（也包括正位），无需解锁。在 2026 年情人节活动中，所有玩家的 Duo 累计高度达标，因此转为常驻。')}</p>`),
     };
 
-    function table(headers, rows) {
+    function table(headers, rows, rowClass) {
       return `<table><thead><tr>${headers.map(text => `<th scope="col">${text}</th>`).join('')}</tr></thead>
-        <tbody>${rows.map(row => `<tr>${row.map(text => `<td>${text}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+        <tbody>${rows.map(row => `<tr${rowClass ? ` class="${rowClass(row)}"` : ''}>${row.map(text => `<td>${text}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
     }
 
     function rawText(value) {
@@ -1291,10 +1392,10 @@
       return `<strong>${text.slice(0, match.index)}</strong><br>${text.slice(match.index + 1)}`;
     }
 
-    function fatigueTable(rows) {
+    function fatigueTable(rows, rowClass) {
       const headings = t(['Time', 'Negative effect', 'Text', 'Raw text'], ['时间', '负面效果', '文本', '原始文本']);
       const values = rows.map(([time, effect, text, raw]) => [time, effect, text, rawText(raw)]);
-      return `<div class="fatigue-table">${table(headings, values)}</div>`;
+      return `<div class="fatigue-table">${table(headings, values, rowClass)}</div>`;
     }
 
     function metrics(rows) {
@@ -1322,7 +1423,11 @@
     const towerTop = 1700;
     const moonEntry = 2000;
     let altitude = 0;
-    let towerExpert = false;
+    function setExpertMode(enabled) {
+      booster.expert = enabled;
+      updateHyperspeed();
+      syncMusic(false);
+    }
     const floorAt = height => floors.findLastIndex(row => height >= row[0]);
 
     // One-based BeepBox channel numbers.
@@ -1361,7 +1466,7 @@
           else this.applyExpert();
         }
         applyExpert() {
-          for (const n of expertTracks[this.current]) this.song.channels[n - 1].muted = !towerExpert;
+          for (const n of expertTracks[this.current]) this.song.channels[n - 1].muted = !booster.expert;
         }
         startSong() {
           this.resetEffects();
@@ -1381,6 +1486,9 @@
             // Six four-beat pickups occupy the first three eight-beat bars.
             this.playhead = Math.floor(Math.random() * 6) / 2;
             this.introSamples = Math.ceil(this.getSamplesPerBar() / 2);
+          } else if (this.current === 'HYPER') {
+            // The first half-block is one second of silence.
+            this.playhead = 0.5;
           }
           this.applyExpert();
         }
@@ -1405,15 +1513,18 @@
       }();
     }
     const musicButton = document.querySelector('.book-music');
+    const musicVolume = document.getElementById('music-volume');
+    const musicControl = musicButton.closest('.music-control');
+    let lastVolume = 62;
     let selectedMusic = 'Home';
     function updateMusicTheme(name) {
       if (musicButton.dataset.song === name) return;
       musicButton.dataset.song = name;
-      musicButton.classList.toggle('hyper', name === 'HYPER');
-      if (name === 'HYPER') musicButton.style.removeProperty('--music-color');
+      musicControl.classList.toggle('hyper', name === 'HYPER');
+      if (name === 'HYPER') musicControl.style.removeProperty('--music-color');
       else {
         const floor = name === 'Home' ? floors.length : Math.max(1, Number(name.slice(1)));
-        musicButton.style.setProperty('--music-color', floors[floor - 1][4]);
+        musicControl.style.setProperty('--music-color', floors[floor - 1][4]);
       }
     }
     function syncMusic(home) {
@@ -1424,19 +1535,30 @@
     }
     function updateMusicButton() {
       const on = !!music?.playing;
+      musicVolume.setAttribute('aria-label', t('Music volume', '音乐音量'));
       if (!on) updateMusicTheme(selectedMusic);
       musicButton.setAttribute('aria-pressed', String(on));
       musicButton.setAttribute('aria-label', on ? t('Pause music', '暂停音乐') : music?.current === selectedMusic ? t('Resume music', '继续播放') : t('Play music', '播放音乐'));
     }
-    musicButton.onclick = () => {
-      if (music?.playing) music.pause();
-      else {
+    function setMusicVolume(percent) {
+      musicVolume.value = percent;
+      musicControl.style.setProperty('--volume', `${percent}%`);
+      musicVolume.nextElementSibling.textContent = `${percent}%`;
+      if (percent === 0) {
+        music?.pause();
+      } else {
+        lastVolume = percent;
         music ??= createMusic();
-        music.select(selectedMusic);
-        music.play();
+        music.volume = percent / 100;
+        if (!music.playing) {
+          music.select(selectedMusic);
+          music.play();
+        }
       }
       updateMusicButton();
-    };
+    }
+    musicButton.onclick = () => setMusicVolume(music?.playing ? 0 : lastVolume);
+    musicVolume.oninput = () => setMusicVolume(musicVolume.valueAsNumber);
 
     function showFloors(panel) {
       const rows = floors.map(([base, en, zh, , color], i) => {
@@ -1463,7 +1585,7 @@
         <div class="floors">${rows.reverse().join('')}</div>
         <div class="tower-info">
           <dl class="tower-data"></dl>
-          <label class="tower-expert"><input type="checkbox" ${towerExpert ? 'checked' : ''}>${t('Expert Mode', '专家模式')}</label>
+          <label class="tower-expert"><input type="checkbox" ${booster.expert ? 'checked' : ''}>${t('Expert', '专家')}${modIcon('ex')}</label>
           <p>${t('<strong>Floor blocking and crossing</strong>: ', '<strong>卡层与越层</strong>：')}${t('<strong>Passive climb</strong> slows down over the last 6 m and stops 1 m short. A send, cancellation or line clear adds 3 m if the projected <strong>altitude</strong> is within 2 m of the next floor. This bonus ignores the <strong>multiplier</strong>.', '距下一层 6m 起，<strong>自然爬升</strong>逐渐减速，剩 1m 时停止。触发发送、抵消或消行时，若预计<strong>高度</strong>距下一层在 2m 内，则额外增加 3m，不乘<strong>推进器倍率</strong>。')}</p>
         </div>
         <div class="tower-rail">
@@ -1498,11 +1620,12 @@
       }
 
       function updateFloorData(f) {
-        const messiness = towerExpert ? 5 : 3;
+        const { expert } = booster;
+        const messiness = expert ? 5 : 3;
         panel.querySelector('.tower-data').innerHTML = [
-          [t('<strong>Garbage wait time</strong>', '<strong>垃圾行等待时间</strong>'), (towerExpert ? 2.2 - f / 5 : 5.5 - f / 2).toFixed(1) + 's', towerExpert ? '2.2 − F/5' : '5.5 − F/2'],
+          [t('<strong>Garbage wait time</strong>', '<strong>垃圾行等待时间</strong>'), (expert ? 2.2 - f / 5 : 5.5 - f / 2).toFixed(1) + 's', expert ? '2.2 − F/5' : '5.5 − F/2'],
           [t('<strong>Base messiness</strong>', '<strong>垃圾混乱度</strong>'), messiness * f + '%', `${messiness}% × F`],
-          [t('<strong>Garbage Favor</strong>', '<strong>垃圾易挖度</strong>'), (towerExpert ? 0 : 33) - 3 * f, towerExpert ? '−3F' : '33 − 3F']
+          [t('<strong>Garbage Favor</strong>', '<strong>垃圾易挖度</strong>'), (expert ? 0 : 33) - 3 * f, expert ? '−3F' : '33 − 3F']
         ].map(([key, value, formula]) => `<div><dt>${key}</dt><dd>${value}<span class="formula" title="${t('F = floor number', 'F 为楼层数')}">${formula}</span></dd></div>`).join('');
       }
 
@@ -1584,8 +1707,7 @@
       }
       for (const button of buttons) button.onclick = () => update(Number(button.value));
       panel.querySelector('.tower-expert input').onchange = event => {
-        towerExpert = event.target.checked;
-        if (music?.playing) music.applyExpert();
+        setExpertMode(event.target.checked);
         updateFloorData(currentFloor + 1);
       };
       tower.addEventListener('wheel', event => {
@@ -1627,7 +1749,7 @@
       // The simulator climbs 1 m per 240 ticks, independently of the tower slider.
       const floor = floorAt(booster.climbTicks / 240);
       const minimum = booster.hyper ? 7 : hyperEntryRank[floor];
-      booster.hyper = !booster.expert && floor >= 0 && floor < 9 && minimum !== undefined &&
+      booster.hyper = floor >= 0 && floor < 9 && minimum !== undefined &&
         Number.isFinite(booster.rank) && Math.floor(booster.rank) >= minimum;
     }
 
@@ -1784,7 +1906,7 @@
             <button class="release-xp">${t('Release', '释放')}</button>
           </div>
           <div class="boost-options">
-            <label class="boost-expert"><input type="checkbox">${t('Expert Mode', '专家模式')}</label>
+            <label class="boost-expert"><input type="checkbox">${t('Expert', '专家')}${modIcon('ex')}</label>
             <form class="boost-inspect">
               <label for="boost-start">${t('Jump to Rank', '跳级到 Lv')}</label>
               <input id="boost-start" type="number" min="1" max="99999" value="6500" required>
@@ -1983,25 +2105,24 @@
       setCharge(b.charge);
       expert.onchange = () => {
         if (b.playing) advance();
-        b.expert = expert.checked;
-        updateHyperspeed();
+        setExpertMode(expert.checked);
         refresh();
       };
       play.onclick = () => {
         if (b.playing) advance();
         setPlaying(!b.playing);
       };
-      function resetBooster(rank, expert) {
+      function resetBooster(rank) {
         stopCharging();
-        Object.assign(b, initialBooster, { rank, expert });
+        Object.assign(b, initialBooster, { rank, expert: b.expert });
         updateHyperspeed();
         setCharge(0);
         setPlaying(false);
       }
-      stage.querySelector('.booster-side .reset').onclick = () => resetBooster(1, false);
+      stage.querySelector('.booster-side .reset').onclick = () => resetBooster(1);
       load.onsubmit = event => {
         event.preventDefault();
-        resetBooster(load.querySelector('#boost-start').valueAsNumber, b.expert);
+        resetBooster(load.querySelector('#boost-start').valueAsNumber);
       };
       step.onclick = () => {
         if (b.playing) return;
@@ -2271,6 +2392,7 @@
           };
           const heightLabel = value => value === 3500 ? '3999-' : `${value}+`;
           const updateHeightLabel = () => {
+            updateRangeFill(heightInput);
             const value = heightInput.valueAsNumber;
             const label = heightLabel(value);
             heightInput.setAttribute('aria-valuetext', label);
@@ -2500,7 +2622,7 @@
       },
       fatigue(panel) {
         const rows = [
-          ['8:00', t('+2 <strong>permanent lines</strong>', '+2 行<strong>实心垃圾</strong>'), t('FATIGUE SETS IN…', '疲劳开始侵蚀…'), 'FATIGUE SETS IN… +2 PERMANENT LINES'],
+          ['8:00', t('+2 permanent lines', '+2 行实心垃圾'), t('FATIGUE SETS IN…', '疲劳开始侵蚀…'), 'FATIGUE SETS IN… +2 PERMANENT LINES'],
           ['9:00', t('+25% incoming multiplier', '+25% 受击倍率'), t('YOUR BODY GROWS WEAK…', '你的身体变得虚弱…'), 'YOUR BODY GROWS WEAK… receive 25% more garbage'],
           ['10:00', t('+3 permanent lines (5 total)', '+3 行实心垃圾（共 5）'), t('ALL SENSES BLUR TOGETHER…', '所有感官混为一团…'), 'ALL SENSES BLUR TOGETHER… +3 PERMANENT LINES'],
           ['11:00', t('+25% incoming multiplier', '+25% 受击倍率'), t('YOUR CONSCIOUSNESS FADES…', '你的意识开始消逝…'), 'YOUR CONSCIOUSNESS FADES… receive 25% more garbage'],
@@ -2509,7 +2631,7 @@
         columns(panel, `
           <h2>${t('Fatigue', '疲劳')}</h2>
           <p>${t('To keep a run from lasting too long, starting at 8 minutes you receive a negative effect every minute.', '为了防止一局游戏过长，从 8 分钟开始，每分钟会获得一个负面效果。')}</p>
-          ${fatigueTable(rows)}
+          ${fatigueTable(rows, ([time]) => time === '12:00' ? 'event-end' : 'event-normal')}
           <p class="note">${t('Fatigue behaves differently in [rEX] and [r2P]; see later sections.', '【rEX】和【r2P】时疲劳效果不同，详见后文。')}</p>
           <p class="note">${t('For all fatigue effects, +X% incoming is applied before [(r)VL] and is doubled (tripled) accordingly.', '所有疲劳效果中 +X% 受击在【(r)VL】结算之前，会对应地翻 2(3) 倍。')}</p>`, `
           <h3>${t('Gravity', '重力')}</h3>
@@ -2535,7 +2657,7 @@
           <p>${t('The timer shows elapsed time, floor splits and differences from your personal best. Reaching F10 in Hyperspeed completes the speedrun.', '显示局内时间、各层用时及与个人纪录的分段差。保持速通状态到达 F10 即完成速通。')}</p>
           <p>${t('Maintaining Hyperspeed requires ', '维持速通需要 ')}${rankLabel(7, 'orange', '橙色')}${t('. Dropping to ', '，掉到 ')}${rankLabel(6)}${t(' ends it, but you can re-enter if you meet the requirements.', ' 时会退出速通，不过满足条件可以重新进入。')}</p>`, `
           <h3>${t('Tips', '攻略')}</h3>
-          <p>${t('If you can’t reach Hyperspeed on raw skill and have to rely on Surge Attack, the diagram in the earlier Rank Skipping section yields the following corollaries:', '如果你靠硬实力无法打进速通，不得不用 Surge，那么根据前文跳级章节的图像可以得到以下二级结论：')}</p>
+          <p>${t('If you can’t reach Hyperspeed on raw skill and have to rely on Surge Attack, you can conclude these from the diagram in the earlier Rank Skipping section:', '如果你靠硬实力无法打进速通，不得不用 Surge，那么可以从前文跳级章节的图像中总结出：')}</p>
           <ul class="hyperspeed-tips">
             <li>${t('Deliberately stall until you demote, then immediately break B2B. At that point, only 70 Surge Attack is needed to almost guarantee entry into Hyperspeed (if you ignore timing, you need 80 or even 90).', '故意拖延到掉级后再立刻断 B2B，此时只需要 70 点 Surge 就能几乎保证进入速通（不管时机就需要 80 甚至 90）。')}</li>
             <li>${t('With a solid foundation, 60 is enough to get you to the door. Then, during the 5-second <strong>protection window</strong>, cash in the resources you’ve saved up, such as a <strong>combo tower</strong>, and you’re in.', '如果有实力基础的话 60 就足够到门口，然后趁 5 秒<strong>保护时间</strong>内把提前攒好的<strong>连击楼</strong>等资源打出，就能进去了。')}</li>
